@@ -93,9 +93,9 @@
     "_note": "Fallback only. collect-activity.mjs recomputes asOf, commits, commitsByRepo, appsInProduction, trackedFiles, linesOfSource and languages from the checkouts on every refresh and the generator prefers those. These literals are what the page shows when NO checkout is reachable, and they carry their own asOf so an old snapshot can never present itself as today's. Refresh them by copying the computed block, never by estimating."
   },
   "currently": [
-    "Building **ReliefFlow**, a mobile-first daily stretching reset that scales from a five-minute desk break to a full hour.",
-    "Operating **ParentPod** across web, iOS, and Android, and **Longevity**, which turns one short daily log into a read on today's energy and the long view.",
-    "Maintaining the shared delivery system: isolated worktrees, automated tests, security gates, deployment checks, and documentation freshness."
+    "Building **EngiByte** exam prep for PE Power and electricians, with interactive grid practice in **Grid Lab**.",
+    "Building **ReliefFlow**, a daily stretching app for desk breaks and longer sessions, and **JaLingo**, a game about Jamaica.",
+    "Preparing App Store releases for **EngiByte**, **ReliefFlow**, **Apex**, **RealInvestorX**, and **Longevity**. **ParentPod** and **JaLingo** are already available on iPhone."
   ],
   "architecture": {
     "clients": [
