@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero.dark.svg">
-  <img src="assets/hero.light.svg" alt="Rock — Reliability &amp; systems engineer · full-stack builder. 24 repositories, 15K measured commits, 2074K measured lines of source, 9 apps in production, 1 engineer." width="100%">
+  <img src="assets/hero.light.svg" alt="Rock — Reliability &amp; systems engineer · full-stack builder. 24 repositories, 15.5K measured commits, 2105K measured lines of source, 9 apps in production, 1 engineer." width="100%">
 </picture>
 
 <p align="center">
@@ -80,39 +80,39 @@ Shared standards and repository-specific release gates connect each change to te
 
 ## By the numbers
 
-<sub>History snapshot dated Dec 3, 2026. Repository count covers all non-archived repositories owned on GitHub, including infrastructure. Count observed 2026-12-03T12:41:04.581Z. Commits cover 23 of 24 repositories; source lines cover 23 of 24. Unavailable history is outside these measured subtotals.</sub>
+<sub>History snapshot dated Dec 4, 2026. Repository count covers all non-archived repositories owned on GitHub, including infrastructure. Count observed 2026-12-04T18:41:02.689Z. Commits cover 23 of 24 repositories; source lines cover 23 of 24. Unavailable history is outside these measured subtotals.</sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/commits.dark.svg">
-  <img src="assets/commits.light.svg" alt="Commits per repository — Other repositories 5,259; ParentPod 2,904; RealInvestorX 1,571; Longevity 1,464; Apex 1,142; TheLoop 795; JaLingo 617; EngiByte 612; ReliefFlow 454; Bid Spotter 193. ~15K measured total." width="100%">
+  <img src="assets/commits.light.svg" alt="Commits per repository — Other repositories 5,472; ParentPod 2,913; RealInvestorX 1,613; Longevity 1,468; Apex 1,153; TheLoop 800; EngiByte 689; JaLingo 637; ReliefFlow 539; Bid Spotter 200. ~15.5K measured total." width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/languages.dark.svg">
-  <img src="assets/languages.light.svg" alt="Language mix across 2074K lines of tracked source — TypeScript 54.9%, JavaScript 23.5%, Python 14.4%, CSS 4.3%, PHP 1.3%, SQL 1.0%, Other 0.6%." width="100%">
+  <img src="assets/languages.light.svg" alt="Language mix across 2105K lines of tracked source — TypeScript 54.5%, JavaScript 23.7%, Python 14.5%, CSS 4.3%, PHP 1.3%, SQL 1.0%, Other 0.6%." width="100%">
 </picture>
 
 ## Recently shipped
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/velocity.dark.svg">
-  <img src="assets/velocity.light.svg" alt="Shipping cadence over the trailing 90 days — JaLingo 546 commits; RealInvestorX 499 commits; EngiByte 495 commits; ReliefFlow 454 commits; Compliance OS 395 commits; Longevity 377 commits; ParentPod 317 commits; Apex 280 commits; Bid Spotter 166 commits; TheLoop 164 commits." width="100%">
+  <img src="assets/velocity.light.svg" alt="Shipping cadence over the trailing 90 days — EngiByte 564 commits; JaLingo 564 commits; ReliefFlow 539 commits; RealInvestorX 517 commits; Longevity 372 commits; Compliance OS 361 commits; ParentPod 314 commits; Apex 287 commits; Bid Spotter 163 commits; TheLoop 163 commits." width="100%">
 </picture>
 
-<sub>Still shipping — latest version and commit volume over the last 90 days, as of Dec 3, 2026. Regenerated from git, not hand-edited.</sub>
+<sub>Still shipping — latest version and commit volume over the last 90 days, as of Dec 4, 2026. Regenerated from git, not hand-edited.</sub>
 
 | Product | Latest | Commits · 90d |
 |---|---|---|
-| **JaLingo** | `v0.5.1` | 546 |
-| **RealInvestorX** | `v5.52.1` | 499 |
-| **EngiByte** | `v1.3.4` | 495 |
-| **ReliefFlow** | `v2.0.0` | 454 |
-| **Compliance OS** | `v3.43.3` | 395 |
-| **Longevity** | `v2.0.234` | 377 |
-| **ParentPod** | `v2.62.486` | 317 |
-| **Apex** | `v0.2.8` | 280 |
-| **Bid Spotter** | `v2.1.0` | 166 |
-| **TheLoop** | `v1.2.3` | 164 |
+| **EngiByte** | `v1.3.4` | 564 |
+| **JaLingo** | `v0.5.1` | 564 |
+| **ReliefFlow** | `v2.0.0` | 539 |
+| **RealInvestorX** | `v5.53.4` | 517 |
+| **Longevity** | `v2.0.234` | 372 |
+| **Compliance OS** | `v3.43.3` | 361 |
+| **ParentPod** | `v2.62.486` | 314 |
+| **Apex** | `v0.2.8` | 287 |
+| **Bid Spotter** | `v2.1.0` | 163 |
+| **TheLoop** | `v1.2.3` | 163 |
 
 ## Selected work
 
