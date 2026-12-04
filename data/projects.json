@@ -7,6 +7,7 @@
     "employer": "a large energy company",
     "location": "Chicago",
     "hub": "https://beyondvolatility.com",
+    "lastUpdated": "2026-12-04",
     "github": "https://github.com/rockeish",
     "linkedin": "https://www.linkedin.com/in/rockeish-mckenzie-p-e-8b83212a/"
   },
@@ -190,7 +191,7 @@
     "**Test the behavior and the failure path** — a bugfix starts with a failing test that reproduces it.",
     "**Secrets stay out of source control** — builds and deploys receive them through environment configuration or managed secret stores; only public client configuration ships.",
     "**Authorization belongs server-side** — Firestore rules and Supabase RLS protect current privileged paths.",
-    "**Tiered CI** (active / dabble / parked) keeps Actions minutes low; CLI-first deploys through the release gate.",
+    "**One fast CI check per app** keeps builds cheap: a green build merges, then deploys through the release gate and is verified live.",
     "**Conflicts are resolved before merge** — semantic conflicts stop for review and a new validation pass.",
     "**Accessibility & cross-platform** — semantic markup, keyboard paths, and Capacitor guards for native builds."
   ],
@@ -356,13 +357,13 @@
       "url": "https://compliance.beyondvolatility.com/",
       "repo": "compliance",
       "highlights": [
-        "Governed NERC library with 111 standards and 694 requirements; evidence management and role-based review workflows"
+        "Governed NERC library with 117 standards and 789 requirements; evidence management and role-based review workflows"
       ]
     },
     {
       "name": "Bid Spotter",
       "category": "Data & analysis",
-      "status": "Live · pilot pending",
+      "status": "Live",
       "tagline": "Government work you can answer, ranked daily.",
       "blurb": "A mobile-first shortlist of federal, grant, state and local opportunities, with deadline clarity and set-aside truth on every card.",
       "stack": [

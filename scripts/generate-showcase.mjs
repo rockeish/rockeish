@@ -559,7 +559,8 @@ export function buildReadme(d, act) {
     nav,
   ];
   const body = S.map((s) => `## ${s.title}\n\n${s.body}`);
-  const footer = `---\n\n<sub>App repositories are private — this work ships to production, not public forks. This entire page — copy, tables, and every animated SVG (light + dark) — is generated from data (<a href="data/projects.json">projects.json</a> + <a href="data/activity.json">activity.json</a>) by <a href="scripts/generate-showcase.mjs"><code>generate-showcase.mjs</code></a> and refreshed by a stamp-guarded local schedule. Short link to this page → <b><a href="${d.profile.github || 'https://github.com/rockeish'}">github.com/rockeish</a></b> · full portfolio → <b><a href="${d.profile.hub}">beyondvolatility.com</a></b>.</sub>`;
+  const updated = d.profile.lastUpdated ? `Last updated: ${d.profile.lastUpdated}\n\n` : '';
+  const footer = `---\n\n${updated}<sub>App repositories are private — this work ships to production, not public forks. This entire page — copy, tables, and every animated SVG (light + dark) — is generated from data (<a href="data/projects.json">projects.json</a> + <a href="data/activity.json">activity.json</a>) by <a href="scripts/generate-showcase.mjs"><code>generate-showcase.mjs</code></a> and refreshed by a stamp-guarded local schedule. Short link to this page → <b><a href="${d.profile.github || 'https://github.com/rockeish'}">github.com/rockeish</a></b> · full portfolio → <b><a href="${d.profile.hub}">beyondvolatility.com</a></b>.</sub>`;
 
   return [...header, ...body, footer].join('\n\n') + '\n';
 }
