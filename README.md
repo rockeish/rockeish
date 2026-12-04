@@ -123,7 +123,7 @@ Shared standards and repository-specific release gates connect each change to te
 | **[RealInvestorX](https://realinvestorx.beyondvolatility.com/)** <br><sub>`Live`</sub> | Real-estate deal review with explicit assumptions. | TypeScript · React · Express · Turborepo · Supabase | [Live ↗](https://realinvestorx.beyondvolatility.com/) |
 | **[Apex](https://apex.beyondvolatility.com/)** <br><sub>`Live · personal tool`</sub> | Personal-finance & FIRE planning. | TypeScript · React · Vite · Supabase | [Live ↗](https://apex.beyondvolatility.com/) |
 | **[Compliance OS](https://compliance.beyondvolatility.com/)** <br><sub>`Parked`</sub> | Controls & audit-evidence platform. | TypeScript · React · Firebase | [Live ↗](https://compliance.beyondvolatility.com/) |
-| **[Bid Spotter](https://bidspotter.beyondvolatility.com)** <br><sub>`Live · pilot pending`</sub> | Government work you can answer, ranked daily. | TypeScript · React · Vite · Firebase | [Live ↗](https://bidspotter.beyondvolatility.com) |
+| **[Bid Spotter](https://bidspotter.beyondvolatility.com)** <br><sub>`Live`</sub> | Government work you can answer, ranked daily. | TypeScript · React · Vite · Firebase | [Live ↗](https://bidspotter.beyondvolatility.com) |
 | **[EngiByte](https://engibyte.beyondvolatility.com)** <br><sub>`Live · revived 2026-07-11`</sub> | Scroll less. Know more. | TypeScript · React Native · Expo · Firebase | [Live ↗](https://engibyte.beyondvolatility.com) |
 | **[JaLingo](https://jalingo.beyondvolatility.com)** <br><sub>`Live · founders season`</sub> | Learn Patwa from the people who speak it. | TypeScript · Next.js · React · Firebase | [Live ↗](https://jalingo.beyondvolatility.com) |
 | **[ReliefFlow](https://reliefflow.beyondvolatility.com)** <br><sub>`Live`</sub> | Your daily reset. | TypeScript · Next.js · React · Firebase | [Live ↗](https://reliefflow.beyondvolatility.com) |
@@ -167,7 +167,7 @@ Shared standards and repository-specific release gates connect each change to te
 - **Test the behavior and the failure path** — a bugfix starts with a failing test that reproduces it.
 - **Secrets stay out of source control** — builds and deploys receive them through environment configuration or managed secret stores; only public client configuration ships.
 - **Authorization belongs server-side** — Firestore rules and Supabase RLS protect current privileged paths.
-- **Tiered CI** (active / dabble / parked) keeps Actions minutes low; CLI-first deploys through the release gate.
+- **One fast CI check per app** keeps builds cheap: a green build merges, then deploys through the release gate and is verified live.
 - **Conflicts are resolved before merge** — semantic conflicts stop for review and a new validation pass.
 - **Accessibility & cross-platform** — semantic markup, keyboard paths, and Capacitor guards for native builds.
 
@@ -184,5 +184,7 @@ Shared standards and repository-specific release gates connect each change to te
 </p>
 
 ---
+
+Last updated: 2026-12-04
 
 <sub>App repositories are private — this work ships to production, not public forks. This entire page — copy, tables, and every animated SVG (light + dark) — is generated from data (<a href="data/projects.json">projects.json</a> + <a href="data/activity.json">activity.json</a>) by <a href="scripts/generate-showcase.mjs"><code>generate-showcase.mjs</code></a> and refreshed by a stamp-guarded local schedule. Short link to this page → <b><a href="https://github.com/rockeish">github.com/rockeish</a></b> · full portfolio → <b><a href="https://beyondvolatility.com">beyondvolatility.com</a></b>.</sub>
