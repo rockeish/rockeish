@@ -1,10 +1,10 @@
 {
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-04",
   "window": "90d",
   "repoCount": {
     "source": "github",
     "method": "gh-repo-list",
-    "asOf": "2026-12-03T12:41:04.581Z",
+    "asOf": "2026-12-04T18:41:02.689Z",
     "count": 24,
     "complete": true,
     "enumerationLimit": 1000,
@@ -18,115 +18,115 @@
   },
   "repos": [
     {
-      "name": "JaLingo",
-      "lastShipped": "2026-12-03",
-      "recent": 546,
-      "version": "v0.5.1"
-    },
-    {
-      "name": "RealInvestorX",
-      "lastShipped": "2026-12-03",
-      "recent": 499,
-      "version": "v5.52.1"
-    },
-    {
       "name": "EngiByte",
-      "lastShipped": "2026-12-03",
-      "recent": 495,
+      "lastShipped": "2026-12-04",
+      "recent": 564,
       "version": "v1.3.4"
     },
     {
+      "name": "JaLingo",
+      "lastShipped": "2026-12-04",
+      "recent": 564,
+      "version": "v0.5.1"
+    },
+    {
       "name": "ReliefFlow",
-      "lastShipped": "2026-12-02",
-      "recent": 454,
+      "lastShipped": "2026-12-04",
+      "recent": 539,
       "version": "v2.0.0"
     },
     {
-      "name": "Compliance OS",
-      "lastShipped": "2026-12-02",
-      "recent": 395,
-      "version": "v3.43.3"
+      "name": "RealInvestorX",
+      "lastShipped": "2026-12-04",
+      "recent": 517,
+      "version": "v5.53.4"
     },
     {
       "name": "Longevity",
-      "lastShipped": "2026-12-03",
-      "recent": 377,
+      "lastShipped": "2026-12-04",
+      "recent": 372,
       "version": "v2.0.234"
     },
     {
+      "name": "Compliance OS",
+      "lastShipped": "2026-12-04",
+      "recent": 361,
+      "version": "v3.43.3"
+    },
+    {
       "name": "ParentPod",
-      "lastShipped": "2026-12-02",
-      "recent": 317,
+      "lastShipped": "2026-12-04",
+      "recent": 314,
       "version": "v2.62.486"
     },
     {
       "name": "Apex",
-      "lastShipped": "2026-12-03",
-      "recent": 280,
+      "lastShipped": "2026-12-04",
+      "recent": 287,
       "version": "v0.2.8"
     },
     {
       "name": "Bid Spotter",
-      "lastShipped": "2026-12-03",
-      "recent": 166,
+      "lastShipped": "2026-12-04",
+      "recent": 163,
       "version": "v2.1.0"
     },
     {
       "name": "TheLoop",
-      "lastShipped": "2026-12-03",
-      "recent": 164,
+      "lastShipped": "2026-12-04",
+      "recent": 163,
       "version": "v1.2.3"
     },
     {
       "name": "this profile",
-      "lastShipped": "2026-12-02",
-      "recent": 93,
+      "lastShipped": "2026-12-04",
+      "recent": 90,
       "version": null
     }
   ],
   "metrics": {
-    "asOf": "2026-12-03",
-    "commits": 15011,
+    "asOf": "2026-12-04",
+    "commits": 15484,
     "commitsByRepo": [
       {
         "label": "Other repositories",
-        "commits": 5259
+        "commits": 5472
       },
       {
         "label": "ParentPod",
-        "commits": 2904
+        "commits": 2913
       },
       {
         "label": "RealInvestorX",
-        "commits": 1571
+        "commits": 1613
       },
       {
         "label": "Longevity",
-        "commits": 1464
+        "commits": 1468
       },
       {
         "label": "Apex",
-        "commits": 1142
+        "commits": 1153
       },
       {
         "label": "TheLoop",
-        "commits": 795
-      },
-      {
-        "label": "JaLingo",
-        "commits": 617
+        "commits": 800
       },
       {
         "label": "EngiByte",
-        "commits": 612
+        "commits": 689
+      },
+      {
+        "label": "JaLingo",
+        "commits": 637
       },
       {
         "label": "ReliefFlow",
-        "commits": 454
+        "commits": 539
       },
       {
         "label": "Bid Spotter",
-        "commits": 193
+        "commits": 200
       }
     ],
     "appsInProduction": 9,
@@ -135,32 +135,32 @@
       "scope": "owned non-archived repositories",
       "expected": 24,
       "inventoryDigest": "4c71689b15e4df38d38ffc11fb898d494030c67b2c0ae9f5683559af962db0ee",
-      "revisionDigest": "c1f2e34805826868f484dc0841bd7cb5818bfa96a07c860bf279d4f5c69a853a",
+      "revisionDigest": "cdeb210ec523144a4dfecc9203f661319dab33f885e1f80759f2343800276af2",
       "commitsMeasured": 23,
       "sourceMeasured": 23
     },
-    "trackedFiles": 40082,
-    "linesOfSource": 2074354,
+    "trackedFiles": 40684,
+    "linesOfSource": 2104743,
     "languages": [
       {
         "name": "TypeScript",
-        "lines": 1138383
+        "lines": 1148120
       },
       {
         "name": "JavaScript",
-        "lines": 487407
+        "lines": 498847
       },
       {
         "name": "Python",
-        "lines": 298799
+        "lines": 306121
       },
       {
         "name": "CSS",
-        "lines": 89324
+        "lines": 90770
       },
       {
         "name": "PHP",
-        "lines": 26055
+        "lines": 26394
       },
       {
         "name": "SQL",
@@ -168,7 +168,7 @@
       },
       {
         "name": "Other",
-        "lines": 13091
+        "lines": 13196
       }
     ]
   }
