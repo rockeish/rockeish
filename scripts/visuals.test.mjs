@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fmtBig, fmtShort } from './showcase-format.mjs';
-import { initials, treemap, wrapLines } from './visuals.mjs';
+import { initials, wrapLines } from './visuals.mjs';
 import { renderAll, buildReadme } from './generate-showcase.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -110,17 +110,6 @@ test('the single-line diagram energizes exactly the products shipped in the last
   assert.equal((svg.match(/class="halo"/g) || []).length, fresh.length, 'one glow per energized product');
 });
 
-test('treemap tiles the area exactly without overlap', () => {
-  const cells = treemap([{ value: 50 }, { value: 30 }, { value: 12 }, { value: 8 }], 0, 0, 400, 200);
-  const area = cells.reduce((n, c) => n + c.w * c.h, 0);
-  assert.ok(Math.abs(area - 400 * 200) < 1);
-  for (const c of cells) assert.ok(c.x >= -0.01 && c.y >= -0.01 && c.x + c.w <= 400.01 && c.y + c.h <= 200.01);
-  for (let i = 0; i < cells.length; i++) for (let j = i + 1; j < cells.length; j++) {
-    const a = cells[i], b = cells[j];
-    assert.ok(!(a.x < b.x + b.w - 0.01 && b.x < a.x + a.w - 0.01 && a.y < b.y + b.h - 0.01 && b.y < a.y + a.h - 0.01), 'tiles do not overlap');
-  }
-});
-
 test('label helpers never drop words', () => {
   assert.deepEqual(wrapLines('App Store · Google Play', 13), ['App Store ·', 'Google Play']);
   const detail = projects.pipeline.map((p) => p.detail);
@@ -189,5 +178,16 @@ test('every product label in the single-line diagram keeps 8px inside its box', 
     const labels = textBoxes(svg).filter((b) => b.top >= box.y && b.bottom <= box.y + 58 && (b.left + b.right) / 2 > box.x && (b.left + b.right) / 2 < box.x + box.w);
     assert.ok(labels.length >= 2);
     for (const b of labels) assert.ok(b.left >= box.x + 8 && b.right <= box.x + box.w - 8, `"${b.content}" is tighter than 8px to its box`);
+  }
+});
+
+test('every label stays at least 10px tall on a 340px phone column', () => {
+  for (const [name, themes] of Object.entries(renderAll())) {
+    const svg = themes.dark;
+    const w = Number(/viewBox="0 0 (\d+)/.exec(svg)[1]);
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const px = Number(attr(m[1], 'font-size')) * Math.min(1, 340 / w);
+      assert.ok(px >= 10, `${name}: "${decode(m[2])}" renders at ${px.toFixed(1)}px on a phone`);
+    }
   }
 });

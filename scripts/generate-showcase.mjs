@@ -17,7 +17,7 @@
  *   assets/pipeline.{light,dark}.svg  — ship pipeline as a gated circuit
  *   assets/languages.{light,dark}.svg — language donut
  *   assets/cadence.{light,dark}.svg   — 90-day commit dial (from activity)
- *   assets/commits.{light,dark}.svg   — commit treemap
+ *   assets/commits.{light,dark}.svg   — ranked commit bars
  *   README.md                         — the whole file
  *
  * SVGs are self-contained (own background, system fonts, no external refs).
@@ -130,14 +130,14 @@ function picture(name, alt, width, center = false) {
   return center ? `<p align="center">${pic}</p>` : pic;
 }
 
-function selectedWorkTable(projects) {
-  const rows = projects.map((p) => {
-    let link = p.url ? `[Live ↗](${p.url})` : '—';
+/** One short entry per project: reads top to bottom on a phone instead of a four-column table. */
+function selectedWorkList(projects) {
+  return projects.map((p) => {
+    let link = p.url ? `[Live ↗](${p.url})` : null;
     if (p.links?.appStore) link = `[App Store ↗](${p.links.appStore}) · [Play ↗](${p.links.googlePlay})`;
     const name = p.url ? `**[${p.name}](${p.url})**` : `**${p.name}**`;
-    return `| ${name} <br><sub>\`${p.status}\`</sub> | ${p.tagline} | ${p.stack.join(' · ')} | ${link} |`;
+    return `- ${name} · \`${p.status}\`  \n  ${p.tagline}  \n  <sub>${[p.stack.join(' · '), link].filter(Boolean).join(' · ')}</sub>`;
   }).join('\n');
-  return `| Project | What it does | Stack | Live |\n|---|---|---|---|\n${rows}`;
 }
 function deepDive(p) {
   const body = Object.entries(p.deepdive).map(([k, v]) => `**${k}.** ${v}`).join('\n\n');
@@ -218,11 +218,10 @@ export function buildReadme(d, act) {
     hasActivity ? picture('cadence', alt('cadence'), 380, true) : null,
     picture('commits', alt('commits'), '100%'));
 
-  add('Recently shipped', 'Recently shipped', recentlyShipped(act));
   add('Time', 'Where the time goes', wakaSection(d.waka));
 
   add('Selected work', 'Selected work',
-    selectedWorkTable(d.projects),
+    selectedWorkList(d.projects),
     d.projects.filter((p) => p.deepdive).map(deepDive).join('\n\n'),
     stackDetails(d.stack));
 
