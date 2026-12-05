@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero.dark.svg">
-  <img src="assets/hero.light.svg" alt="Rock — Reliability &amp; systems engineer · full-stack builder. 24 repositories, 15.5K measured commits, 2105K measured lines of source, 9 apps in production, 1 engineer." width="100%">
+  <img src="assets/hero.light.svg" alt="Rock, Reliability &amp; systems engineer · full-stack builder. 24 repositories, 15.5K commits, 2.1M source lines, 9 live apps, 1 engineer. Snapshot 2026-12-04." width="100%">
 </picture>
 
 <p align="center">
@@ -19,7 +19,7 @@
 <p align="center">
   <a href="#what-i-build">What I build</a>
   &nbsp;·&nbsp;
-  <a href="#the-ecosystem">Ecosystem</a>
+  <a href="#the-portfolio">Portfolio</a>
   &nbsp;·&nbsp;
   <a href="#how-i-ship">How I ship</a>
   &nbsp;·&nbsp;
@@ -44,26 +44,26 @@ By day, I lead reliability-compliance work in the energy sector. Outside that ro
 - Operating **ParentPod** across web, iOS, and Android, and **Longevity**, which turns one short daily log into a read on today's energy and the long view.
 - Maintaining the shared delivery system: isolated worktrees, automated tests, security gates, deployment checks, and documentation freshness.
 
-## The ecosystem
+## The portfolio
 
-24 repositories, one system: a shared hub for distribution, a portfolio of products, two back ends, and native + web delivery connected by common release controls.
+24 repositories, one system: a shared hub for distribution, a portfolio of products, two back ends, and native + web delivery connected by common release controls. 10 of 10 products shipped in the last two weeks and are drawn energized.
 
-<p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/orbit.dark.svg">
-  <img src="assets/orbit.light.svg" alt="Portfolio constellation — ParentPod, Longevity, RealInvestorX, Apex, Compliance OS, Bid Spotter, EngiByte, JaLingo, ReliefFlow, TheLoop and the Beyond Volatility hub connected through shared infrastructure, run by one engineer." width="680">
-</picture></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/grid.dark.svg">
+  <img src="assets/grid.light.svg" alt="Single-line diagram of the portfolio. A delivery bus is fed by Beyond Volatility, Firebase / Firestore, Supabase + pgvector, Vercel, Firebase Hosting, App Store · Google Play, and feeds 10 products. 10 of 10 shipped in the last 14 days and are drawn energized: ParentPod, Longevity, RealInvestorX, Apex, Compliance OS, Bid Spotter, EngiByte, JaLingo, ReliefFlow, TheLoop." width="100%">
+</picture>
 
-<p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/ecosystem.dark.svg">
-  <img src="assets/ecosystem.light.svg" alt="Ecosystem map — Beyond Volatility hub, products, Firebase and Supabase back ends, Vercel, Firebase Hosting, app-store delivery, and shared release controls." width="680">
-</picture></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tiles.dark.svg">
+  <img src="assets/tiles.light.svg" alt="Product meters. ParentPod v2.62.486, last shipped 2026-12-04, 314 commits in 90 days; Longevity v2.0.234, last shipped 2026-12-04, 372 commits in 90 days; RealInvestorX v5.53.4, last shipped 2026-12-04, 517 commits in 90 days; Apex v0.2.8, last shipped 2026-12-04, 287 commits in 90 days; Compliance OS v3.43.3, last shipped 2026-12-04, 361 commits in 90 days; Bid Spotter v2.1.0, last shipped 2026-12-04, 163 commits in 90 days; EngiByte v1.3.4, last shipped 2026-12-04, 564 commits in 90 days; JaLingo v0.5.1, last shipped 2026-12-04, 564 commits in 90 days; ReliefFlow v2.0.0, last shipped 2026-12-04, 539 commits in 90 days; TheLoop v1.2.3, last shipped 2026-12-04, 163 commits in 90 days." width="100%">
+</picture>
 
 ## How I ship
 
-<p align="center"><picture>
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline.dark.svg">
-  <img src="assets/pipeline.light.svg" alt="Ship pipeline — scope the change, build in isolation, run focused quality and security checks, deploy, verify, and update operating documentation." width="680">
-</picture></p>
+  <img src="assets/pipeline.light.svg" alt="Delivery pipeline drawn as a circuit with four gates: PLAN: Intent → a scoped change plan with acceptance criteria and explicit constraints. BUILD: Changes proceed in isolated worktrees with focused tests and reviewable diffs. VERIFY: Tests, typecheck, lint, security checks, and targeted adversarial review. SHIP: Version → deploy → health check → documentation and changelog update." width="100%">
+</picture>
 
 Shared standards and repository-specific release gates connect each change to tests, review, deployment verification, and documentation updates.
 
@@ -82,22 +82,33 @@ Shared standards and repository-specific release gates connect each change to te
 
 <sub>History snapshot dated Dec 4, 2026. Repository count covers all non-archived repositories owned on GitHub, including infrastructure. Count observed 2026-12-04T18:41:02.689Z. Commits cover 23 of 24 repositories; source lines cover 23 of 24. Unavailable history is outside these measured subtotals.</sub>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/commits.dark.svg">
-  <img src="assets/commits.light.svg" alt="Commits per repository — Other repositories 5,472; ParentPod 2,913; RealInvestorX 1,613; Longevity 1,468; Apex 1,153; TheLoop 800; EngiByte 689; JaLingo 637; ReliefFlow 539; Bid Spotter 200. ~15.5K measured total." width="100%">
-</picture>
+<table>
+<tr>
+<td width="50%">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/languages.dark.svg">
-  <img src="assets/languages.light.svg" alt="Language mix across 2105K lines of tracked source — TypeScript 54.5%, JavaScript 23.7%, Python 14.5%, CSS 4.3%, PHP 1.3%, SQL 1.0%, Other 0.6%." width="100%">
+  <img src="assets/languages.light.svg" alt="Language mix across 2.1M lines of tracked source: TypeScript 54.5%, JavaScript 23.7%, Python 14.5%, CSS 4.3%, PHP 1.3%, SQL 1.0%, Other 0.6%." width="100%">
+</picture>
+
+</td>
+<td width="50%">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cadence.dark.svg">
+  <img src="assets/cadence.light.svg" alt="Cadence dial of commits over the trailing 90 days, as of 2026-12-04: EngiByte 564; JaLingo 564; ReliefFlow 539; RealInvestorX 517; Longevity 372; Compliance OS 361; ParentPod 314; Apex 287; Bid Spotter 163; TheLoop 163. 3,844 in total." width="100%">
+</picture>
+
+</td>
+</tr>
+</table>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/commits.dark.svg">
+  <img src="assets/commits.light.svg" alt="Treemap of measured commits by repository, 15.5K in total: Other repositories 5,472; ParentPod 2,913; RealInvestorX 1,613; Longevity 1,468; Apex 1,153; TheLoop 800; EngiByte 689; JaLingo 637; ReliefFlow 539; Bid Spotter 200." width="100%">
 </picture>
 
 ## Recently shipped
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/velocity.dark.svg">
-  <img src="assets/velocity.light.svg" alt="Shipping cadence over the trailing 90 days — EngiByte 564 commits; JaLingo 564 commits; ReliefFlow 539 commits; RealInvestorX 517 commits; Longevity 372 commits; Compliance OS 361 commits; ParentPod 314 commits; Apex 287 commits; Bid Spotter 163 commits; TheLoop 163 commits." width="100%">
-</picture>
 
 <sub>Still shipping — latest version and commit volume over the last 90 days, as of Dec 4, 2026. Regenerated from git, not hand-edited.</sub>
 

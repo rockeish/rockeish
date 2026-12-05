@@ -1,53 +1,81 @@
-<svg width="720" height="484" viewBox="0 0 720 484" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ship pipeline — plan, build, verify, ship">
-  <defs>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#0969da"/><stop offset="1" stop-color="#8250df"/>
-    </linearGradient>
-    <filter id="soft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="42"/></filter>
-  </defs>
+<svg width="760" height="310" viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Delivery pipeline drawn as a circuit with four gates: PLAN: Intent → a scoped change plan with acceptance criteria and explicit constraints. BUILD: Changes proceed in isolated worktrees with focused tests and reviewable diffs. VERIFY: Tests, typecheck, lint, security checks, and targeted adversarial review. SHIP: Version → deploy → health check → documentation and changelog update.">
   <style>
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } }
-    @keyframes growX { from { transform: scaleX(0); } }
-    @keyframes blink { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
-    @keyframes sweep { to { transform: translateX(900px); } }
-    @keyframes drift { to { transform: translate(30px, 16px); } }
-    .fade { animation: fadeUp .7s cubic-bezier(.22,.7,.25,1) backwards; }
-    .grow { animation: growX .9s cubic-bezier(.22,.7,.25,1) backwards; }
+    @keyframes scroll { to { transform: translateX(190px); } }
+    @keyframes flow { from { stroke-dashoffset: 5; } to { stroke-dashoffset: -100; } }
+    @keyframes halo { 0%, 100% { opacity: .25; } 50% { opacity: .85; } }
+    @keyframes blink { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+    @keyframes gauge { from { stroke-opacity: .55; } }
+    @keyframes lit { 0%, 100% { stroke-opacity: .5; } 6%, 20% { stroke-opacity: 1; } }
+    @keyframes litfill { 0%, 100% { fill-opacity: 0; } 6%, 20% { fill-opacity: .22; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes scan { to { transform: translateX(var(--span, 700px)); } }
+    .scroll { animation: scroll 7s linear infinite; }
+    .flow { stroke-dasharray: 5 195; stroke-dashoffset: 5; stroke-linecap: round; animation: flow 3.2s linear infinite; }
+    .halo { animation: halo 2.8s ease-in-out infinite; }
     .blink { animation: blink 2.4s ease-in-out infinite; }
-    .sweep { animation: sweep 3.8s linear infinite; }
-    .drift { animation: drift 13s ease-in-out infinite alternate; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    .gauge { animation: gauge 1.6s ease-out; }
+    .gate { animation: lit 6s ease-in-out infinite; }
+    .gatefill { animation: litfill 6s ease-in-out infinite; }
+    .spin { animation: spin 90s linear infinite; }
+    .scan { animation: scan 9s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .flow, .scan { display: none; } }
   </style>
-  <rect x="0.5" y="0.5" width="719" height="483" rx="18" fill="#ffffff" stroke="#d1d9e0"/>
-  <text x="32" y="36" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#59636e">How I ship — intent in, reviewed &amp; deployed changes out</text>
-  <line x1="50" y1="94" x2="50" y2="412" stroke="#d1d9e0" stroke-width="2"/>
-  <circle cx="50" cy="94" r="15" fill="#eaeef2" stroke="#d1d9e0"/>
-  <text x="50" y="100" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="url(#accent)" text-anchor="middle">1</text>
-  <circle cx="50" cy="200" r="15" fill="#eaeef2" stroke="#d1d9e0"/>
-  <text x="50" y="206" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="url(#accent)" text-anchor="middle">2</text>
-  <circle cx="50" cy="306" r="15" fill="#eaeef2" stroke="#d1d9e0"/>
-  <text x="50" y="312" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="url(#accent)" text-anchor="middle">3</text>
-  <circle cx="50" cy="412" r="15" fill="#eaeef2" stroke="#d1d9e0"/>
-  <text x="50" y="418" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="url(#accent)" text-anchor="middle">4</text>
-  <circle r="9" fill="#0969da" opacity="0.25"><animateMotion path="M 50 94 L 50 412" dur="5s" repeatCount="indefinite"/></circle>
-  <circle r="4.5" fill="url(#accent)"><animateMotion path="M 50 94 L 50 412" dur="5s" repeatCount="indefinite"/></circle>
-  <g class="fade" style="animation-delay:0.15s">
-  <rect x="80" y="62" width="608" height="84" rx="12" fill="#f6f8fa" stroke="#d1d9e0"/>
-  <text x="102" y="100" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1" fill="#1f2328">PLAN</text>
-  <text x="102" y="122" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#59636e">Intent → a scoped change plan with acceptance criteria and explicit</text>
-  <text x="102" y="142" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#59636e">constraints</text>
-</g><g class="fade" style="animation-delay:0.33s">
-  <rect x="80" y="168" width="608" height="84" rx="12" fill="#f6f8fa" stroke="#d1d9e0"/>
-  <text x="102" y="206" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1" fill="#1f2328">BUILD</text>
-  <text x="102" y="228" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#59636e">Changes proceed in isolated worktrees with focused tests and reviewable</text>
-  <text x="102" y="248" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#59636e">diffs</text>
-</g><g class="fade" style="animation-delay:0.51s">
-  <rect x="80" y="274" width="608" height="84" rx="12" fill="#f6f8fa" stroke="#d1d9e0"/>
-  <text x="102" y="312" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1" fill="#1f2328">VERIFY</text>
-  <text x="102" y="334" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#59636e">Tests, typecheck, lint, security checks, and targeted adversarial review</text>
-</g><g class="fade" style="animation-delay:0.69s">
-  <rect x="80" y="380" width="608" height="84" rx="12" fill="#f6f8fa" stroke="#d1d9e0"/>
-  <text x="102" y="418" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="1" fill="#1f2328">SHIP</text>
-  <text x="102" y="440" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" fill="#59636e">Version → deploy → health check → documentation and changelog update</text>
-</g>
+  <rect x="0.5" y="0.5" width="759" height="309" rx="16" fill="#fbfcfd" stroke="#c4d1da"/>
+  <text x="32" y="30" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#4a6171">How a change ships: intent in, reviewed and deployed change out</text>
+  <path d="M119 108H641" stroke="#c4d1da" stroke-width="3" fill="none"/>
+  <path d="M32 172H728" stroke="#c4d1da" stroke-dasharray="2 7" fill="none"/>
+  <path class="flow" pathLength="100" d="M119 108H641" stroke="#15803d" stroke-width="4" fill="none" style="animation-duration:6s"/>
+  <g>
+  <rect class="gatefill" x="85" y="74" width="68" height="68" rx="14" fill="#0369a1" fill-opacity="0" style="animation-delay:0.0s"/>
+  <rect class="gate" x="85" y="74" width="68" height="68" rx="14" fill="none" stroke="#0369a1" stroke-width="2.5" stroke-opacity="0.85" style="animation-delay:0.0s"/>
+  <circle cx="81" cy="108" r="4" fill="#fbfcfd" stroke="#0369a1" stroke-width="2"/>
+  <circle cx="157" cy="108" r="4" fill="#fbfcfd" stroke="#0369a1" stroke-width="2"/>
+  <g transform="translate(119 108)"><path d="M-9 -12h18a2 2 0 0 1 2 2v20a2 2 0 0 1 -2 2h-18a2 2 0 0 1 -2 -2v-20a2 2 0 0 1 2 -2zM-5 -4h10M-5 1h10M-5 6h5" fill="none" stroke="#0369a1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="119" y="60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" text-anchor="middle" letter-spacing="2" fill="#4a6171">01</text>
+  <text x="119" y="202" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="1.5" fill="#0f2230">PLAN</text>
+  <text x="119" y="228" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">Intent → a scoped</text>
+  <text x="119" y="246" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">change plan with</text>
+  <text x="119" y="264" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">acceptance criteria</text>
+  <text x="119" y="282" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">and explicit</text>
+  <text x="119" y="300" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">constraints</text>
+  </g>
+  <g>
+  <rect class="gatefill" x="259" y="74" width="68" height="68" rx="14" fill="#047857" fill-opacity="0" style="animation-delay:1.5s"/>
+  <rect class="gate" x="259" y="74" width="68" height="68" rx="14" fill="none" stroke="#047857" stroke-width="2.5" stroke-opacity="0.85" style="animation-delay:1.5s"/>
+  <circle cx="255" cy="108" r="4" fill="#fbfcfd" stroke="#047857" stroke-width="2"/>
+  <circle cx="331" cy="108" r="4" fill="#fbfcfd" stroke="#047857" stroke-width="2"/>
+  <g transform="translate(293 108)"><path d="M-6 -8l-8 8l8 8M6 -8l8 8l-8 8M3 -12l-6 24" fill="none" stroke="#047857" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="293" y="60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" text-anchor="middle" letter-spacing="2" fill="#4a6171">02</text>
+  <text x="293" y="202" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="1.5" fill="#0f2230">BUILD</text>
+  <text x="293" y="228" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">Changes proceed in</text>
+  <text x="293" y="246" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">isolated worktrees</text>
+  <text x="293" y="264" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">with focused tests and</text>
+  <text x="293" y="282" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">reviewable diffs</text>
+  </g>
+  <g>
+  <rect class="gatefill" x="433" y="74" width="68" height="68" rx="14" fill="#b45309" fill-opacity="0" style="animation-delay:3.0s"/>
+  <rect class="gate" x="433" y="74" width="68" height="68" rx="14" fill="none" stroke="#b45309" stroke-width="2.5" stroke-opacity="0.85" style="animation-delay:3.0s"/>
+  <circle cx="429" cy="108" r="4" fill="#fbfcfd" stroke="#b45309" stroke-width="2"/>
+  <circle cx="505" cy="108" r="4" fill="#fbfcfd" stroke="#b45309" stroke-width="2"/>
+  <g transform="translate(467 108)"><path d="M0 -13l11 5v10c0 6 -5 10 -11 12c-6 -2 -11 -6 -11 -12v-10zM-5 1l4 4l7 -9" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="467" y="60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" text-anchor="middle" letter-spacing="2" fill="#4a6171">03</text>
+  <text x="467" y="202" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="1.5" fill="#0f2230">VERIFY</text>
+  <text x="467" y="228" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">Tests, typecheck,</text>
+  <text x="467" y="246" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">lint, security checks,</text>
+  <text x="467" y="264" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">and targeted</text>
+  <text x="467" y="282" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">adversarial review</text>
+  </g>
+  <g>
+  <rect class="gatefill" x="607" y="74" width="68" height="68" rx="14" fill="#15803d" fill-opacity="0" style="animation-delay:4.5s"/>
+  <rect class="gate" x="607" y="74" width="68" height="68" rx="14" fill="none" stroke="#15803d" stroke-width="2.5" stroke-opacity="0.85" style="animation-delay:4.5s"/>
+  <circle cx="603" cy="108" r="4" fill="#fbfcfd" stroke="#15803d" stroke-width="2"/>
+  <circle cx="679" cy="108" r="4" fill="#fbfcfd" stroke="#15803d" stroke-width="2"/>
+  <g transform="translate(641 108)"><path d="M0 9v-19M-7 -3l7 -7l7 7M-11 14h22" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="641" y="60" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" text-anchor="middle" letter-spacing="2" fill="#4a6171">04</text>
+  <text x="641" y="202" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="1.5" fill="#0f2230">SHIP</text>
+  <text x="641" y="228" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">Version → deploy →</text>
+  <text x="641" y="246" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">health check →</text>
+  <text x="641" y="264" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">documentation and</text>
+  <text x="641" y="282" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#4a6171">changelog update</text>
+  </g>
 </svg>
