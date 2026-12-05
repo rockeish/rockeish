@@ -151,13 +151,17 @@ export function heroSvg(d, act, t) {
     const x = 40 + i * 44;
     return `<path d="M${x} 34h16" stroke="${[t.pa, t.pb, t.pc][i]}" stroke-width="3" stroke-linecap="round"/>${txt(x + 22, 38, p, { fs: 12, weight: 700, mono: true, fill: t.muted })}`;
   }).join('');
-  const inner = `<clipPath id="scope"><rect x="1" y="1" width="${W - 2}" height="${screenH}" rx="15"/></clipPath>
+  const inner = `<linearGradient id="fadeGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.15"/><stop offset="0.6" stop-color="#fff" stop-opacity="0.15"/><stop offset="0.85" stop-color="#fff" stop-opacity="1"/>
+  </linearGradient>
+  <mask id="fadeLeft" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${screenH}"><rect x="0" y="0" width="${W}" height="${screenH}" fill="url(#fadeGrad)"/></mask>
+  <clipPath id="scope"><rect x="1" y="1" width="${W - 2}" height="${screenH}" rx="15"/></clipPath>
   <g clip-path="url(#scope)">
     <rect x="1" y="1" width="${W - 2}" height="${screenH}" fill="${t.panel}" opacity="0.55"/>
     ${grid}
     <path d="${ticks.join('')}" stroke="${t.muted}" stroke-width="1" opacity="0.5" fill="none"/>
     <line x1="0" y1="${mid}" x2="${W}" y2="${mid}" stroke="${t.muted}" opacity="0.35"/>
-    ${waves}
+    <g mask="url(#fadeLeft)">${waves}</g>
     <rect class="scan" x="-6" y="0" width="2" height="${screenH}" fill="${t.pb}" opacity="0.35" style="--span:${W + 12}px"/>
   </g>
   ${legend}
@@ -201,7 +205,9 @@ export function gridSvg(d, act, t) {
   const rows = Math.ceil(list.length / perRow);
   const srcSlot = (W - 2 * mx) / sources.length;
   const busY = (i) => 156 + i * 164;
-  const busH = 18, boxH = 58, boxW = 122, feed = 52;
+  const busH = 18, boxH = 58, boxW = Math.floor((W - 2 * mx) / perRow) - 8, feed = 52;
+  // Product names step down in size until they keep 8px of padding inside the box.
+  const nameSize = (name) => [14, 13, 12, 11].find((fs) => name.length * fs * 0.64 + 16 <= boxW) ?? 11;
   let s = txt(mx, 28, 'Portfolio single-line diagram: delivery bus, feeders and products', { fs: 14, fill: t.muted });
   // Sources and substations on the incoming side.
   sources.forEach((src, i) => {
@@ -246,7 +252,7 @@ export function gridSvg(d, act, t) {
     }
     s += `<rect x="${r1(x)}" y="${yb}" width="${boxW}" height="${boxH}" rx="10" fill="${t.panel}" stroke="${stroke}" stroke-width="${fresh ? 1.6 : 1}"/>`;
     s += `<circle cx="${r1(x + boxW - 12)}" cy="${yb + 12}" r="3.5" fill="${fresh ? t.ok : t.muted}"${fresh ? ' class="blink"' : ' opacity="0.5"'}/>`;
-    s += txt(cx, yb + 28, p.name, { fs: 14, weight: 700, anchor: 'middle', fill: fresh ? t.text : t.muted });
+    s += txt(cx, yb + 28, p.name, { fs: nameSize(p.name), weight: 700, anchor: 'middle', fill: fresh ? t.text : t.muted });
     s += txt(cx, yb + 46, realVersion(p.version) || '—', { fs: 12, mono: true, anchor: 'middle', fill: t.muted });
     s += '</g>';
   });
@@ -392,7 +398,7 @@ export function languagesSvg(d, act, t) {
 export function cadenceSvg(d, act, t) {
   const rows = (act?.repos || []).filter((x) => x.name !== 'this profile' && x.recent != null)
     .sort((x, y) => y.recent - x.recent);
-  const W = HALF_W, cx = 196, step = 12, inner = 34, sw = 8, sweep = 75;
+  const W = HALF_W, cx = HALF_W / 2, step = 12, inner = 34, sw = 8, sweep = 75;
   const rout = inner + step * (rows.length - 1), cy = 62 + rout + 6, H = Math.round(cy + rout + sw / 2 + 24);
   const max = Math.max(...rows.map((x) => x.recent), 1);
   const total = rows.reduce((n, x) => n + x.recent, 0);
@@ -405,8 +411,8 @@ export function cadenceSvg(d, act, t) {
     s += `\n  <circle class="gauge" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${color}" stroke-width="${sw}" pathLength="100" stroke-dasharray="${len.toFixed(2)} 100" stroke-linecap="round" transform="rotate(-90 ${cx} ${cy})"/>`;
     s += `\n  ${txt(cx - 10, cy - R + 4, `${row.name}  ${num(row.recent)}`, { fs: 11.5, anchor: 'end', fill: isFresh(row, act) ? t.text : t.muted })}`;
   });
-  s += `\n  ${txt(cx, cy + 2, fmtBig(total), { fs: 20, weight: 700, mono: true, anchor: 'middle', fill: t.text })}`;
-  s += `\n  ${txt(cx, cy + 20, 'commits', { fs: 10.5, anchor: 'middle', fill: t.muted })}`;
+  s += `\n  ${txt(cx, cy, fmtBig(total), { fs: 18, weight: 700, mono: true, anchor: 'middle', fill: t.text })}`;
+  s += `\n  ${txt(cx, cy + 15, 'commits', { fs: 10.5, anchor: 'middle', fill: t.muted })}`;
   if (act?.asOf) s += `\n  ${txt(W - 24, 30, `as of ${fmtDate(act.asOf)}`, { fs: 12, anchor: 'end', fill: t.muted })}`;
   const label = `Cadence dial of commits over the trailing 90 days, as of ${act?.asOf}: ${rows.map((x) => `${x.name} ${x.recent}`).join('; ')}. ${num(total)} in total.`;
   return doc(W, H, s, label, t);

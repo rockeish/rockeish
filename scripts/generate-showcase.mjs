@@ -187,11 +187,6 @@ const altFor = (name, d, act) => {
   return label.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 };
 
-/** Two cards side by side; each is a light/dark <picture>. */
-function pair(left, right) {
-  return `<table>\n<tr>\n<td width="50%">\n\n${left}\n\n</td>\n<td width="50%">\n\n${right}\n\n</td>\n</tr>\n</table>`;
-}
-
 export function buildReadme(d, act) {
   const m = d.metrics;
   const hasActivity = Boolean(act?.repos?.length);
@@ -219,7 +214,8 @@ export function buildReadme(d, act) {
 
   add('By the numbers', 'By the numbers',
     `<sub>History snapshot dated ${fmtDate(m.asOf)}. Repository count covers all non-archived repositories owned on GitHub, including infrastructure.${act?.repoCount ? ` Count observed ${esc(act.repoCount.asOf)}.` : ''} Commits cover ${m.historyCoverage?.commitsMeasured ?? m.commitsByRepo.length} of ${m.repos} repositories; source lines cover ${m.historyCoverage?.sourceMeasured ?? m.commitsByRepo.length} of ${m.repos}. Unavailable history is outside these measured subtotals.</sub>`,
-    hasActivity ? pair(picture('languages', alt('languages'), '100%'), picture('cadence', alt('cadence'), '100%')) : picture('languages', alt('languages'), '100%'),
+    picture('languages', alt('languages'), 380, true),
+    hasActivity ? picture('cadence', alt('cadence'), 380, true) : null,
     picture('commits', alt('commits'), '100%'));
 
   add('Recently shipped', 'Recently shipped', recentlyShipped(act));

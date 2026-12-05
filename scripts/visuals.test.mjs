@@ -139,3 +139,55 @@ test('the README carries a working nav and alt text built from the data', () => 
   for (const m of readme.matchAll(/<img src="assets\/[^"]+" alt="([^"]*)"/g)) assert.ok(m[1].length > 40, 'alt text is meaningful');
   assert.match(readme, /Single-line diagram/);
 });
+
+const nums = (tag, name) => Number(attr(tag, name));
+
+test('circles and arcs (radius plus half stroke) stay inside the viewBox with 16px padding', () => {
+  for (const [name, themes] of Object.entries(renderAll())) {
+    const svg = themes.dark;
+    const [, w, h] = /viewBox="0 0 (\d+) (\d+)"/.exec(svg).map(Number);
+    for (const m of svg.matchAll(/<circle\b[^>]*>/g)) {
+      const tag = m[0];
+      if (attr(tag, 'r') == null || Number(attr(tag, 'r')) < 8) continue; // dots and ports
+      const r = nums(tag, 'r') + (attr(tag, 'stroke-width') ? nums(tag, 'stroke-width') / 2 : 0);
+      const cx = nums(tag, 'cx'), cy = nums(tag, 'cy');
+      if (cx - r < 16 || cx + r > w - 16 || cy - r < 16 || cy + r > h - 16) {
+        // Hero and diagram symbols are small; only large rings are held to the padding rule.
+        assert.ok(r < 20, `${name}: ring r=${r} at (${cx},${cy}) is closer than 16px to the edge of ${w}x${h}`);
+      }
+    }
+  }
+});
+
+test('no cadence label or the centre readout touches a ring arc', () => {
+  const svg = renderAll().cadence.dark;
+  const rings = [...svg.matchAll(/<circle\b[^>]*pathLength="100"[^>]*>/g)].map((m) => ({
+    cx: nums(m[0], 'cx'), cy: nums(m[0], 'cy'), r: nums(m[0], 'r'), sw: nums(m[0], 'stroke-width'),
+    sweep: Number(/stroke-dasharray="([\d.]+) /.exec(m[0])[1]) / 100 * 360,
+  }));
+  assert.ok(rings.length >= 4);
+  for (const b of textBoxes(svg)) {
+    for (let x = b.left; x <= b.right; x += 2) {
+      for (let y = b.top; y <= b.bottom; y += 2) {
+        for (const g of rings) {
+          const d = Math.hypot(x - g.cx, y - g.cy);
+          if (Math.abs(d - g.r) > g.sw / 2) continue;
+          const ang = (Math.atan2(x - g.cx, -(y - g.cy)) * 180 / Math.PI + 360) % 360; // clockwise from 12 o'clock
+          assert.ok(ang > g.sweep, `label "${b.content}" overlaps a ring arc`);
+        }
+      }
+    }
+  }
+});
+
+test('every product label in the single-line diagram keeps 8px inside its box', () => {
+  const svg = renderAll().grid.dark;
+  const boxes = [...svg.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="58" rx="10"/g)]
+    .map((m) => ({ x: Number(m[1]), y: Number(m[2]), w: Number(m[3]) }));
+  assert.equal(boxes.length, projects.architecture.apps.length);
+  for (const box of boxes) {
+    const labels = textBoxes(svg).filter((b) => b.top >= box.y && b.bottom <= box.y + 58 && (b.left + b.right) / 2 > box.x && (b.left + b.right) / 2 < box.x + box.w);
+    assert.ok(labels.length >= 2);
+    for (const b of labels) assert.ok(b.left >= box.x + 8 && b.right <= box.x + box.w - 8, `"${b.content}" is tighter than 8px to its box`);
+  }
+});

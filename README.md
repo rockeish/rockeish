@@ -82,26 +82,15 @@ Shared standards and repository-specific release gates connect each change to te
 
 <sub>History snapshot dated Dec 4, 2026. Repository count covers all non-archived repositories owned on GitHub, including infrastructure. Count observed 2026-12-04T18:41:02.689Z. Commits cover 23 of 24 repositories; source lines cover 23 of 24. Unavailable history is outside these measured subtotals.</sub>
 
-<table>
-<tr>
-<td width="50%">
-
-<picture>
+<p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/languages.dark.svg">
-  <img src="assets/languages.light.svg" alt="Language mix across 2.1M lines of tracked source: TypeScript 54.5%, JavaScript 23.7%, Python 14.5%, CSS 4.3%, PHP 1.3%, SQL 1.0%, Other 0.6%." width="100%">
-</picture>
+  <img src="assets/languages.light.svg" alt="Language mix across 2.1M lines of tracked source: TypeScript 54.5%, JavaScript 23.7%, Python 14.5%, CSS 4.3%, PHP 1.3%, SQL 1.0%, Other 0.6%." width="380">
+</picture></p>
 
-</td>
-<td width="50%">
-
-<picture>
+<p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/cadence.dark.svg">
-  <img src="assets/cadence.light.svg" alt="Cadence dial of commits over the trailing 90 days, as of 2026-12-04: EngiByte 564; JaLingo 564; ReliefFlow 539; RealInvestorX 517; Longevity 372; Compliance OS 361; ParentPod 314; Apex 287; Bid Spotter 163; TheLoop 163. 3,844 in total." width="100%">
-</picture>
-
-</td>
-</tr>
-</table>
+  <img src="assets/cadence.light.svg" alt="Cadence dial of commits over the trailing 90 days, as of 2026-12-04: EngiByte 564; JaLingo 564; ReliefFlow 539; RealInvestorX 517; Longevity 372; Compliance OS 361; ParentPod 314; Apex 287; Bid Spotter 163; TheLoop 163. 3,844 in total." width="380">
+</picture></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/commits.dark.svg">
