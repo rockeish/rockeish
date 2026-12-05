@@ -9,7 +9,8 @@ const projects = JSON.parse(readFileSync(new URL('../data/projects.json', import
 const activity = JSON.parse(readFileSync(new URL('../data/activity.json', import.meta.url), 'utf8'));
 
 const attr = (tag, name) => new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1];
-const decode = (s) => s.replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot|#39);/g, (_, c) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[c]);
+// Labels are plain text (the generator never nests tags inside <text>); decode entities only.
+const decode = (s) => s.replace(/&(amp|lt|gt|quot|#39);/g, (_, c) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[c]);
 
 /** Estimated box of every <text>: font-size x characters x 0.6 wide (plus letter-spacing), font-size tall. */
 export function textBoxes(svg) {
