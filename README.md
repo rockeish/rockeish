@@ -25,8 +25,6 @@
   &nbsp;·&nbsp;
   <a href="#by-the-numbers">By the numbers</a>
   &nbsp;·&nbsp;
-  <a href="#recently-shipped">Recently shipped</a>
-  &nbsp;·&nbsp;
   <a href="#selected-work">Selected work</a>
   &nbsp;·&nbsp;
   <a href="#engineering-practices">Practices</a>
@@ -94,41 +92,44 @@ Shared standards and repository-specific release gates connect each change to te
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/commits.dark.svg">
-  <img src="assets/commits.light.svg" alt="Treemap of measured commits by repository, 15.5K in total: Other repositories 5,472; ParentPod 2,913; RealInvestorX 1,613; Longevity 1,468; Apex 1,153; TheLoop 800; EngiByte 689; JaLingo 637; ReliefFlow 539; Bid Spotter 200." width="100%">
+  <img src="assets/commits.light.svg" alt="Commits by repository, 15.5K measured in total: Other repositories 5,472; ParentPod 2,913; RealInvestorX 1,613; Longevity 1,468; Apex 1,153; TheLoop 800; EngiByte 689; JaLingo 637; ReliefFlow 539; Bid Spotter 200." width="100%">
 </picture>
-
-## Recently shipped
-
-<sub>Still shipping — latest version and commit volume over the last 90 days, as of Dec 4, 2026. Regenerated from git, not hand-edited.</sub>
-
-| Product | Latest | Commits · 90d |
-|---|---|---|
-| **EngiByte** | `v1.3.4` | 564 |
-| **JaLingo** | `v0.5.1` | 564 |
-| **ReliefFlow** | `v2.0.0` | 539 |
-| **RealInvestorX** | `v5.53.4` | 517 |
-| **Longevity** | `v2.0.234` | 372 |
-| **Compliance OS** | `v3.43.3` | 361 |
-| **ParentPod** | `v2.62.486` | 314 |
-| **Apex** | `v0.2.8` | 287 |
-| **Bid Spotter** | `v2.1.0` | 163 |
-| **TheLoop** | `v1.2.3` | 163 |
 
 ## Selected work
 
-| Project | What it does | Stack | Live |
-|---|---|---|---|
-| **[ParentPod](https://parentpodapp.com)** <br><sub>`Live`</sub> | A shared baby tracker for the whole care team. | TypeScript · React · Vite · Capacitor · Firebase | [App Store ↗](https://apps.apple.com/app/parentpod/id6759841193) · [Play ↗](https://play.google.com/store/apps/details?id=com.parentpod.app) |
-| **[Longevity](https://longevity.beyondvolatility.com/)** <br><sub>`Live`</sub> | See what your days are doing to your energy. | TypeScript · Next.js · React · Capacitor · Firebase | [Live ↗](https://longevity.beyondvolatility.com/) |
-| **[RealInvestorX](https://realinvestorx.beyondvolatility.com/)** <br><sub>`Live`</sub> | Real-estate deal review with explicit assumptions. | TypeScript · React · Express · Turborepo · Supabase | [Live ↗](https://realinvestorx.beyondvolatility.com/) |
-| **[Apex](https://apex.beyondvolatility.com/)** <br><sub>`Live · personal tool`</sub> | Personal-finance & FIRE planning. | TypeScript · React · Vite · Supabase | [Live ↗](https://apex.beyondvolatility.com/) |
-| **[Compliance OS](https://compliance.beyondvolatility.com/)** <br><sub>`Parked`</sub> | Controls & audit-evidence platform. | TypeScript · React · Firebase | [Live ↗](https://compliance.beyondvolatility.com/) |
-| **[Bid Spotter](https://bidspotter.beyondvolatility.com)** <br><sub>`Live`</sub> | Government work you can answer, ranked daily. | TypeScript · React · Vite · Firebase | [Live ↗](https://bidspotter.beyondvolatility.com) |
-| **[EngiByte](https://engibyte.beyondvolatility.com)** <br><sub>`Live · revived 2026-07-11`</sub> | Scroll less. Know more. | TypeScript · React Native · Expo · Firebase | [Live ↗](https://engibyte.beyondvolatility.com) |
-| **[JaLingo](https://jalingo.beyondvolatility.com)** <br><sub>`Live · founders season`</sub> | Learn Patwa from the people who speak it. | TypeScript · Next.js · React · Firebase | [Live ↗](https://jalingo.beyondvolatility.com) |
-| **[ReliefFlow](https://reliefflow.beyondvolatility.com)** <br><sub>`Live`</sub> | Your daily reset. | TypeScript · Next.js · React · Firebase | [Live ↗](https://reliefflow.beyondvolatility.com) |
-| **[TheLoop](https://theloop.beyondvolatility.com/)** <br><sub>`Live · maintained`</sub> | A private chronological feed for people you know. | TypeScript · React · Vite · Firebase | [Live ↗](https://theloop.beyondvolatility.com/) |
-| **[Beyond Volatility](https://beyondvolatility.com)** <br><sub>`Live`</sub> | The hub — the front door to the portfolio. | WordPress · PHP | [Live ↗](https://beyondvolatility.com) |
+- **[ParentPod](https://parentpodapp.com)** · `Live`  
+  A shared baby tracker for the whole care team.  
+  <sub>TypeScript · React · Vite · Capacitor · Firebase · [App Store ↗](https://apps.apple.com/app/parentpod/id6759841193) · [Play ↗](https://play.google.com/store/apps/details?id=com.parentpod.app)</sub>
+- **[Longevity](https://longevity.beyondvolatility.com/)** · `Live`  
+  See what your days are doing to your energy.  
+  <sub>TypeScript · Next.js · React · Capacitor · Firebase · [Live ↗](https://longevity.beyondvolatility.com/)</sub>
+- **[RealInvestorX](https://realinvestorx.beyondvolatility.com/)** · `Live`  
+  Real-estate deal review with explicit assumptions.  
+  <sub>TypeScript · React · Express · Turborepo · Supabase · [Live ↗](https://realinvestorx.beyondvolatility.com/)</sub>
+- **[Apex](https://apex.beyondvolatility.com/)** · `Live · personal tool`  
+  Personal-finance & FIRE planning.  
+  <sub>TypeScript · React · Vite · Supabase · [Live ↗](https://apex.beyondvolatility.com/)</sub>
+- **[Compliance OS](https://compliance.beyondvolatility.com/)** · `Parked`  
+  Controls & audit-evidence platform.  
+  <sub>TypeScript · React · Firebase · [Live ↗](https://compliance.beyondvolatility.com/)</sub>
+- **[Bid Spotter](https://bidspotter.beyondvolatility.com)** · `Live`  
+  Government work you can answer, ranked daily.  
+  <sub>TypeScript · React · Vite · Firebase · [Live ↗](https://bidspotter.beyondvolatility.com)</sub>
+- **[EngiByte](https://engibyte.beyondvolatility.com)** · `Live · revived 2026-07-11`  
+  Scroll less. Know more.  
+  <sub>TypeScript · React Native · Expo · Firebase · [Live ↗](https://engibyte.beyondvolatility.com)</sub>
+- **[JaLingo](https://jalingo.beyondvolatility.com)** · `Live · founders season`  
+  Learn Patwa from the people who speak it.  
+  <sub>TypeScript · Next.js · React · Firebase · [Live ↗](https://jalingo.beyondvolatility.com)</sub>
+- **[ReliefFlow](https://reliefflow.beyondvolatility.com)** · `Live`  
+  Your daily reset.  
+  <sub>TypeScript · Next.js · React · Firebase · [Live ↗](https://reliefflow.beyondvolatility.com)</sub>
+- **[TheLoop](https://theloop.beyondvolatility.com/)** · `Live · maintained`  
+  A private chronological feed for people you know.  
+  <sub>TypeScript · React · Vite · Firebase · [Live ↗](https://theloop.beyondvolatility.com/)</sub>
+- **[Beyond Volatility](https://beyondvolatility.com)** · `Live`  
+  The hub — the front door to the portfolio.  
+  <sub>WordPress · PHP · [Live ↗](https://beyondvolatility.com)</sub>
 
 <details>
 <summary><b>ParentPod — deep dive</b></summary>
