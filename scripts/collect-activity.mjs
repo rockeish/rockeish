@@ -14,9 +14,9 @@
  *     checkout — a cloud or remote refresh.
  *
  * The token used to decide the mode for every target, which broke the profile
- * quietly: the cron exports `SHOWCASE_TOKEN=$(gh auth token)` on the machine
- * that holds the checkouts, so every scheduled run took the API path, and
- * GitHub's /stats/commit_activity answers 202 while it warms a cold cache. The
+ * quietly: the scheduled job supplied SHOWCASE_TOKEN, so every scheduled run
+ * took the API path, where GitHub's /stats/commit_activity answers 202 while it
+ * warms a cold cache. The
  * public "Commits · 90d" column and the velocity chart were empty on every
  * scheduled refresh. Presence of a checkout now decides, not presence of a key.
  *
@@ -62,8 +62,7 @@ const targets = [
 /**
  * Where the activity for one target comes from.
  *
- * A local checkout ALWAYS wins. The refresh cron runs on the machine that
- * holds the sibling repositories and exports `SHOWCASE_TOKEN=$(gh auth token)`,
+ * A local checkout ALWAYS wins. The scheduled job supplies SHOWCASE_TOKEN,
  * so a token-first rule sent every scheduled run down the API path — where
  * `/stats/commit_activity` answers 202 on a cold cache and leaves `recent`
  * null. The public "Commits · 90d" column and the velocity chart had been
