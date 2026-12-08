@@ -34,8 +34,8 @@ const notFound = () => ({ ok: false, status: 404 });
 
 test('repositoryRoot accepts an explicit checkout inventory for mixed hosts', () => {
   assert.equal(
-    repositoryRoot({ SHOWCASE_REPOS_ROOT: '/srv/portfolio' }, '/ignored/home'),
-    '/srv/portfolio',
+    repositoryRoot({ SHOWCASE_REPOS_ROOT: '/tmp/portfolio-fixture' }, '/ignored/home'),
+    '/tmp/portfolio-fixture',
   );
   assert.equal(repositoryRoot({}, '/home/user'), join('/home/user', 'repos'));
 });
@@ -158,8 +158,7 @@ test('apiStats prefers newer package metadata and supports a nested package path
 });
 
 test('a local checkout wins over the API even when a token is present', () => {
-  // The refresh cron exports SHOWCASE_TOKEN=$(gh auth token) on the machine
-  // that HOLDS the sibling checkouts, so a token-first rule sent every
+  // The scheduled job supplies SHOWCASE_TOKEN, so a token-first rule sent every
   // scheduled run down the API path — where /stats/commit_activity answers 202
   // on a cold cache and leaves `recent` null. The 90-day column had been empty
   // on the public profile ever since.
