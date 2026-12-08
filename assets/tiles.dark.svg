@@ -1,4 +1,4 @@
-<svg width="440" height="1116" viewBox="0 0 440 1116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Product meters. ParentPod v2.62.489, last shipped 2026-12-06, 313 commits in 90 days; Longevity v2.0.234, last shipped 2026-12-04, 367 commits in 90 days; RealInvestorX v5.53.6, last shipped 2026-12-06, 518 commits in 90 days; Apex v0.2.8, last shipped 2026-12-06, 288 commits in 90 days; Compliance OS v3.43.3, last shipped 2026-12-04, 348 commits in 90 days; Bid Spotter v2.1.0, last shipped 2026-12-06, 164 commits in 90 days; EngiByte v1.3.4, last shipped 2026-12-06, 572 commits in 90 days; JaLingo v0.5.1, last shipped 2026-12-06, 539 commits in 90 days; ReliefFlow v2.0.0, last shipped 2026-12-06, 547 commits in 90 days; TheLoop v1.2.3, last shipped 2026-12-06, 168 commits in 90 days.">
+<svg width="440" height="1116" viewBox="0 0 440 1116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Product meters. ParentPod v2.62.489, last shipped 2026-12-07, 316 commits in 90 days; Longevity v2.0.237, last shipped 2026-12-07, 374 commits in 90 days; RealInvestorX v5.54.1, last shipped 2026-12-08, 528 commits in 90 days; Apex v0.2.8, last shipped 2026-12-07, 286 commits in 90 days; Compliance OS v3.43.4, last shipped 2026-12-08, 335 commits in 90 days; Bid Spotter v2.1.0, last shipped 2026-12-07, 162 commits in 90 days; EngiByte v1.3.4, last shipped 2026-12-07, 577 commits in 90 days; JaLingo v0.5.1, last shipped 2026-12-08, 544 commits in 90 days; ReliefFlow v2.0.0, last shipped 2026-12-08, 558 commits in 90 days; TheLoop v1.2.3, last shipped 2026-12-07, 170 commits in 90 days.">
   <style>
     @keyframes scroll { to { transform: translateX(190px); } }
     @keyframes flow { from { stroke-dashoffset: 5; } to { stroke-dashoffset: -100; } }
@@ -21,7 +21,7 @@
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .flow, .scan { display: none; } }
   </style>
   <rect x="0.5" y="0.5" width="439" height="1115" rx="16" fill="#060b10" stroke="#1d2d3b"/>
-  <text x="24" y="30" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8ca2af">Product meters</text><text x="416" y="30" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" fill="#8ca2af">as of Dec 6, 2026</text><text x="24" y="50" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#8ca2af">Gauge: commits over the last 90 days</text>
+  <text x="24" y="30" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#8ca2af">Product meters</text><text x="416" y="30" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="end" fill="#8ca2af">as of Dec 8, 2026</text><text x="24" y="50" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#8ca2af">Gauge: commits over the last 90 days</text>
   <g>
   <rect x="24" y="64" width="392" height="92" rx="12" fill="#0c141c" stroke="#4ade80" stroke-opacity="0.7"/>
   <polygon points="62,87 81.9,98.5 81.9,121.5 62,133 42.1,121.5 42.1,98.5" fill="#060b10" stroke="#4ade80" stroke-width="2" stroke-linejoin="round"/>
@@ -29,12 +29,12 @@
   <text x="98" y="96" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e8f1f2">ParentPod</text>
   <text x="98" y="118" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8ca2af">v2.62.489</text>
   <circle cx="103" cy="135" r="4" fill="#4ade80" class="blink"/>
-  <text x="113" y="140" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 6</text>
+  <text x="113" y="140" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 7</text>
   <path d="M327 124L323 124M337.8 97.8L335 95M364 87L364 83M390.2 97.8L393 95M401 124L405 124" stroke="#8ca2af" stroke-width="1.2" opacity="0.6" fill="none"/>
   <path d="M334 124A30 30 0 0 1 394 124" pathLength="100" fill="none" stroke="#1d2d3b" stroke-width="8" stroke-linecap="round"/>
   <path class="gauge" d="M334 124A30 30 0 0 1 394 124" pathLength="100" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="55 100"/>
   <circle cx="368.7" cy="94.4" r="2.5" fill="#060b10"/>
-  <text x="364" y="120" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">313</text>
+  <text x="364" y="120" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">316</text>
   <text x="364" y="144" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#8ca2af">commits</text>
   </g>
   <g>
@@ -42,14 +42,14 @@
   <polygon points="62,191 81.9,202.5 81.9,225.5 62,237 42.1,225.5 42.1,202.5" fill="#060b10" stroke="#4ade80" stroke-width="2" stroke-linejoin="round"/>
   <text x="62" y="219" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" text-anchor="middle" fill="#4ade80">Lo</text>
   <text x="98" y="200" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e8f1f2">Longevity</text>
-  <text x="98" y="222" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8ca2af">v2.0.234</text>
+  <text x="98" y="222" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8ca2af">v2.0.237</text>
   <circle cx="103" cy="239" r="4" fill="#4ade80" class="blink"/>
-  <text x="113" y="244" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 4</text>
+  <text x="113" y="244" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 7</text>
   <path d="M327 228L323 228M337.8 201.8L335 199M364 191L364 187M390.2 201.8L393 199M401 228L405 228" stroke="#8ca2af" stroke-width="1.2" opacity="0.6" fill="none"/>
   <path d="M334 228A30 30 0 0 1 394 228" pathLength="100" fill="none" stroke="#1d2d3b" stroke-width="8" stroke-linecap="round"/>
-  <path class="gauge" d="M334 228A30 30 0 0 1 394 228" pathLength="100" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="64 100"/>
-  <circle cx="376.8" cy="200.9" r="2.5" fill="#060b10"/>
-  <text x="364" y="224" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">367</text>
+  <path class="gauge" d="M334 228A30 30 0 0 1 394 228" pathLength="100" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="65 100"/>
+  <circle cx="377.6" cy="201.3" r="2.5" fill="#060b10"/>
+  <text x="364" y="224" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">374</text>
   <text x="364" y="248" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#8ca2af">commits</text>
   </g>
   <g>
@@ -57,14 +57,14 @@
   <polygon points="62,295 81.9,306.5 81.9,329.5 62,341 42.1,329.5 42.1,306.5" fill="#060b10" stroke="#4ade80" stroke-width="2" stroke-linejoin="round"/>
   <text x="62" y="323" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" text-anchor="middle" fill="#4ade80">RI</text>
   <text x="98" y="304" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e8f1f2">RealInvestorX</text>
-  <text x="98" y="326" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8ca2af">v5.53.6</text>
+  <text x="98" y="326" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8ca2af">v5.54.1</text>
   <circle cx="103" cy="343" r="4" fill="#4ade80" class="blink"/>
-  <text x="113" y="348" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 6</text>
+  <text x="113" y="348" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 8</text>
   <path d="M327 332L323 332M337.8 305.8L335 303M364 295L364 291M390.2 305.8L393 303M401 332L405 332" stroke="#8ca2af" stroke-width="1.2" opacity="0.6" fill="none"/>
   <path d="M334 332A30 30 0 0 1 394 332" pathLength="100" fill="none" stroke="#1d2d3b" stroke-width="8" stroke-linecap="round"/>
-  <path class="gauge" d="M334 332A30 30 0 0 1 394 332" pathLength="100" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="91 100"/>
-  <circle cx="392.8" cy="323.6" r="2.5" fill="#060b10"/>
-  <text x="364" y="328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">518</text>
+  <path class="gauge" d="M334 332A30 30 0 0 1 394 332" pathLength="100" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="92 100"/>
+  <circle cx="393.1" cy="324.5" r="2.5" fill="#060b10"/>
+  <text x="364" y="328" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">528</text>
   <text x="364" y="352" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#8ca2af">commits</text>
   </g>
   <g>
@@ -74,12 +74,12 @@
   <text x="98" y="408" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e8f1f2">Apex</text>
   <text x="98" y="430" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8ca2af">v0.2.8</text>
   <circle cx="103" cy="447" r="4" fill="#4ade80" class="blink"/>
-  <text x="113" y="452" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 6</text>
+  <text x="113" y="452" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 7</text>
   <path d="M327 436L323 436M337.8 409.8L335 407M364 399L364 395M390.2 409.8L393 407M401 436L405 436" stroke="#8ca2af" stroke-width="1.2" opacity="0.6" fill="none"/>
   <path d="M334 436A30 30 0 0 1 394 436" pathLength="100" fill="none" stroke="#1d2d3b" stroke-width="8" stroke-linecap="round"/>
   <path class="gauge" d="M334 436A30 30 0 0 1 394 436" pathLength="100" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="50 100"/>
   <circle cx="364" cy="406" r="2.5" fill="#060b10"/>
-  <text x="364" y="432" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">288</text>
+  <text x="364" y="432" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">286</text>
   <text x="364" y="456" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#8ca2af">commits</text>
   </g>
   <g>
@@ -87,14 +87,14 @@
   <polygon points="62,503 81.9,514.5 81.9,537.5 62,549 42.1,537.5 42.1,514.5" fill="#060b10" stroke="#4ade80" stroke-width="2" stroke-linejoin="round"/>
   <text x="62" y="531" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" text-anchor="middle" fill="#4ade80">CO</text>
   <text x="98" y="512" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e8f1f2">Compliance OS</text>
-  <text x="98" y="534" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8ca2af">v3.43.3</text>
+  <text x="98" y="534" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8ca2af">v3.43.4</text>
   <circle cx="103" cy="551" r="4" fill="#fbbf24" opacity="0.8"/>
-  <text x="113" y="556" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#fbbf24">PARKED · shipped Dec 4</text>
+  <text x="113" y="556" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#fbbf24">PARKED · shipped Dec 8</text>
   <path d="M327 540L323 540M337.8 513.8L335 511M364 503L364 499M390.2 513.8L393 511M401 540L405 540" stroke="#8ca2af" stroke-width="1.2" opacity="0.6" fill="none"/>
   <path d="M334 540A30 30 0 0 1 394 540" pathLength="100" fill="none" stroke="#1d2d3b" stroke-width="8" stroke-linecap="round"/>
-  <path class="gauge" d="M334 540A30 30 0 0 1 394 540" pathLength="100" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="61 100"/>
-  <circle cx="374.2" cy="511.8" r="2.5" fill="#060b10"/>
-  <text x="364" y="536" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">348</text>
+  <path class="gauge" d="M334 540A30 30 0 0 1 394 540" pathLength="100" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="58 100"/>
+  <circle cx="371.5" cy="510.9" r="2.5" fill="#060b10"/>
+  <text x="364" y="536" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">335</text>
   <text x="364" y="560" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#8ca2af">commits</text>
   </g>
   <g>
@@ -104,12 +104,12 @@
   <text x="98" y="616" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e8f1f2">Bid Spotter</text>
   <text x="98" y="638" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8ca2af">v2.1.0</text>
   <circle cx="103" cy="655" r="4" fill="#4ade80" class="blink"/>
-  <text x="113" y="660" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 6</text>
+  <text x="113" y="660" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 7</text>
   <path d="M327 644L323 644M337.8 617.8L335 615M364 607L364 603M390.2 617.8L393 615M401 644L405 644" stroke="#8ca2af" stroke-width="1.2" opacity="0.6" fill="none"/>
   <path d="M334 644A30 30 0 0 1 394 644" pathLength="100" fill="none" stroke="#1d2d3b" stroke-width="8" stroke-linecap="round"/>
-  <path class="gauge" d="M334 644A30 30 0 0 1 394 644" pathLength="100" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="29 100"/>
-  <circle cx="345.6" cy="620.3" r="2.5" fill="#060b10"/>
-  <text x="364" y="640" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">164</text>
+  <path class="gauge" d="M334 644A30 30 0 0 1 394 644" pathLength="100" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="28 100"/>
+  <circle cx="344.9" cy="620.9" r="2.5" fill="#060b10"/>
+  <text x="364" y="640" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">162</text>
   <text x="364" y="664" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#8ca2af">commits</text>
   </g>
   <g>
@@ -119,12 +119,12 @@
   <text x="98" y="720" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e8f1f2">EngiByte</text>
   <text x="98" y="742" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8ca2af">v1.3.4</text>
   <circle cx="103" cy="759" r="4" fill="#4ade80" class="blink"/>
-  <text x="113" y="764" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 6</text>
+  <text x="113" y="764" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 7</text>
   <path d="M327 748L323 748M337.8 721.8L335 719M364 711L364 707M390.2 721.8L393 719M401 748L405 748" stroke="#8ca2af" stroke-width="1.2" opacity="0.6" fill="none"/>
   <path d="M334 748A30 30 0 0 1 394 748" pathLength="100" fill="none" stroke="#1d2d3b" stroke-width="8" stroke-linecap="round"/>
   <path class="gauge" d="M334 748A30 30 0 0 1 394 748" pathLength="100" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="100 100"/>
   <circle cx="394" cy="748" r="2.5" fill="#060b10"/>
-  <text x="364" y="744" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">572</text>
+  <text x="364" y="744" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">577</text>
   <text x="364" y="768" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#8ca2af">commits</text>
   </g>
   <g>
@@ -134,12 +134,12 @@
   <text x="98" y="824" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e8f1f2">JaLingo</text>
   <text x="98" y="846" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8ca2af">v0.5.1</text>
   <circle cx="103" cy="863" r="4" fill="#4ade80" class="blink"/>
-  <text x="113" y="868" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 6</text>
+  <text x="113" y="868" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 8</text>
   <path d="M327 852L323 852M337.8 825.8L335 823M364 815L364 811M390.2 825.8L393 823M401 852L405 852" stroke="#8ca2af" stroke-width="1.2" opacity="0.6" fill="none"/>
   <path d="M334 852A30 30 0 0 1 394 852" pathLength="100" fill="none" stroke="#1d2d3b" stroke-width="8" stroke-linecap="round"/>
   <path class="gauge" d="M334 852A30 30 0 0 1 394 852" pathLength="100" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="94 100"/>
   <circle cx="393.5" cy="846.4" r="2.5" fill="#060b10"/>
-  <text x="364" y="848" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">539</text>
+  <text x="364" y="848" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">544</text>
   <text x="364" y="872" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#8ca2af">commits</text>
   </g>
   <g>
@@ -149,12 +149,12 @@
   <text x="98" y="928" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e8f1f2">ReliefFlow</text>
   <text x="98" y="950" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8ca2af">v2.0.0</text>
   <circle cx="103" cy="967" r="4" fill="#4ade80" class="blink"/>
-  <text x="113" y="972" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 6</text>
+  <text x="113" y="972" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 8</text>
   <path d="M327 956L323 956M337.8 929.8L335 927M364 919L364 915M390.2 929.8L393 927M401 956L405 956" stroke="#8ca2af" stroke-width="1.2" opacity="0.6" fill="none"/>
   <path d="M334 956A30 30 0 0 1 394 956" pathLength="100" fill="none" stroke="#1d2d3b" stroke-width="8" stroke-linecap="round"/>
-  <path class="gauge" d="M334 956A30 30 0 0 1 394 956" pathLength="100" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="96 100"/>
-  <circle cx="393.8" cy="952.2" r="2.5" fill="#060b10"/>
-  <text x="364" y="952" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">547</text>
+  <path class="gauge" d="M334 956A30 30 0 0 1 394 956" pathLength="100" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="97 100"/>
+  <circle cx="393.9" cy="953.2" r="2.5" fill="#060b10"/>
+  <text x="364" y="952" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">558</text>
   <text x="364" y="976" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#8ca2af">commits</text>
   </g>
   <g>
@@ -164,12 +164,12 @@
   <text x="98" y="1032" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e8f1f2">TheLoop</text>
   <text x="98" y="1054" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#8ca2af">v1.2.3</text>
   <circle cx="103" cy="1071" r="4" fill="#4ade80" class="blink"/>
-  <text x="113" y="1076" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 6</text>
+  <text x="113" y="1076" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#4ade80">LIVE · shipped Dec 7</text>
   <path d="M327 1060L323 1060M337.8 1033.8L335 1031M364 1023L364 1019M390.2 1033.8L393 1031M401 1060L405 1060" stroke="#8ca2af" stroke-width="1.2" opacity="0.6" fill="none"/>
   <path d="M334 1060A30 30 0 0 1 394 1060" pathLength="100" fill="none" stroke="#1d2d3b" stroke-width="8" stroke-linecap="round"/>
   <path class="gauge" d="M334 1060A30 30 0 0 1 394 1060" pathLength="100" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round" stroke-dasharray="29 100"/>
   <circle cx="345.6" cy="1036.3" r="2.5" fill="#060b10"/>
-  <text x="364" y="1056" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">168</text>
+  <text x="364" y="1056" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#e8f1f2">170</text>
   <text x="364" y="1080" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#8ca2af">commits</text>
   </g>
 </svg>
