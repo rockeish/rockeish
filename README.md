@@ -38,9 +38,10 @@ By day, I lead reliability-compliance work in the energy sector. Outside that ro
 
 **Currently**
 
-- Building **ReliefFlow**, a mobile-first daily stretching reset that scales from a five-minute desk break to a full hour.
-- Operating **ParentPod** across web, iOS, and Android, and **Longevity**, which turns one short daily log into a read on today's energy and the long view.
-- Maintaining the shared delivery system: isolated worktrees, automated tests, security gates, deployment checks, and documentation freshness.
+- **EngiByte** · [Move the power triangle](https://engibyte-power-triangle.rockeish.chatgpt.site/) or [print the worksheet](https://engibyte-power-triangle.rockeish.chatgpt.site/EngiByte-worksheet.pdf). What happens to power factor as reactive power falls? AI-checked practice, pending licensed professional review.
+- **Grid Lab** · [Explore a power system in 3D](https://gridlab.beyondvolatility.com/grid-lab/). Follow the transmission equipment and see how controls respond.
+- **JaLingo** · [Play on iPhone](https://apps.apple.com/us/app/jalingo/id6809227114) or [watch the 22-second preview](https://jalingo.beyondvolatility.com/press). Choose a reply on a Kingston street before revealing the English meaning. The Patwa awaits speaker review. Some voices are synthetic.
+- **ReliefFlow** · [Explore a desk break](https://reliefflow.beyondvolatility.com/stretches/desk). See how a short stretch routine fits between meetings.
 
 ## The portfolio
 
@@ -118,9 +119,9 @@ Shared standards and repository-specific release gates connect each change to te
 - **[EngiByte](https://engibyte.beyondvolatility.com)** · `Live · revived 2026-07-11`  
   Scroll less. Know more.  
   <sub>TypeScript · React Native · Expo · Firebase · [Live ↗](https://engibyte.beyondvolatility.com)</sub>
-- **[JaLingo](https://jalingo.beyondvolatility.com)** · `Live · founders season`  
-  Learn Patwa from the people who speak it.  
-  <sub>TypeScript · Next.js · React · Firebase · [Live ↗](https://jalingo.beyondvolatility.com)</sub>
+- **[JaLingo](https://jalingo.beyondvolatility.com)** · `Live · iPhone beta`  
+  What would you say next in Kingston?  
+  <sub>Godot · C# · Next.js · [Live ↗](https://jalingo.beyondvolatility.com)</sub>
 - **[ReliefFlow](https://reliefflow.beyondvolatility.com)** · `Live`  
   Your daily reset.  
   <sub>TypeScript · Next.js · React · Firebase · [Live ↗](https://reliefflow.beyondvolatility.com)</sub>
@@ -186,6 +187,6 @@ Shared standards and repository-specific release gates connect each change to te
 
 ---
 
-Last updated: 2026-12-04
+Last updated: 2026-12-12
 
 <sub>App repositories are private — this work ships to production, not public forks. This entire page — copy, tables, and every animated SVG (light + dark) — is generated from data (<a href="data/projects.json">projects.json</a> + <a href="data/activity.json">activity.json</a>) by <a href="scripts/generate-showcase.mjs"><code>generate-showcase.mjs</code></a> and refreshed by a stamp-guarded local schedule. Short link to this page → <b><a href="https://github.com/rockeish">github.com/rockeish</a></b> · full portfolio → <b><a href="https://beyondvolatility.com">beyondvolatility.com</a></b>.</sub>
