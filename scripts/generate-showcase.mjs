@@ -116,8 +116,6 @@ function linkBadge(label, color, logo, url, logoColor = 'white') {
 // README pieces
 // ---------------------------------------------------------------------------
 
-const HERO_BADGES = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Firebase', 'Supabase', 'PostgreSQL', 'Capacitor', 'Vercel', 'GitHub Actions'];
-
 function centered(inner) { return `<p align="center">\n  ${inner}\n</p>`; }
 
 /** <picture> that swaps light/dark by the reader's GitHub theme */
@@ -198,8 +196,7 @@ export function buildReadme(d, act) {
   const add = (nav, title, ...body) => { const b = body.filter(Boolean).join('\n\n'); if (b) S.push({ nav, title, body: b }); };
 
   add('What I build', 'What I build',
-    'By day, I lead reliability-compliance work in the energy sector. Outside that role, I design, build, ship, and operate the products below, using a review-and-test system to keep changes traceable.',
-    '**Currently**\n\n' + d.currently.map((x) => `- ${x}`).join('\n'));
+    d.currently.map((x) => `- ${x}`).join('\n'));
 
   add('Portfolio', 'The portfolio',
     `${m.repos} repositories, one system: a shared hub for distribution, a portfolio of products, two back ends, and native + web delivery connected by common release controls.${hasActivity ? ` ${fresh} of ${d.architecture.apps.length} products shipped in the last two weeks and are drawn energized.` : ''}`,
@@ -230,15 +227,16 @@ export function buildReadme(d, act) {
 
   const nav = centered(S.map((s) => `<a href="#${slug(s.title)}">${s.nav}</a>`).join('\n  &nbsp;·&nbsp;\n  '));
   const header = [
+    d.profile.intro,
+    d.featured?.map(({ label, url }) => `- <a href="${esc(url)}">${esc(label)}</a>`).join('\n'),
     picture('hero', alt('hero'), '100%'),
-    centered(HERO_BADGES.map(badge).join('\n  ')),
     nav,
   ];
   const body = S.map((s) => `## ${s.title}\n\n${s.body}`);
   const updated = d.profile.lastUpdated ? `Last updated: ${d.profile.lastUpdated}\n\n` : '';
   const footer = `---\n\n${updated}<sub>App repositories are private — this work ships to production, not public forks. This entire page — copy, tables, and every animated SVG (light + dark) — is generated from data (<a href="data/projects.json">projects.json</a> + <a href="data/activity.json">activity.json</a>) by <a href="scripts/generate-showcase.mjs"><code>generate-showcase.mjs</code></a> and refreshed by a stamp-guarded local schedule. Short link to this page → <b><a href="${d.profile.github || 'https://github.com/rockeish'}">github.com/rockeish</a></b> · full portfolio → <b><a href="${d.profile.hub}">beyondvolatility.com</a></b>.</sub>`;
 
-  return [...header, ...body, footer].join('\n\n') + '\n';
+  return [...header, ...body, footer].filter(Boolean).join('\n\n') + '\n';
 }
 
 // ---------------------------------------------------------------------------

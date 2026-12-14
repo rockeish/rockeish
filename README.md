@@ -1,20 +1,12 @@
+By day, I lead reliability-compliance work in the energy sector.
+
+- <a href="https://gridlab.beyondvolatility.com/grid-lab/">Explore Grid Lab in 3D</a>
+- <a href="https://reliefflow.beyondvolatility.com/stretches/desk">Explore a ReliefFlow desk break</a>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero.dark.svg">
   <img src="assets/hero.light.svg" alt="Rock, Reliability &amp; systems engineer · full-stack builder. 24 repositories, 15.5K commits, 2.2M source lines, 9 live apps, 1 engineer. Snapshot 2026-12-13." width="100%">
 </picture>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React">
-  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js">
-  <img src="https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js">
-  <img src="https://img.shields.io/badge/Firebase-DD2C00?style=flat-square&logo=firebase&logoColor=white" alt="Firebase">
-  <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase">
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
-  <img src="https://img.shields.io/badge/Capacitor-119EFF?style=flat-square&logo=capacitor&logoColor=white" alt="Capacitor">
-  <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel">
-  <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
-</p>
 
 <p align="center">
   <a href="#what-i-build">What I build</a>
@@ -34,14 +26,8 @@
 
 ## What I build
 
-By day, I lead reliability-compliance work in the energy sector. Outside that role, I design, build, ship, and operate the products below, using a review-and-test system to keep changes traceable.
-
-**Currently**
-
 - **EngiByte** · [Move the power triangle](https://engibyte-power-triangle.rockeish.chatgpt.site/) or [print the worksheet](https://engibyte-power-triangle.rockeish.chatgpt.site/EngiByte-worksheet.pdf). What happens to power factor as reactive power falls? AI-checked practice, pending licensed professional review.
-- **Grid Lab** · [Explore a power system in 3D](https://gridlab.beyondvolatility.com/grid-lab/). Follow the transmission equipment and see how controls respond.
 - **JaLingo** · [Play on iPhone](https://apps.apple.com/us/app/jalingo/id6809227114) or [watch the 22-second preview](https://jalingo.beyondvolatility.com/press). Choose a reply on a Kingston street before revealing the English meaning. The Patwa awaits speaker review. Some voices are synthetic.
-- **ReliefFlow** · [Explore a desk break](https://reliefflow.beyondvolatility.com/stretches/desk). See how a short stretch routine fits between meetings.
 
 ## The portfolio
 
