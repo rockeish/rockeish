@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fmtBig, fmtShort } from './showcase-format.mjs';
-import { initials, wrapLines } from './visuals.mjs';
+import { THEMES, heroSvg, initials, wrapLines } from './visuals.mjs';
 import { renderAll, buildReadme } from './generate-showcase.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -92,8 +92,21 @@ test('big numbers are compact and never run together', () => {
   assert.equal(fmtBig(250000), '250K');
   assert.equal(fmtBig(null), 'Unknown');
   assert.equal(fmtShort('2026-12-04'), 'Dec 4');
-  const hero = renderAll().hero.dark;
-  assert.match(hero, />2\.1M</);
+  const hero = heroSvg({
+    profile: { name: 'Example', role: 'Engineer', hub: 'https://example.com' },
+    metrics: {
+      asOf: '2026-12-04',
+      repos: 12,
+      commits: 15484,
+      linesOfSource: 2104743,
+      appsInProduction: 3,
+      engineers: 1,
+      historyCoverage: { commitsMeasured: 10 },
+    },
+  }, null, THEMES.dark);
+  const readouts = textBoxes(hero).filter(({ content }) => ['15.5K', '2.1M'].includes(content));
+  assert.deepEqual(readouts.map(({ content }) => content), ['15.5K', '2.1M']);
+  assert.deepEqual(collisions(readouts), [], 'compact readouts stay separated');
   assert.doesNotMatch(hero, /commits \d+\/\d+|lines \d+\/\d+/, 'no cryptic coverage labels');
 });
 
