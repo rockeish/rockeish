@@ -3,6 +3,7 @@
   "_statusSource": "Reconcile project status wording against current, dated readiness evidence in the owning repository before publishing. Never restate private rationale here.",
   "profile": {
     "name": "Rock",
+    "intro": "By day, I lead reliability-compliance work in the energy sector.",
     "role": "Reliability & systems engineer · full-stack builder",
     "employer": "a large energy company",
     "location": "Chicago",
@@ -93,11 +94,13 @@
     ],
     "_note": "Fallback only. collect-activity.mjs recomputes asOf, commits, commitsByRepo, appsInProduction, trackedFiles, linesOfSource and languages from the checkouts on every refresh and the generator prefers those. These literals are what the page shows when NO checkout is reachable, and they carry their own asOf so an old snapshot can never present itself as today's. Refresh them by copying the computed block, never by estimating."
   },
+  "featured": [
+    { "label": "Explore Grid Lab in 3D", "url": "https://gridlab.beyondvolatility.com/grid-lab/" },
+    { "label": "Explore a ReliefFlow desk break", "url": "https://reliefflow.beyondvolatility.com/stretches/desk" }
+  ],
   "currently": [
     "**EngiByte** · [Move the power triangle](https://engibyte-power-triangle.rockeish.chatgpt.site/) or [print the worksheet](https://engibyte-power-triangle.rockeish.chatgpt.site/EngiByte-worksheet.pdf). What happens to power factor as reactive power falls? AI-checked practice, pending licensed professional review.",
-    "**Grid Lab** · [Explore a power system in 3D](https://gridlab.beyondvolatility.com/grid-lab/). Follow the transmission equipment and see how controls respond.",
-    "**JaLingo** · [Play on iPhone](https://apps.apple.com/us/app/jalingo/id6809227114) or [watch the 22-second preview](https://jalingo.beyondvolatility.com/press). Choose a reply on a Kingston street before revealing the English meaning. The Patwa awaits speaker review. Some voices are synthetic.",
-    "**ReliefFlow** · [Explore a desk break](https://reliefflow.beyondvolatility.com/stretches/desk). See how a short stretch routine fits between meetings."
+    "**JaLingo** · [Play on iPhone](https://apps.apple.com/us/app/jalingo/id6809227114) or [watch the 22-second preview](https://jalingo.beyondvolatility.com/press). Choose a reply on a Kingston street before revealing the English meaning. The Patwa awaits speaker review. Some voices are synthetic."
   ],
   "architecture": {
     "clients": [

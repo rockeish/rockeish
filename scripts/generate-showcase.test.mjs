@@ -124,3 +124,15 @@ test('the generated public page carries no machine path, email address or collec
     assert.deepEqual(Object.keys(row).sort(), ['lastShipped', 'name', 'recent', 'version']);
   }
 });
+
+test('featured project links appear once and before the visual hero', () => {
+  const featured = [{ label: 'Example demo', url: 'https://example.test/demo' }];
+  const profile = { ...projects.profile, intro: 'Example introduction.' };
+  const readme = buildReadme({ ...projects, profile, featured }, activity);
+  const intro = readme.indexOf(profile.intro);
+  const link = '<a href="https://example.test/demo">Example demo</a>';
+  const position = readme.indexOf(link);
+  assert.equal(intro, 0);
+  assert.ok(position > intro && position < readme.indexOf('<picture>'));
+  assert.equal(readme.split(link).length, 2);
+});
