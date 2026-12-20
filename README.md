@@ -95,7 +95,7 @@ Shared standards and repository-specific release gates connect each change to te
   <sub>TypeScript · React · Express · Turborepo · Supabase · [Live ↗](https://realinvestorx.beyondvolatility.com/)</sub>
 - **[Apex](https://apex.beyondvolatility.com/)** · `Live · personal tool`  
   Personal-finance & FIRE planning.  
-  <sub>TypeScript · React · Vite · Supabase · [Live ↗](https://apex.beyondvolatility.com/)</sub>
+  <sub>TypeScript · React · Vite · Supabase · [App Store ↗](https://apps.apple.com/app/id6837826100) · [Play ↗](https://play.google.com/store/apps/details?id=com.beyondvolatility.apex)</sub>
 - **[Compliance OS](https://compliance.beyondvolatility.com/)** · `Parked`  
   Controls & audit-evidence platform.  
   <sub>TypeScript · React · Firebase · [Live ↗](https://compliance.beyondvolatility.com/)</sub>
@@ -105,12 +105,12 @@ Shared standards and repository-specific release gates connect each change to te
 - **[EngiByte](https://engibyte.beyondvolatility.com)** · `Live · revived 2026-07-11`  
   Scroll less. Know more.  
   <sub>TypeScript · React Native · Expo · Firebase · [Live ↗](https://engibyte.beyondvolatility.com)</sub>
-- **[JaLingo](https://jalingo.beyondvolatility.com)** · `Live · iPhone beta`  
+- **[JaLingo](https://jalingo.beyondvolatility.com)** · `Live`  
   What would you say next in Kingston?  
-  <sub>Godot · C# · Next.js · [Live ↗](https://jalingo.beyondvolatility.com)</sub>
+  <sub>Godot · C# · Next.js · [App Store ↗](https://apps.apple.com/us/app/jalingo/id6809227114) · [Play ↗](https://play.google.com/store/apps/details?id=com.jalingo.app)</sub>
 - **[ReliefFlow](https://reliefflow.beyondvolatility.com)** · `Live`  
   Your daily reset.  
-  <sub>TypeScript · Next.js · React · Firebase · [Live ↗](https://reliefflow.beyondvolatility.com)</sub>
+  <sub>TypeScript · Next.js · React · Firebase · [App Store ↗](https://apps.apple.com/app/id6826588921) · [Play ↗](https://play.google.com/store/apps/details?id=com.reliefflow.app)</sub>
 - **[TheLoop](https://theloop.beyondvolatility.com/)** · `Live · maintained`  
   A private chronological feed for people you know.  
   <sub>TypeScript · React · Vite · Firebase · [Live ↗](https://theloop.beyondvolatility.com/)</sub>

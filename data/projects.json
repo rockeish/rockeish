@@ -95,8 +95,14 @@
     "_note": "Fallback only. collect-activity.mjs recomputes asOf, commits, commitsByRepo, appsInProduction, trackedFiles, linesOfSource and languages from the checkouts on every refresh and the generator prefers those. These literals are what the page shows when NO checkout is reachable, and they carry their own asOf so an old snapshot can never present itself as today's. Refresh them by copying the computed block, never by estimating."
   },
   "featured": [
-    { "label": "Explore Grid Lab in 3D", "url": "https://gridlab.beyondvolatility.com/grid-lab/" },
-    { "label": "Explore a ReliefFlow desk break", "url": "https://reliefflow.beyondvolatility.com/stretches/desk" }
+    {
+      "label": "Explore Grid Lab in 3D",
+      "url": "https://gridlab.beyondvolatility.com/grid-lab/"
+    },
+    {
+      "label": "Explore a ReliefFlow desk break",
+      "url": "https://reliefflow.beyondvolatility.com/stretches/desk"
+    }
   ],
   "currently": [
     "**EngiByte** · [Move the power triangle](https://engibyte-power-triangle.rockeish.chatgpt.site/) or [print the worksheet](https://engibyte-power-triangle.rockeish.chatgpt.site/EngiByte-worksheet.pdf). What happens to power factor as reactive power falls? AI-checked practice, pending licensed professional review.",
@@ -298,7 +304,10 @@
       "highlights": [
         "Four-route spine: today's read and check-in, your own comparisons, the long view, and the facts the model consumes",
         "Next.js + Capacitor, fully usable signed out and encrypted on device; signing in adds per-user cloud sync"
-      ]
+      ],
+      "links": {
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.longevity.health"
+      }
     },
     {
       "name": "RealInvestorX",
@@ -321,7 +330,10 @@
       "highlights": [
         "Turborepo monorepo; Supabase Postgres + pgvector for semantic deal search",
         "Server-mirrored HttpOnly session cookies replace client-side token storage"
-      ]
+      ],
+      "links": {
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.realinvestorx.app"
+      }
     },
     {
       "name": "Apex",
@@ -342,7 +354,11 @@
       "repo": "apex",
       "highlights": [
         "React + Vite on Supabase (Postgres + row-level security); spreadsheet-style importer + Monte Carlo engine"
-      ]
+      ],
+      "links": {
+        "appStore": "https://apps.apple.com/app/id6837826100",
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.beyondvolatility.apex"
+      }
     },
     {
       "name": "Compliance OS",
@@ -410,12 +426,15 @@
       "highlights": [
         "Electrician practice uses original worked examples with answers you can reveal one at a time",
         "One Expo/React Native codebase → iOS, Android, and an installable PWA; onboarding-derived public handles keep private identity off leaderboards"
-      ]
+      ],
+      "links": {
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.engibyte.app"
+      }
     },
     {
       "name": "JaLingo",
       "category": "Consumer",
-      "status": "Live · iPhone beta",
+      "status": "Live",
       "tagline": "What would you say next in Kingston?",
       "blurb": "A story game set in Jamaica. Choose a reply in Patwa, then reveal the English meaning. The Patwa is a draft awaiting review by Jamaican speakers. Some dialogue uses synthetic voices.",
       "stack": [
@@ -432,7 +451,11 @@
       "highlights": [
         "Walk through Kingston and choose how to answer the people you meet",
         "The island map covers all 14 parishes. Android testing is underway"
-      ]
+      ],
+      "links": {
+        "appStore": "https://apps.apple.com/us/app/jalingo/id6809227114",
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.jalingo.app"
+      }
     },
     {
       "name": "ReliefFlow",
@@ -455,7 +478,11 @@
       "highlights": [
         "Sessions are assembled to the minutes you actually have rather than fixed to one routine length",
         "Streaks and a private journal keep the habit visible; installable PWA on Next.js with Firebase Auth and Firestore"
-      ]
+      ],
+      "links": {
+        "appStore": "https://apps.apple.com/app/id6826588921",
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.reliefflow.app"
+      }
     },
     {
       "name": "TheLoop",
