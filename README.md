@@ -5,7 +5,7 @@ By day, I lead reliability-compliance work in the energy sector.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero.dark.svg">
-  <img src="assets/hero.light.svg" alt="Rock, Reliability &amp; systems engineer · full-stack builder. 24 repositories, 16.1K commits, 2.3M source lines, 9 live apps, 1 engineer. Snapshot 2026-12-19." width="100%">
+  <img src="assets/hero.light.svg" alt="Rock, Reliability &amp; systems engineer · full-stack builder. 24 repositories, 16.2K commits, 2.3M source lines, 9 live apps, 1 engineer. Snapshot 2026-12-20." width="100%">
 </picture>
 
 <p align="center">
@@ -40,7 +40,7 @@ By day, I lead reliability-compliance work in the energy sector.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/tiles.dark.svg">
-  <img src="assets/tiles.light.svg" alt="Product meters. ParentPod v2.62.495, last shipped 2026-12-18, 312 commits in 90 days; Longevity v2.0.270, last shipped 2026-12-19, 407 commits in 90 days; RealInvestorX v5.54.34, last shipped 2026-12-19, 567 commits in 90 days; Apex v1.0.2, last shipped 2026-12-18, 296 commits in 90 days; Compliance OS v3.43.12, last shipped 2026-12-17, 250 commits in 90 days; Bid Spotter v2.1.0, last shipped 2026-12-18, 168 commits in 90 days; EngiByte v1.3.5, last shipped 2026-12-18, 641 commits in 90 days; JaLingo v1.0.8, last shipped 2026-12-18, 611 commits in 90 days; ReliefFlow v2.1.0, last shipped 2026-12-18, 63 commits in 90 days; TheLoop v1.2.3, last shipped 2026-12-18, 182 commits in 90 days." width="100%">
+  <img src="assets/tiles.light.svg" alt="Product meters. ParentPod v2.62.496, last shipped 2026-12-20, 312 commits in 90 days; Longevity v2.0.275, last shipped 2026-12-20, 415 commits in 90 days; RealInvestorX v5.54.39, last shipped 2026-12-20, 577 commits in 90 days; Apex v1.0.2, last shipped 2026-12-20, 293 commits in 90 days; Compliance OS v3.43.13, last shipped 2026-12-19, 251 commits in 90 days; Bid Spotter v2.1.0, last shipped 2026-12-20, 173 commits in 90 days; EngiByte v1.3.6, last shipped 2026-12-20, 650 commits in 90 days; JaLingo v1.0.8, last shipped 2026-12-20, 622 commits in 90 days; ReliefFlow v2.1.0, last shipped 2026-12-20, 76 commits in 90 days; TheLoop v1.2.3, last shipped 2026-12-19, 184 commits in 90 days." width="100%">
 </picture>
 
 ## How I ship
@@ -65,7 +65,7 @@ Shared standards and repository-specific release gates connect each change to te
 
 ## By the numbers
 
-<sub>History snapshot dated Dec 19, 2026. Repository count covers all non-archived repositories owned on GitHub, including infrastructure. Count observed 2026-12-19T06:41:02.597Z. Commits cover 23 of 24 repositories; source lines cover 23 of 24. Unavailable history is outside these measured subtotals.</sub>
+<sub>History snapshot dated Dec 20, 2026. Repository count covers all non-archived repositories owned on GitHub, including infrastructure. Count observed 2026-12-20T12:41:03.685Z. Commits cover 23 of 24 repositories; source lines cover 23 of 24. Unavailable history is outside these measured subtotals.</sub>
 
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/languages.dark.svg">
@@ -74,12 +74,12 @@ Shared standards and repository-specific release gates connect each change to te
 
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/cadence.dark.svg">
-  <img src="assets/cadence.light.svg" alt="Cadence dial of commits over the trailing 90 days, as of 2026-12-19: EngiByte 641; JaLingo 611; RealInvestorX 567; Longevity 407; ParentPod 312; Apex 296; Compliance OS 250; TheLoop 182; Bid Spotter 168; ReliefFlow 63. 3,497 in total." width="380">
+  <img src="assets/cadence.light.svg" alt="Cadence dial of commits over the trailing 90 days, as of 2026-12-20: EngiByte 650; JaLingo 622; RealInvestorX 577; Longevity 415; ParentPod 312; Apex 293; Compliance OS 251; TheLoop 184; Bid Spotter 173; ReliefFlow 76. 3,553 in total." width="380">
 </picture></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/commits.dark.svg">
-  <img src="assets/commits.light.svg" alt="Commits by repository, 16.1K measured in total: Other repositories 5,943; ParentPod 2,958; RealInvestorX 1,711; Longevity 1,545; Apex 1,225; TheLoop 832; EngiByte 800; JaLingo 754; Bid Spotter 247; ReliefFlow 63." width="100%">
+  <img src="assets/commits.light.svg" alt="Commits by repository, 16.2K measured in total: Other repositories 5,990; ParentPod 2,961; RealInvestorX 1,721; Longevity 1,555; Apex 1,228; TheLoop 834; EngiByte 810; JaLingo 766; Bid Spotter 253; ReliefFlow 76." width="100%">
 </picture>
 
 ## Selected work
