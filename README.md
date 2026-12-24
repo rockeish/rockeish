@@ -4,16 +4,16 @@ By day, I lead reliability-compliance work in the energy sector. On my own, I bu
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero.dark.svg">
-  <img src="assets/hero.light.svg" alt="Rock, P.E. Energy reliability and compliance lead. Full-stack builder, web to mobile. 10 live products, 5,397 commits in 90 days, 24 repositories, 1 engineer. As of 2026-12-24." width="100%" height="292">
+  <img src="assets/hero.light.svg" alt="Rock, P.E. Energy reliability and compliance lead. Full-stack builder, web to mobile. 10 live products, 5,397 commits in 90 days, 17,970 commits all time, 2.5M source lines, 24 repositories, 1 engineer. As of 2026-12-24. Drawn as a transmission line feeding a city of 11 streets, one per product, with a tower for each week that had commits." width="100%" height="652">
 </picture>
 
 <p align="center">
   <a href="#portfolio">Portfolio</a> ·
+  <a href="#architecture">Architecture</a> ·
   <a href="#how-i-ship-with-ai">How I ship with AI</a> ·
   <a href="#flagships">Flagships</a> ·
   <a href="#more-products">More products</a> ·
   <a href="#stack-and-practices">Stack and practices</a> ·
-  <a href="#connect">Connect</a> ·
   <a href="https://www.linkedin.com/in/rockeish-mckenzie-p-e-8b83212a/">LinkedIn</a>
 </p>
 
@@ -23,7 +23,7 @@ All 11 products shipped in the last 14 days.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/board.dark.svg">
-  <img src="assets/board.light.svg" alt="Single-line diagram of the portfolio with commits per week over the 90 days to 2026-12-24. 5,397 commits across 11 products. The latest week was the busiest, with 1,238. Energy &amp; engineering: Grid Lab 1,109, EngiByte 670, Compliance OS 217. Consumer: ReliefFlow 744, JaLingo 618, Longevity 467, ParentPod 338, TheLoop 176. Data &amp; analysis: RealInvestorX 560, Apex 313, Bid Spotter 185. 11 of 11 shipped in the last 14 days." width="100%" height="594">
+  <img src="assets/board.light.svg" alt="Single-line diagram of the portfolio, with a curve of commits per week for each product over the 90 days to 2026-12-24. 5,397 commits across 11 products. The latest week was the busiest, with 1,238. Energy &amp; engineering: Grid Lab 1,109, EngiByte 670, Compliance OS 217. Consumer: ReliefFlow 744, JaLingo 618, Longevity 467, ParentPod 338, TheLoop 176. Data &amp; analysis: RealInvestorX 560, Apex 313, Bid Spotter 185. 11 of 11 shipped in the last 14 days." width="100%" height="836">
 </picture>
 
 <details>
@@ -47,17 +47,28 @@ All 11 products shipped in the last 14 days.
 
 </details>
 
+## Architecture
+
+11 products on 2 back ends (Firebase and Supabase), 4 on the App Store and 7 on Google Play. They share one set of release controls.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/map.dark.svg">
+  <img src="assets/map.light.svg" alt="Map of 11 products from back end to audience. Firebase runs Grid Lab, EngiByte, Compliance OS, ParentPod, Longevity, JaLingo, ReliefFlow, TheLoop, Bid Spotter. Supabase runs RealInvestorX, Apex. Web: all 11. Google Play: EngiByte, ParentPod, Longevity, JaLingo, ReliefFlow, RealInvestorX, Apex. App Store: ParentPod, JaLingo, ReliefFlow, Apex." width="100%" height="472">
+</picture>
+
 ## How I ship with AI
 
 I run AI agents the way a grid runs protection: isolate, test, and energize only when every gate closes.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/system.dark.svg">
-  <img src="assets/system.light.svg" alt="How a change ships, drawn as a protection scheme. Intent: I set the goal and the limits. Plan: One lead session splits the work. Build: Several agents at once, each in its own git worktree. Review: Risky changes get a second read. Test: CI on the exact commit. Live: Checked where people use it. Lanes: Cloud model, own worktree, Local model, small tasks. Fail a gate, nothing ships. A repeat mistake becomes a test." width="100%" height="424">
+  <img src="assets/system.light.svg" alt="How a change ships, drawn as a protection scheme. Intent: I set the goal and the limits. Plan: One lead session splits the work. Build: Several agents at once, each in its own git worktree. Review: Risky changes get a second read. Test: CI on the exact commit. Live: Checked where people use it. Lanes: Cloud model, own worktree, Local model, small tasks. Fail a gate, nothing ships: one lane is drawn stopped at the test gate. A repeat mistake becomes a test." width="100%" height="512">
 </picture>
 
+- **Isolated work.** Each task gets its own branch and git worktree, so several agents build at once without editing the same files. Work in progress is capped.
 - **The right model.** Frontier cloud models plan, build and review. Models on my own hardware take small text tasks a script can check, never money, sign-in or security.
 - **Real gates.** Changes to money, sign-in, security rules or production data get a separate review of the actual diff. Nothing merges until CI passes on that exact commit.
+- **Done means live.** A change counts once it is deployed and checked where people use it.
 - **Some calls stay mine.** Spending, pricing, customer data and anything signed in my name.
 
 <details>
@@ -79,7 +90,7 @@ Every repository starts from the same written standards: `architecture`, `coding
 ## Flagships
 
 **[Grid Lab](https://gridlab.beyondvolatility.com/grid-lab/)**. Fault a transmission line in 3D and watch protection and generators respond.  
-<sub>React, TypeScript, Three.js, Vite, Cloudflare</sub>
+<sub>React, TypeScript, Three.js, Vite, Firebase, Cloudflare</sub>
 
 <details open>
 <summary>How it works</summary>
@@ -109,7 +120,7 @@ Every repository starts from the same written standards: `architecture`, `coding
 </details>
 
 **[JaLingo](https://jalingo.beyondvolatility.com)**. A story game set in Jamaica. Choose a reply in Patwa, then reveal the English meaning. The Patwa awaits review by Jamaican speakers. Some voices are synthetic.  
-<sub>Godot, C#, Next.js · [App Store](https://apps.apple.com/us/app/jalingo/id6809227114) · [Google Play](https://play.google.com/store/apps/details?id=com.jalingo.app)</sub>
+<sub>Godot, C#, Next.js, Firebase · [App Store](https://apps.apple.com/us/app/jalingo/id6809227114) · [Google Play](https://play.google.com/store/apps/details?id=com.jalingo.app)</sub>
 
 <details>
 <summary>How it works</summary>
@@ -158,9 +169,10 @@ Every repository starts from the same written standards: `architecture`, `coding
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/languages.dark.svg">
-  <img src="assets/languages.light.svg" alt="Languages by share of 2.5M lines of source: TypeScript 50%, JavaScript 28%, Python 15%, CSS 4.2%, PHP 1.1%, Other 1.6%." width="100%" height="124">
+  <img src="assets/languages.light.svg" alt="Languages by share of 2.5M lines of source: TypeScript 50%, JavaScript 28%, Python 15%, CSS 4.2%, PHP 1.1%, Other 1.6%." width="100%" height="212">
 </picture>
 
+**Languages:** TypeScript, JavaScript, Python, PHP, C#, SQL, Bash  
 **Frontend:** React, Next.js, Vite, Tailwind CSS, Radix UI, Capacitor  
 **Backend:** Node.js, Express, Firebase, Supabase, PostgreSQL, pgvector  
 **Infra & delivery:** Vercel, Firebase Hosting, GitHub Actions, Turborepo, Cloudflare  
@@ -170,6 +182,8 @@ Every repository starts from the same written standards: `architecture`, `coding
 - **Reproduce first.** A bug fix starts with a failing test.
 - **Authorize on the server.** Firestore rules and Supabase row-level security protect privileged paths.
 - **Keep secrets out of git.** Builds and deploys read them from the environment or a managed store.
+- **Keep CI fast.** One quick check per app. Green merges, then deploys through the release gate.
+- **Resolve conflicts before merge.** Conflicts in meaning stop for review and a fresh test run.
 - **Build for everyone.** Semantic markup and keyboard paths, with platform guards for native builds.
 
 ## Connect

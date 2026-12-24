@@ -49,7 +49,7 @@ function assertWellFormed(svg, name) {
 
 test('every SVG (both themes) renders complete and well-formed', () => {
   const all = renderAll();
-  assert.deepEqual(Object.keys(all), ['hero', 'board', 'system', 'languages'], 'all infographics render');
+  assert.deepEqual(Object.keys(all), ['hero', 'board', 'map', 'system', 'languages'], 'all infographics render');
   for (const [name, themes] of Object.entries(all)) {
     for (const [theme, svg] of Object.entries(themes)) {
       const id = `${name}.${theme}`;

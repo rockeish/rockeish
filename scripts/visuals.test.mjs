@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fmtBig, fmtShort } from './showcase-format.mjs';
-import { THEMES, boardSvg, figureHeight, heatCuts, heatLevel, heroSvg, portfolio, wrapLines } from './visuals.mjs';
+import { THEMES, boardSvg, cityscape, figureHeight, heroSvg, portfolio, topology, towerHeight, wrapLines } from './visuals.mjs';
 import { renderAll, buildReadme } from './generate-showcase.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -95,7 +95,7 @@ test('each SVG stays small, self-contained and safe for camo', () => {
     for (const [theme, svg] of Object.entries(themes)) {
       const id = `${name}.${theme}`;
       assert.ok(Buffer.byteLength(svg) < 60 * 1024, `${id} is under 60KB`);
-      assert.doesNotMatch(svg, /<script|foreignObject|<image|href=|@import|url\(http/i, `${id} has no scripts or external refs`);
+      assert.doesNotMatch(svg, /<script|foreignObject|<image|href="(?!#)|@import|url\((?!#)/i, `${id} has no scripts or external refs`);
       assert.doesNotMatch(svg, /animation-fill-mode|backwards/, `${id} never hides content before an animation`);
       assert.doesNotMatch(svg, /<animate|<set\b/, `${id} uses CSS only so reduced motion is honoured`);
     }
@@ -104,7 +104,7 @@ test('each SVG stays small, self-contained and safe for camo', () => {
 
 test('the page has the planned set of visuals in both themes', () => {
   const all = renderAll();
-  for (const name of ['hero', 'board', 'system', 'languages']) {
+  for (const name of ['hero', 'board', 'map', 'system', 'languages']) {
     assert.ok(all[name]?.light && all[name]?.dark, `${name} has light and dark`);
   }
 });
@@ -131,8 +131,9 @@ test('big numbers are compact and never run together', () => {
     },
   }, null, THEMES.dark);
   for (const l of layouts(hero)) {
-    const readouts = textBoxes(l.inner).filter(({ content }) => ['3', '15.5K', '12', '1'].includes(content));
-    assert.deepEqual(readouts.map(({ content }) => content), ['3', '15.5K', '12', '1'], 'without activity the hero falls back to all-time commits');
+    const readouts = textBoxes(l.inner).filter(({ content }) => ['3', '15,484', '2.1M', '12', '1'].includes(content));
+    assert.deepEqual(readouts.map(({ content }) => content), ['3', '15,484', '2.1M', '12', '1'], 'without activity the hero shows no 90-day count');
+    assert.ok(!textBoxes(l.inner).some(({ content }) => /90 days|tower/i.test(content)), 'and explains no city it did not draw');
     assert.deepEqual(collisions(readouts), [], 'compact readouts stay separated');
   }
   assert.doesNotMatch(hero, /commits \d+\/\d+|lines \d+\/\d+/, 'no cryptic coverage labels');
@@ -167,7 +168,7 @@ test('the board closes a breaker only for products shipped in the last two weeks
     const open = l.inner.match(/<rect [^>]*width="10" height="10" rx="2" fill="#0d1117" stroke="#9198a1"/g) || [];
     assert.equal(closed.length, 1 + 1, 'one closed breaker plus its key');
     assert.equal(open.length, 2, 'the quiet and the unmeasured product are open');
-    assert.equal((l.inner.match(/class="flow"/g) || []).length, 1, 'current flows only through the closed one');
+    assert.equal((l.inner.match(/class="flow"/g) || []).length, 1 + 1, 'current flows through the total and the closed one only');
   }
 });
 
@@ -177,8 +178,7 @@ test('the board leaves out what was not measured instead of drawing zero', () =>
   assert.match(svg, /Charlie not measured/);
   assert.doesNotMatch(svg, />Hub</, 'a product without a repository has no feeder');
   for (const l of layouts(svg)) {
-    const cells = l.inner.match(/height="18" rx="2\.5"/g) || [];
-    assert.equal(cells.length, 26, 'thirteen weeks for each measured product, none for the other');
+    assert.equal((l.inner.match(/class="load"/g) || []).length, 2, 'one curve for each measured product, none for the other');
     assert.ok(textBoxes(l.inner).some((b) => b.content === 'not measured'));
   }
   const bare = boardSvg({ projects: [{ name: 'Alpha', repo: 'a', category: 'One', status: 'Live' }] },
@@ -186,11 +186,32 @@ test('the board leaves out what was not measured instead of drawing zero', () =>
   assert.doesNotMatch(bare, /undefined|NaN|Infinity/, 'an activity file without weekly series still draws');
 });
 
-test('heat steps are quartiles of the busy weeks, so one huge week cannot flatten the rest', () => {
-  const cuts = heatCuts([0, 0, 10, 20, 30, 1000]);
-  assert.deepEqual(cuts, [10, 20, 30]);
-  assert.deepEqual([0, 1, 10, 11, 20, 30, 31, 1000].map((n) => heatLevel(n, cuts)), [0, 1, 1, 2, 2, 3, 4, 4]);
-  assert.deepEqual(heatCuts([]), [0, 0, 0]);
+test('the city has one tower for every product-week with commits, on one height scale', () => {
+  const rows = [{ weekly: [0, 4, 16] }, { weekly: [1, 0, 100] }];
+  const town = cityscape(rows, THEMES.dark);
+  const surged = [...town.towers.matchAll(/class="surge" d="([^"]+)"/g)].reduce((n, [, d]) => n + d.split('z').length - 1, 0);
+  assert.equal(surged, 4, 'an empty week is an empty lot');
+  assert.equal(towerHeight(0, 100), 0);
+  assert.equal(towerHeight(25, 100), towerHeight(100, 100) / 2, 'square-root scale, as the caption says');
+  assert.ok(towerHeight(1, 1e6) > 0, 'the quietest week still shows');
+  assert.equal((town.towers.match(/class="beacon"/g) || []).length, 1, 'only the busiest week carries the beacon');
+
+  const measured = portfolio(projects, activity).flatMap((g) => g.list).filter((p) => p.weekly);
+  const drawn = [...renderAll().hero.dark.matchAll(/class="surge" d="([^"]+)"/g)].reduce((n, [, d]) => n + d.split('z').length - 1, 0);
+  assert.equal(drawn, measured.flatMap((p) => p.weekly).filter((n) => n > 0).length);
+});
+
+test('the map draws every product once and only the channels it really has', () => {
+  const d = { projects: [
+    { name: 'Alpha', repo: 'a', backend: 'One', platforms: ['Web', 'iOS'], links: { appStore: 'https://example.com' } },
+    { name: 'Bravo', repo: 'b', backend: 'Two', platforms: ['PWA'] },
+    { name: 'Charlie', repo: 'c', backend: 'One', platforms: ['Android'], links: { googlePlay: 'https://example.com' } },
+    { name: 'Hub', repo: null, platforms: ['Web'] },
+  ] };
+  const topo = topology(d);
+  assert.deepEqual(topo.backends.map((b) => [b.name, b.list.map((p) => p.name)]), [['One', ['Alpha', 'Charlie']], ['Two', ['Bravo']]]);
+  assert.deepEqual(topo.channels.map((c) => [c.name, c.list.map((p) => p.name)]), [['Web', ['Alpha', 'Bravo']], ['Google Play', ['Charlie']], ['App Store', ['Alpha']]], 'a store needs a listing, not just a platform');
+  assert.deepEqual(new Set(topology(projects).order.map((p) => p.name)), new Set(projects.projects.filter((p) => p.repo).map((p) => p.name)), 'every product with a repository names its back end');
 });
 
 test('published weeks add up to the published 90-day counts', () => {
@@ -222,7 +243,9 @@ test('the README carries a working nav and alt text built from the data', () => 
 const nums = (tag, name) => Number(attr(tag, name));
 
 test('symbols and marks stay inside the canvas of their layout', () => {
-  eachLayout((l, id) => {
+  eachLayout((layout, id) => {
+    // Sky, stars and ground run past the layout on purpose, so the card has no bare edges.
+    const l = { ...layout, inner: layout.inner.replace(/<g class="bleed">[\s\S]*?<\/g>/g, '') };
     for (const [tag] of l.inner.matchAll(/<circle\b[^>]*>/g)) {
       const r = nums(tag, 'r') + (nums(tag, 'stroke-width') || 0) / 2;
       assert.ok(nums(tag, 'cx') - r >= l.left && nums(tag, 'cx') + r <= l.right && nums(tag, 'cy') - r >= 0 && nums(tag, 'cy') + r <= l.height, `${id}: ${tag}`);
@@ -233,8 +256,8 @@ test('symbols and marks stay inside the canvas of their layout', () => {
   });
 });
 
-test('no label on the board or the system diagram runs under a mark', () => {
-  for (const name of ['board', 'system']) {
+test('no label on the board, the map or the system diagram runs under a mark', () => {
+  for (const name of ['board', 'map', 'system']) {
     for (const l of layouts(renderAll()[name].dark)) {
       const marks = [...l.inner.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/g)]
         .map((m) => m.slice(1).map(Number)).map(([x, y, w, h]) => ({ left: x, right: x + w, top: y, bottom: y + h }));
@@ -254,10 +277,12 @@ test('text and current meet WCAG contrast on the card in both themes', () => {
     .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((n, c, i) => n + c * [0.2126, 0.7152, 0.0722][i], 0);
   const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
   for (const [name, t] of Object.entries(THEMES)) {
-    for (const ink of ['text', 'muted', 'hot']) assert.ok(ratio(t[ink], t.bg) >= 4.5, `${name} ${ink}`);
+    for (const ink of ['text', 'muted', 'hot']) for (const under of ['bg', 'panel']) assert.ok(ratio(t[ink], t[under]) >= 4.5, `${name} ${ink} on ${under}`);
     assert.ok(ratio(t.ink, t.hot) >= 4.5, `${name} check mark on a gate`);
-    const steps = t.heat.map((c) => ratio(c, t.bg));
-    for (let i = 1; i < steps.length; i++) assert.ok(steps[i] > steps[i - 1] * 1.15, `${name}: heat step ${i} is distinct from step ${i - 1}`);
+    assert.ok(ratio(t.cool, t.bg) >= 3 && ratio(t.scene.beacon, t.bg) >= 3, `${name} second back end and failed gate`);
+    // Hero text sits on the sky (name, role) and on the ground (numbers, caption).
+    for (const c of t.scene.sky.slice(0, 2)) assert.ok(ratio(t.text, c) >= 7, `${name} name on ${c}`);
+    for (const c of t.scene.sky.slice(2)) assert.ok(ratio(t.scene.caption, c) >= 4.5, `${name} caption on ${c}`);
   }
 });
 

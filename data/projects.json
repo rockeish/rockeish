@@ -151,8 +151,10 @@
     "trip": "Fail a gate, nothing ships",
     "loop": "A repeat mistake becomes a test",
     "rules": [
+      "**Isolated work.** Each task gets its own branch and git worktree, so several agents build at once without editing the same files. Work in progress is capped.",
       "**The right model.** Frontier cloud models plan, build and review. Models on my own hardware take small text tasks a script can check, never money, sign-in or security.",
       "**Real gates.** Changes to money, sign-in, security rules or production data get a separate review of the actual diff. Nothing merges until CI passes on that exact commit.",
+      "**Done means live.** A change counts once it is deployed and checked where people use it.",
       "**Some calls stay mine.** Spending, pricing, customer data and anything signed in my name."
     ],
     "commands": [
@@ -200,9 +202,20 @@
     "**Reproduce first.** A bug fix starts with a failing test.",
     "**Authorize on the server.** Firestore rules and Supabase row-level security protect privileged paths.",
     "**Keep secrets out of git.** Builds and deploys read them from the environment or a managed store.",
+    "**Keep CI fast.** One quick check per app. Green merges, then deploys through the release gate.",
+    "**Resolve conflicts before merge.** Conflicts in meaning stop for review and a fresh test run.",
     "**Build for everyone.** Semantic markup and keyboard paths, with platform guards for native builds."
   ],
   "stack": {
+    "Languages": [
+      "TypeScript",
+      "JavaScript",
+      "Python",
+      "PHP",
+      "C#",
+      "SQL",
+      "Bash"
+    ],
     "Frontend": [
       "React",
       "Next.js",
@@ -247,6 +260,7 @@
         "TypeScript",
         "Three.js",
         "Vite",
+        "Firebase",
         "Cloudflare"
       ],
       "platforms": [
@@ -261,7 +275,8 @@
         "Simulation": "Power flow, faults and generator dynamics solve in the browser on the public 9-, 39- and 118-bus test cases. Fault a line or bus and watch the relays, governors, exciters and load shedding respond.",
         "Standards": "Teaching models cover NERC PRC-029-2 ride-through, PRC-019-2 coordination and BAL-003-2 frequency response.",
         "Evidence": "Results are checked against independent references: pandapower for power flow, SciPy for dynamics and a phase-domain fault solve. Values are labeled calculated, sourced or authored. It is for learning, not for operating a real system."
-      }
+      },
+      "backend": "Firebase"
     },
     {
       "name": "EngiByte",
@@ -300,7 +315,8 @@
           "label": "Worksheet",
           "url": "https://engibyte-power-triangle.rockeish.chatgpt.site/EngiByte-worksheet.pdf"
         }
-      ]
+      ],
+      "backend": "Firebase"
     },
     {
       "name": "Compliance OS",
@@ -320,7 +336,8 @@
       "repo": "compliance",
       "highlights": [
         "Governed NERC library with 117 standards and 789 requirements; evidence management and role-based review workflows"
-      ]
+      ],
+      "backend": "Firebase"
     },
     {
       "name": "ParentPod",
@@ -355,7 +372,8 @@
         "Architecture": "One React and TypeScript codebase ships to iOS, Android and the web through Capacitor. Entries save on the device first, in SQLite on phones and IndexedDB on the web, then sync through Firestore.",
         "Access": "Firestore rules enforce per-child access on the server and deny by default.",
         "Release": "Stripe on the web and RevenueCat in the app stores resolve to one entitlement. A version gate blocks outdated apps."
-      }
+      },
+      "backend": "Firebase"
     },
     {
       "name": "Longevity",
@@ -383,7 +401,8 @@
       ],
       "links": {
         "googlePlay": "https://play.google.com/store/apps/details?id=com.longevity.health"
-      }
+      },
+      "backend": "Firebase"
     },
     {
       "name": "JaLingo",
@@ -394,7 +413,8 @@
       "stack": [
         "Godot",
         "C#",
-        "Next.js"
+        "Next.js",
+        "Firebase"
       ],
       "platforms": [
         "iPhone",
@@ -415,7 +435,8 @@
         "Problem": "Phrase drills teach words. They don't teach what to say back.",
         "Architecture": "A Godot game in C#. Story and learning rules live in a C# library that runs and tests without the game engine.",
         "Delivery": "Kingston is walkable and the island map covers all 14 parishes. Parish packs download separately and must pass a signature check before they load."
-      }
+      },
+      "backend": "Firebase"
     },
     {
       "name": "ReliefFlow",
@@ -442,7 +463,8 @@
       "links": {
         "appStore": "https://apps.apple.com/app/id6826588921",
         "googlePlay": "https://play.google.com/store/apps/details?id=com.reliefflow.app"
-      }
+      },
+      "backend": "Firebase"
     },
     {
       "name": "TheLoop",
@@ -466,7 +488,8 @@
       "highlights": [
         "Circle-based access, chronological text posts, direct messaging, and explicit analytics consent",
         "Text posts and direct messages are live; media uploads and paid memberships remain disabled pending their backend services"
-      ]
+      ],
+      "backend": "Firebase"
     },
     {
       "name": "RealInvestorX",
@@ -492,7 +515,8 @@
       ],
       "links": {
         "googlePlay": "https://play.google.com/store/apps/details?id=com.realinvestorx.app"
-      }
+      },
+      "backend": "Supabase"
     },
     {
       "name": "Bid Spotter",
@@ -515,7 +539,8 @@
       "highlights": [
         "Thirteen governed source connectors with nine live-verified and unverified providers truthfully disabled",
         "Technically ready for a bounded pilot; product-specific demand remains unvalidated until the documented five-operator test passes"
-      ]
+      ],
+      "backend": "Firebase"
     },
     {
       "name": "Apex",
@@ -540,7 +565,8 @@
       "links": {
         "appStore": "https://apps.apple.com/app/id6837826100",
         "googlePlay": "https://play.google.com/store/apps/details?id=com.beyondvolatility.apex"
-      }
+      },
+      "backend": "Supabase"
     },
     {
       "name": "Beyond Volatility",

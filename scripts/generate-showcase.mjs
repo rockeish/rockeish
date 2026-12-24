@@ -28,7 +28,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { esc, fmtBig, fmtDate, fmtShort, mdCell, num } from './showcase-format.mjs';
 import {
-  THEMES, FRESH_DAYS, boardSvg, figureHeight, heroSvg, languagesSvg, portfolio, realVersion, systemSvg, windowTotals,
+  THEMES, FRESH_DAYS, boardSvg, figureHeight, heroSvg, languagesSvg, mapSvg, portfolio, realVersion, systemSvg, topology, windowTotals,
 } from './visuals.mjs';
 import { repositoryInventory, requireCheckoutRoot, requireCountReceipt } from './repository-registry.mjs';
 
@@ -59,7 +59,7 @@ if (activity?.metrics) {
 export { esc, fmtDate, mdCell };
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const SVGS = { hero: heroSvg, board: boardSvg, system: systemSvg, languages: languagesSvg };
+const SVGS = { hero: heroSvg, board: boardSvg, map: mapSvg, system: systemSvg, languages: languagesSvg };
 
 /** Render every SVG in every theme, used by main() and by the tests. */
 export function renderAll() {
@@ -150,6 +150,15 @@ export function buildReadme(d, act) {
     fig('board'),
     table && fold('Exact numbers', `${table}\n\n<sub>All time: ${num(m.commits)} commits and ${fmtBig(m.linesOfSource)} source lines.${cover ? ` Commits cover ${cover.commitsMeasured} of ${m.repos} repositories; source lines cover ${cover.sourceMeasured} of ${m.repos}.` : ''} A dash means no separate total. Nothing is estimated.</sub>`));
 
+  const topo = topology(d);
+  if (topo.order.length) {
+    const count = (name) => topo.channels.find((x) => x.name === name)?.list.length;
+    const stores = [['App Store', count('App Store')], ['Google Play', count('Google Play')]].filter(([, n]) => n).map(([name, n]) => `${n} on ${name === 'App Store' ? 'the App Store' : name}`);
+    add('Architecture',
+      `${topo.order.length} products on ${topo.backends.length} back ends (${topo.backends.map((b) => b.name).join(' and ')})${stores.length ? `, ${stores.join(' and ')}` : ''}. They share one set of release controls.`,
+      fig('map'));
+  }
+
   add('How I ship with AI',
     d.system.lead,
     fig('system'),
@@ -167,7 +176,8 @@ export function buildReadme(d, act) {
   add('Connect',
     `**[LinkedIn](${c.linkedin})** · **[beyondvolatility.com](${c.hub})** · ParentPod on ${c.socials.map((x) => `[${x.label}](${x.url})`).join(', ')}`);
 
-  const nav = [...S.map((s) => `<a href="#${slug(s.title)}">${s.title}</a>`), `<a href="${esc(c.linkedin)}">LinkedIn</a>`];
+  // LinkedIn stands in for Connect, so the one link a recruiter needs is a single tap.
+  const nav = [...S.filter((s) => s.title !== 'Connect').map((s) => `<a href="#${slug(s.title)}">${s.title}</a>`), `<a href="${esc(c.linkedin)}">LinkedIn</a>`];
   const header = [
     `${p.intro} ${p.lead.replace('{live}', m.appsInProduction)}`,
     d.featured?.length ? `**Try one:** ${d.featured.map(link).join(' · ')}` : null,

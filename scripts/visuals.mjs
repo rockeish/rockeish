@@ -2,8 +2,10 @@
  * visuals.mjs: the SVG figures for the profile page.
  *
  * Visual language: a utility single-line diagram drawn in one metal. Copper marks
- * whatever is energized; everything else is ink or hairline. Four figures, each with
- * one job: who (hero), what is moving (board), how it ships (system), in what (languages).
+ * whatever is energized; blue marks the second back end; everything else is ink or hairline.
+ * Five figures, each with one job: who (hero), what is moving (board), how it connects (map),
+ * how it ships (system), in what (languages). The hero is a city built from the commit data;
+ * the system figure shows the same blocks being built, checked and added to it.
  *
  * One file serves every width. GitHub rewrites the media query on themed <picture>
  * sources, so a phone cannot be sent a different file. Each figure therefore carries a
@@ -22,22 +24,30 @@
 
 import { esc, fmtBig, fmtDate, fmtShort, num } from './showcase-format.mjs';
 
-/** Ink and canvas match GitHub's own; `heat` runs from no commits to the busiest week. */
+/** Ink and canvas match GitHub's own. `scene` colors the hero: a city at night, or an architect's model of it by day. */
 export const THEMES = {
   dark: {
-    bg: '#0d1117', line: '#30363d', text: '#f0f6fc', muted: '#9198a1', hot: '#e8975c', ink: '#0d1117',
-    heat: ['#1b2028', '#48301f', '#7d4e2f', '#b87344', '#f3ac76'],
+    bg: '#0d1117', panel: '#13203a', line: '#30363d', text: '#f0f6fc', muted: '#9198a1', hot: '#e8975c', cool: '#7fb0e6', spark: '#ffd2a6', ink: '#0d1117', track: '#1b2028',
+    scene: {
+      sky: ['#050a16', '#0b1730', '#1d2747', '#0d1117'], left: '#0a1226', right: '#1b2d52', roof: '#2b4270', pane: ['#ffa85e', '#ffd9ae'],
+      plate: ['#0b1322', '#101a2e'], edge: ['#0a1222', '#101c33'], road: '#7d4a2c', car: ['#fff3dc', '#ff8a5c'], steel: '#8fa6c4', wire: '#7489a8',
+      star: '#dbe7ff', orb: ['#fdf3e0', '#9fb9e8'], veil: ['#4f8fe0', '#e8975c'], glow: '#e8975c', beacon: '#ff6a5c', caption: '#a3adba',
+    },
   },
   light: {
-    bg: '#ffffff', line: '#d1d9e0', text: '#1f2328', muted: '#59636e', hot: '#a84f16', ink: '#ffffff',
-    heat: ['#eff2f5', '#f8d4b8', '#eeb288', '#d17c43', '#96450f'],
+    bg: '#ffffff', panel: '#eaf2fa', line: '#d1d9e0', text: '#1f2328', muted: '#59636e', hot: '#a84f16', cool: '#2f6fae', spark: '#e0691a', ink: '#ffffff', track: '#eff2f5',
+    scene: {
+      sky: ['#cfe3f6', '#e3eef9', '#fdeedd', '#ffffff'], left: '#a9bed4', right: '#dbe6f1', roof: '#f8fbfe', pane: ['#5d7c9d', '#7f9cba'],
+      plate: ['#c9d8e6', '#d9e5f0'], edge: ['#8ea6bf', '#a9bed3'], road: '#ffffff', car: ['#a84f16', '#2f6fae'], steel: '#4a6480', wire: '#6d86a0',
+      star: null, orb: ['#ffd9a0', '#ffc27a'], veil: ['#ffffff', '#ffd2a0'], glow: '#e0691a', beacon: '#c93a2b', caption: '#4d5762',
+    },
   },
 };
 
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
-const MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace";
 const DAY = 86400000;
 export const FRESH_DAYS = 14;
+const WINDOW_DAYS = 90;
 /** Content widths of the two layouts, the padding around them, and where the narrow one takes over. */
 export const WIDE_W = 760;
 export const NARROW_W = 320;
@@ -50,17 +60,25 @@ const r1 = (n) => Math.round(n * 10) / 10;
 const CSS = `
     .n { display: none; }
     @media (max-width: ${SWITCH_AT}px) { .w { display: none; } .n { display: inline; } }
-    @keyframes scroll { to { transform: translateX(var(--period)); } }
     @keyframes flow { 0% { stroke-dashoffset: 4; } 70%, 100% { stroke-dashoffset: -100; } }
     @keyframes glow { 0%, 100% { opacity: 0; } 12% { opacity: .55; } 30% { opacity: 0; } }
-    .scroll { animation: scroll 9s linear infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+    @keyframes beacon { 0%, 60%, 100% { opacity: .25; } 72%, 84% { opacity: 1; } }
+    @keyframes surge { 0%, 14%, 100% { opacity: 0; } 5% { opacity: .95; } }
+    @keyframes drive { to { stroke-dashoffset: -120; } }
+    @keyframes sway { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
     .flow { stroke-dasharray: 4 196; stroke-dashoffset: 4; stroke-linecap: round; animation: flow 8s linear infinite; }
     .glow { opacity: 0; animation: glow 8s ease-out infinite; }
+    .surge { opacity: 0; animation: surge 8s ease-out infinite; }
+    .drive { animation: drive 9s linear infinite; }
+    .sway { animation: sway 17s ease-in-out infinite; }
+    .twinkle { animation: twinkle 6s ease-in-out infinite; }
+    .beacon { animation: beacon 3.2s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .flow { display: none; } }`;
 
 /** One text element. Attribute order is fixed so the layout tests can read it back. */
 function txt(x, y, s, o = {}) {
-  return `<text x="${r1(x)}" y="${r1(y)}" font-family="${o.mono ? MONO : FONT}" font-size="${o.fs ?? 13}"`
+  return `<text x="${r1(x)}" y="${r1(y)}" font-size="${o.fs ?? 13}"`
     + `${o.weight ? ` font-weight="${o.weight}"` : ''}${o.anchor ? ` text-anchor="${o.anchor}"` : ''}`
     + `${o.halo ? ` stroke="${o.halo}" stroke-width="${o.haloW ?? 6}" stroke-linejoin="round" paint-order="stroke"` : ''}`
     + ` fill="${o.fill}">${esc(s)}</text>`;
@@ -72,13 +90,18 @@ const layout = (cls, w, pad, h, inner) =>
   </svg>`;
 
 /** Both layouts on one card. The card has no viewBox, so its frame stays crisp at any width. */
-function figure(h, label, t, wide, narrow) {
-  return `<svg width="100%" height="${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(label)}">
+function figure(h, label, t, wide, narrow, defs = '') {
+  return `<svg width="100%" height="${h}" xmlns="http://www.w3.org/2000/svg" font-family="${FONT}" role="img" aria-label="${esc(label)}">
   <style>${CSS}
+    .fl { fill: ${t.scene.left}; } .fr { fill: ${t.scene.right}; } .ft { fill: ${t.scene.roof}; }
   </style>
-  <rect width="100%" height="100%" rx="12" fill="${t.bg}"/>
+  <clipPath id="card"><rect width="100%" height="100%" rx="12"/></clipPath>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.panel}"/><stop offset="0.7" stop-color="${t.bg}"/></linearGradient>${defs}
+  <rect width="100%" height="100%" rx="12" fill="url(#panel)"/>
+  <g clip-path="url(#card)">
   ${layout('w', WIDE_W, WIDE_PAD, h, wide)}
   ${layout('n', NARROW_W, NARROW_PAD, h, narrow)}
+  </g>
   <rect x="0.5" y="0.5" width="100%" height="${h - 1}" rx="12" fill="none" stroke="${t.line}" style="width:calc(100% - 1px)"/>
 </svg>`;
 }
@@ -137,137 +160,379 @@ const source = (cx, cy, r, t) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="$
 /** Filled is closed (current flows); hollow is open. Shape carries the state, not color alone. */
 const breaker = (cx, cy, size, closed, t) => `<rect x="${r1(cx - size / 2)}" y="${r1(cy - size / 2)}" width="${size}" height="${size}" rx="2" `
   + (closed ? `fill="${t.hot}"/>` : `fill="${t.bg}" stroke="${t.muted}" stroke-width="1.5"/>`);
-const flow = (path, delay, t, w = 3) => `<path class="flow" pathLength="100" d="${path}" fill="none" stroke="${t.heat[4]}" stroke-width="${w}" style="animation-delay:${r1(delay)}s"/>`;
+const flow = (path, delay, t, w = 3) => `<path class="flow" pathLength="100" d="${path}" fill="none" stroke="${t.spark}" stroke-width="${w}" style="animation-delay:${r1(delay)}s"/>`;
+
+/** A solid block in the city's projection, standing with its footprint centered on (x, y). */
+function block(x, y, a, h, t, o = {}) {
+  const k = a * 0.36, z = y - h;
+  const face = (cls, d, fill) => `<path ${fill ? `fill="${fill}"` : `class="${cls}"`} d="${d}"/>`;
+  const glass = o.glass && h > 9 ? [-1, 1].map((side) => [0.3, 0.7].map((f) => `M${r1(x + side * a * f)} ${r1(y + k * (1 - f) - 3)}v${r1(6 - h)}`).join(''))
+    .map((d, i) => `<path d="${d}" stroke="${t.scene.pane[i]}" stroke-width="${r1(a / 5)}" stroke-dasharray="2.6 2.4"/>`).join('') : '';
+  return face('fl', `M${r1(x - a)} ${r1(y)}l${r1(a)} ${r1(k)}v${r1(-h)}l${r1(-a)} ${r1(-k)}z`, o.left) + face('fr', `M${r1(x)} ${r1(y + k)}l${r1(a)} ${r1(-k)}v${r1(-h)}l${r1(-a)} ${r1(k)}z`, o.right)
+    + face('ft', `M${r1(x - a)} ${r1(z)}l${r1(a)} ${r1(k)} ${r1(a)} ${r1(-k)} ${r1(-a)} ${r1(-k)}z`, o.top) + glass;
+}
 
 // ---------------------------------------------------------------------------
-// Hero: name, credential, role and four numbers under a three-phase trace
+// Hero: a transmission line feeding a city, where every tower is one product in one week
 // ---------------------------------------------------------------------------
 
-function phases({ x0, x1, y, amp, period, t, mask }) {
-  const wave = (phase) => {
-    const pts = [];
-    for (let x = x0 - period; x <= x1; x += 6) pts.push(`${pts.length ? 'L' : 'M'}${r1(x)} ${r1(y + amp * Math.sin((x / period) * 2 * Math.PI + phase))}`);
-    return pts.join('');
+/** A lattice transmission tower and the points its conductors hang from. */
+function tower(x, base, h, t) {
+  const half = (f) => h * (f < 0.6 ? 0.125 - (0.09 * f) / 0.6 : 0.035 - (0.022 * (f - 0.6)) / 0.4);
+  const at = (f, side) => `${r1(x + side * half(f))} ${r1(base - f * h)}`;
+  const levels = [0, 0.2, 0.36, 0.49, 0.6, 0.7, 0.8, 0.9, 1];
+  let body = `M${at(0, -1)}L${at(0.6, -1)}L${at(1, -1)}M${at(0, 1)}L${at(0.6, 1)}L${at(1, 1)}`, lace = '';
+  for (let i = 1; i < levels.length; i++) {
+    lace += `M${at(levels[i - 1], -1)}L${at(levels[i], 1)}M${at(levels[i - 1], 1)}L${at(levels[i], -1)}M${at(levels[i], -1)}L${at(levels[i], 1)}`;
+  }
+  const hang = { left: [], right: [] };
+  for (const [f, reach] of [[0.93, 0.13], [0.8, 0.18], [0.67, 0.145]]) {
+    const y = base - f * h, drop = h * 0.04;
+    for (const side of [-1, 1]) {
+      const tip = x + side * reach * h;
+      body += `M${at(f, side)}L${r1(tip)} ${r1(y)}L${at(f - 0.045, side)}`;
+      lace += `M${r1(tip)} ${r1(y)}v${r1(drop)}`;
+      hang[side < 0 ? 'left' : 'right'].push([tip, y + drop]);
+    }
+  }
+  const w = Math.max(0.7, h / 170);
+  return {
+    hang,
+    foot: [x, base],
+    svg: `<path d="${body}" fill="none" stroke="${t.scene.steel}" stroke-width="${r1(w * 1.25)}" stroke-linejoin="round"/><path d="${lace}" fill="none" stroke="${t.scene.steel}" stroke-width="${r1(w * 0.7)}" opacity="0.75"/>`,
   };
-  const trace = (phase, color, w) => `<path d="${wave(phase)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round"/>`;
-  return `<g mask="url(#${mask})"><g class="scroll" style="--period:${period}px">${trace(2.094, t.line, 2)}${trace(-2.094, t.line, 2)}${trace(0, t.hot, 2.5)}</g></g>`;
+}
+
+/** One conductor hung through every point, sagging in proportion to each span. */
+const conductor = (pts) => pts.slice(1).reduce((path, [x, y], i) => {
+  const [px, py] = pts[i];
+  return `${path}Q${r1((px + x) / 2)} ${r1((py + y) / 2 + Math.abs(px - x) * 0.17)} ${r1(x)} ${r1(y)}`;
+}, `M${r1(pts[0][0])} ${r1(pts[0][1])}`);
+
+// The city uses one parallel projection, so a tower keeps its true height wherever it stands.
+const EAST = 0.94, SOUTH = 0.34;
+/** Tallest tower, in pixels. */
+const SUMMIT = 224;
+export const towerHeight = (n, peak) => (n > 0 ? Math.max(5, Math.round(SUMMIT * Math.sqrt(n / peak))) : 0);
+
+/**
+ * Streets are products, blocks are weeks. The busiest product and the latest week meet at the
+ * back corner, so the skyline steps down toward the reader and nothing hides behind a taller row.
+ * Drawn around (0, 0) at that corner, once per file; both layouts place the same drawing.
+ */
+export function cityscape(rows, t) {
+  const S = t.scene, weeks = rows[0].weekly.length, peak = Math.max(1, ...rows.flatMap((r) => r.weekly));
+  const cell = Math.min(29, 696 / (rows.length + weeks)), side = cell * 0.64, pad = (cell - side) / 2;
+  const at = (w, p, z = 0) => [(w - p) * EAST, (w + p) * SOUTH - z];
+  const pt = ([x, y]) => `${r1(x)} ${r1(y)}`;
+  const poly = (...c) => `M${c.map(pt).join('L')}z`;
+  // A parallelogram from one corner and two edges, in the shortest path that says so.
+  const slab = ([x, y], [ax, ay], [bx, by]) => `M${r1(x)} ${r1(y)}l${r1(ax)} ${r1(ay)} ${r1(bx)} ${r1(by)} ${r1(-ax)} ${r1(-ay)}z`.replace(/ -/g, '-');
+  const W = weeks * cell, P = rows.length * cell, rim = cell * 0.45, back = cell * 2, deep = 13;
+  const corners = [at(-rim, -back), at(W + rim, -back), at(W + rim, P + rim), at(-rim, P + rim)];
+  const sink = ([x, y]) => [x, y + deep];
+  const [, east, south, west] = corners;
+  const base = `<ellipse cx="${r1((east[0] + west[0]) / 2)}" cy="${r1(south[1] - 40)}" rx="${r1((east[0] - west[0]) / 2)}" ry="96" fill="url(#under)"/>`
+    + `<path d="${poly(...corners)}" fill="url(#plate)"/><path d="${poly(west, south, sink(south), sink(west))}" fill="${S.edge[0]}"/><path d="${poly(south, east, sink(east), sink(south))}" fill="${S.edge[1]}"/>`
+    + `<path d="M${pt(sink(west))}L${pt(sink(south))}L${pt(sink(east))}" fill="none" stroke="${S.glow}" stroke-width="1.6" stroke-linejoin="round"/>`;
+  const avenues = [], streets = [];
+  for (let p = 0; p <= rows.length; p++) avenues.push(`M${pt(at(W, p * cell))}L${pt(at(0, p * cell))}`);
+  for (let w = 0; w <= weeks; w++) streets.push(`M${pt(at(w * cell, 0))}L${pt(at(w * cell, P))}`);
+  const roads = `<path d="${avenues.join('')}${streets.join('')}" stroke="${S.road}" stroke-width="7" stroke-opacity="0.3"/><path d="${avenues.join('')}${streets.join('')}" stroke="${S.road}" stroke-width="2"/>`
+    + `<path class="drive" d="${avenues.join('')}" stroke="${S.car[0]}" stroke-width="1.3" stroke-dasharray="3 27 3 87"/>`
+    + `<path class="drive" d="${streets.join('')}" stroke="${S.car[1]}" stroke-width="1.3" stroke-dasharray="3 57 3 57" style="animation-duration:13s"/>`;
+
+  // Towers on one diagonal never overlap, so each diagonal is a handful of paths, drawn back to front.
+  const cols = 3, lights = ['3 2.6', '3 2.6 3 8.2', '3 2.6 3 2.6 3 8.2', '3 8.2 3 2.6'];
+  const css = S.pane.map((c, i) => `.g${i} { stroke: ${c}; stroke-width: ${r1(side / 7.2)}px; }`).concat(lights.map((v, i) => `.d${i} { stroke-dasharray: ${v}; }`)).join(' ');
+  const draw = [];
+  const add = (layer, w0, p0, w, z0, z1) => {
+    const A = [w0, p0 + w], F = [w0 + w, p0 + w], B = [w0 + w, p0], run = [w * EAST, w * SOUTH], rise = [w * EAST, -w * SOUTH], up = [0, z0 - z1];
+    layer.left += slab(at(...A, z0), run, up);
+    layer.right += slab(at(...F, z0), rise, up);
+    layer.roof += slab(at(...A, z1), run, rise);
+    const tall = z1 - z0 - 5;
+    if (tall < 3) return;
+    // One dashed stroke per column of windows keeps thousands of them small.
+    const dx = r1(run[0] / cols), dy = run[1] / cols;
+    [[A, dy], [F, -dy]].forEach(([from, slope], i) => {
+      const [x, y] = at(...from, z0);
+      layer.panes[i] += `M${r1(x + run[0] / cols / 2)} ${r1(y + slope / 2 - 3)}${Array(cols).fill(`v${-tall}`).join(`m${dx} ${r1(tall + slope)}`)}`;
+    });
+  };
+  const paint = (l, k) => {
+    if (!l.left) return '';
+    const faces = `<path class="fl" d="${l.left}"/><path class="fr" d="${l.right}"/><path class="ft" d="${l.roof}"/>`;
+    const glass = l.panes.map((d, i) => (d ? `<path class="g${i} d${(k * 3 + i * 2 + 1) % 4}" d="${d}"/>` : '')).join('');
+    return faces + glass;
+  };
+  const blank = () => ({ left: '', right: '', roof: '', panes: ['', ''] });
+  let crown = null;
+  for (let k = 0; k <= rows.length + weeks - 2; k++) {
+    const ground = blank(), upper = [];
+    let roofs = '';
+    for (let p = Math.max(0, k - weeks + 1); p <= Math.min(rows.length - 1, k); p++) {
+      const w = k - p, n = rows[p].weekly[weeks - 1 - w], h = towerHeight(n, peak);
+      if (!h) continue;
+      const x = w * cell + pad, y = p * cell + pad;
+      // Tall towers step back as they rise. The full height is still the week's commits.
+      const tiers = h > 150 ? [[0.52, 1], [0.8, 0.74], [1, 0.46]] : h > 72 ? [[0.68, 1], [1, 0.68]] : [[1, 1]];
+      let z = 0;
+      tiers.forEach(([to, size], i) => {
+        const layer = i ? (upper[i - 1] ??= blank()) : ground, inset = (side * (1 - size)) / 2;
+        const top = Math.round(h * to);
+        add(layer, x + inset, y + inset, side * size, z, top);
+        z = top;
+      });
+      const last = side * tiers.at(-1)[1], inset = (side - last) / 2;
+      roofs += slab(at(x + inset, y + inset + last, h), [last * EAST, last * SOUTH], [last * EAST, -last * SOUTH]);
+      if (n === peak && !crown) crown = at(x + side / 2, y + side / 2, h);
+    }
+    draw.push(paint(ground, k) + upper.map((l, i) => paint(l, k + i + 1)).join(''));
+    // A surge of light runs from the point of supply to the edge of town.
+    if (roofs) draw.push(`<path class="surge" d="${roofs}" style="animation-delay:${r1(1.2 + k * 0.11)}s"/>`);
+  }
+  const spire = crown ? `<path d="M${pt(crown)}v-26" stroke="${S.steel}" stroke-width="1.6"/><circle class="beacon" cx="${r1(crown[0])}" cy="${r1(crown[1] - 27)}" r="2.6" fill="${S.beacon}"/>` : '';
+  return { css, base: base + roads, towers: draw.join('') + spire, cell, at };
+}
+
+function scene(C, H, t) {
+  const S = t.scene, L = -440, W = 1660;
+  let stars = '';
+  if (S.star) {
+    let seed = 11;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const sizes = ['', '', ''];
+    for (let i = 0; i < 90; i++) {
+      const x = L + 200 + rnd() * 1260, y = rnd() * C.oy * 1.1;
+      if (x < C.clear[0] && y > C.clear[1] && y < C.clear[2]) continue; // keep the name on clean sky
+      sizes[i % 3] += `M${Math.round(x)} ${Math.round(y)}h0`;
+    }
+    stars = sizes.map((dots, i) => `<path${i === 1 ? ' class="twinkle"' : ''} d="${dots}" stroke="${S.star}" stroke-width="${[1.1, 1.6, 2.2][i]}" stroke-linecap="round" stroke-opacity="${[0.5, 0.8, 0.65][i]}"/>`).join('');
+  }
+  const [ox, oy, orbR] = C.orb;
+  // Soft light on high cloud: gradients only, because a blur filter would repaint on every frame.
+  const veil = (x, y, rx, ry, turn, i) => `<ellipse class="sway" cx="${x}" cy="${r1(y)}" rx="${rx}" ry="${ry}" fill="url(#veil${i})" transform="rotate(${turn} ${x} ${r1(y)})" style="animation-delay:-${i * 7}s"/>`;
+  return `<g class="bleed"><rect x="${L}" y="-140" width="${W}" height="${H + 280}" fill="url(#sky)"/>${stars}${veil(C.ox + 170, C.oy * 0.62, 430, 62, -9, 0)}${veil(C.ox - 210, C.oy * 0.9, 400, 58, 7, 1)}${veil(C.ox - 20, C.oy * 0.36, 380, 34, -5, 0)}<ellipse cx="${C.ox}" cy="${r1(C.oy * 0.8)}" rx="${C.tap * 1.5}" ry="${C.tap * 1.7}" fill="url(#under)"/>
+  <circle cx="${ox}" cy="${oy}" r="${orbR * 4.2}" fill="url(#halo)"/></g><circle cx="${ox}" cy="${oy}" r="${orbR}" fill="${S.orb[0]}"/>`;
+}
+
+/** Height the shared pylon is drawn at. */
+const PYLON = 150;
+
+/** The supply: a line of pylons behind the busiest street, carrying three phases into the back corner. */
+function supply(C, town, sx, sy, t) {
+  const S = t.scene, back = -1.35 * town.cell;
+  const place = (w) => { const [x, y] = town.at(w * town.cell, back); return [C.ox + x * sx, C.oy + y * sy]; };
+  const line = C.pylons.map(([w, h]) => tower(...place(w), h, t));
+  const end = [C.ox, C.oy - C.tap];
+  const run = (edge, i) => conductor([...line.map((tw) => tw.hang[edge][i]), [end[0], end[1] + i * 9]]);
+  const near = [0, 1, 2].map((i) => run('left', i)), far = [0, 1, 2].map((i) => run('right', i));
+  return `<path d="${far.join('')}" fill="none" stroke="${S.wire}" stroke-width="0.8" opacity="0.6"/>${line.map((tw) => `<use href="#pylon" transform="translate(${r1(tw.foot[0])} ${r1(tw.foot[1])}) scale(${r1((C.pylons[0][1] / PYLON) * 100) / 100})"/>`).join('')}
+  <path d="${near.join('')}" fill="none" stroke="${S.wire}" stroke-width="1.2"/>
+  ${near.map((d, i) => flow(d, -i * (8 / 3), t, C.pulse * 2.8).replace('style="', 'stroke-opacity="0.28" style="') + flow(d, -i * (8 / 3), t, C.pulse)).join('')}`;
 }
 
 export function heroSvg(d, act, t) {
-  const m = d.metrics, p = d.profile, H = 292;
+  const m = d.metrics, p = d.profile, H = 652, S = t.scene;
   const total = windowTotals(d, act);
+  const rows = portfolio(d, act).flatMap((g) => g.list).filter((q) => q.weekly).sort((a, b) => b.recent - a.recent);
   const stats = [
     [String(m.appsInProduction), 'live products'],
-    ...(total.commits ? [[num(total.commits), 'commits in 90 days']] : [[fmtBig(m.commits), 'commits']]),
+    ...(total.commits ? [[num(total.commits), 'commits in 90 days']] : []),
+    [num(m.commits), 'commits all time'],
+    [fmtBig(m.linesOfSource), 'source lines'],
     [String(m.repos), 'repositories'],
     [String(m.engineers), m.engineers === 1 ? 'engineer' : 'engineers'],
   ];
   const name = p.credential ? `${p.name}, ${p.credential}` : p.name;
-  const cell = (x, y, [n, l], fs) => txt(x, y, n, { fs, weight: 700, fill: t.text }) + txt(x, y + 22, l, { fs: 13, fill: t.muted });
-  const fade = (id, x0, x1, stops) => `<linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${x0}" y1="0" x2="${x1}" y2="0">${stops.map(([o, a]) => `<stop offset="${o}" stop-color="#fff" stop-opacity="${a}"/>`).join('')}</linearGradient>`
-    + `<mask id="${id}" maskUnits="userSpaceOnUse" x="${x0}" y="0" width="${x1 - x0}" height="${H}"><rect x="${x0}" y="0" width="${x1 - x0}" height="${H}" fill="url(#${id}g)"/></mask>`;
+  const caption = rows.length ? 'Each tower is one product in one week. Taller means more commits (square-root scale).' : '';
+  const cell = (x, y, [n, l], fs) => txt(x, y, n, { fs, weight: 700, fill: t.text }) + txt(x, y + 19, l, { fs: 12, fill: S.caption });
+  const room = stats.map(([n, l]) => Math.max(n.length * 26 * 0.6, l.length * 12 * 0.6));
+  const space = (WIDE_W - room.reduce((a, b) => a + b, 0)) / Math.max(1, stats.length - 1);
 
-  const wide = `${fade('fw', -60, 820, [[0, 0], [0.5, 0], [0.72, 1], [1, 1]])}
-  ${phases({ x0: 340, x1: 830, y: 94, amp: 44, period: 210, t, mask: 'fw' })}
-  ${txt(0, 88, name, { fs: 54, weight: 700, fill: t.text })}
-  ${p.role.map((ln, i) => txt(0, 124 + i * 26, ln, { fs: 19, fill: i ? t.muted : t.text })).join('\n  ')}
-  <path d="M0 190H${WIDE_W}" stroke="${t.line}"/>
-  ${stats.map((s, i) => cell(i * 200, 234, s, 34)).join('\n  ')}`;
-  const roleLines = p.role.flatMap((ln, i) => wrapLines(ln, 38).map((line) => [line, i]));
-  const narrow = `${fade('fn', -40, 360, [[0, 0], [0.6, 0], [0.86, 1], [1, 1]])}
-  ${phases({ x0: 180, x1: 370, y: 48, amp: 22, period: 110, t, mask: 'fn' })}
-  ${txt(0, 62, name, { fs: 38, weight: 700, fill: t.text, halo: t.bg })}
-  ${roleLines.map(([ln, i], k) => txt(0, 94 + k * 22, ln, { fs: 14, fill: i ? t.muted : t.text })).join('\n  ')}
-  <path d="M0 142H${NARROW_W}" stroke="${t.line}"/>
-  ${stats.map((s, i) => cell((i % 2) * 170, 182 + Math.floor(i / 2) * 64, s, 27)).join('\n  ')}`;
-  const label = `${name.replace(/\.$/, '')}. ${p.role.join('. ')}. ${stats.map(([n, l]) => `${n} ${l}`).join(', ')}. As of ${m.asOf}.`;
-  return figure(H, label, t, wide, narrow);
+  const town = rows.length ? cityscape(rows, t) : null;
+  const W = { ox: 374, oy: 278, sx: 1, sy: 1, clear: [400, 30, 155], orb: [664, 84, 25], tap: 118, pulse: 2.6, pylons: [[17.5, 150], [11.4, 150], [5.4, 150]] };
+  const N = { ox: 146, oy: 262, sx: 0.5, sy: 0.62, clear: [290, 18, 116], orb: [276, 146, 13], tap: 72, pulse: 1.8, pylons: [[17.5, 92], [11, 92], [5, 92]] };
+  const place = (C) => scene(C, H, t) + (town ? `${supply(C, town, C.sx, C.sy, t)}<use href="#city" transform="translate(${C.ox} ${C.oy}) scale(${C.sx} ${C.sy})"/>` : '');
+  const stops = (list) => list.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a == null ? '' : ` stop-opacity="${a}"`}/>`).join('');
+  const down = 'x1="0" y1="0" x2="0" y2="1"';
+  const defs = `
+  <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H - 90}">${stops([[0, S.sky[0]], [0.35, S.sky[1]], [0.68, S.sky[2]], [1, S.sky[3]]])}</linearGradient>
+  <radialGradient id="veil0">${stops([[0, S.veil[0], 0.36], [1, S.veil[0], 0]])}</radialGradient>
+  <radialGradient id="veil1">${stops([[0, S.veil[1], 0.3], [1, S.veil[1], 0]])}</radialGradient>
+  <radialGradient id="halo">${stops([[0, S.orb[1], 0.5], [0.35, S.orb[1], 0.16], [1, S.orb[1], 0]])}</radialGradient>
+  <radialGradient id="under">${stops([[0, S.glow, 0.42], [1, S.glow, 0]])}</radialGradient>
+  <linearGradient id="plate" ${down}>${stops([[0, S.plate[0]], [1, S.plate[1]]])}</linearGradient>${town ? `
+  <style>${town.css} .surge { fill: ${t.spark}; }</style>
+  <defs><g id="pylon">${tower(0, 0, PYLON, t).svg}</g><g id="city" fill="none">${town.base}${town.towers}</g></defs>` : ''}`;
+  const wide = `${place(W)}
+  ${txt(0, 84, name, { fs: 56, weight: 800, fill: t.text })}
+  ${p.role.map((ln, i) => txt(0, 117 + i * 25, ln, { fs: 18, weight: i ? undefined : 600, fill: t.text })).join('\n  ')}
+  ${stats.map((s, i) => cell(room.slice(0, i).reduce((a, b) => a + b + space, 0), 584, s, 26)).join('\n  ')}
+  ${caption ? txt(0, 632, caption, { fs: 12, fill: S.caption }) : ''}`;
+  const narrow = `${place(N)}
+  ${txt(0, 58, name, { fs: 40, weight: 800, fill: t.text })}
+  ${p.role.map((ln, i) => txt(0, 84 + i * 20, ln, { fs: 14, weight: i ? undefined : 600, fill: t.text })).join('\n  ')}
+  ${stats.map((s, i) => cell((i % 2) * 168, 470 + Math.floor(i / 2) * 49, s, 24)).join('\n  ')}
+  ${wrapLines(caption, 48).map((ln, i) => txt(0, 614 + i * 17, ln, { fs: 12, fill: S.caption })).join('\n  ')}`;
+  const label = `${name.replace(/\.$/, '')}. ${p.role.join('. ')}. ${stats.map(([n, l]) => `${n} ${l}`).join(', ')}. As of ${m.asOf}.`
+    + (town ? ` Drawn as a transmission line feeding a city of ${rows.length} streets, one per product, with a tower for each week that had commits.` : '');
+  return figure(H, label, t, wide, narrow, defs);
 }
 
 // ---------------------------------------------------------------------------
-// Board: the portfolio as one bus, with thirteen weeks of commits per feeder
+// Board: every product as a load curve hung on one bus
 // ---------------------------------------------------------------------------
 
-/**
- * Upper bounds of the first three heat steps: the quartiles of every non-empty week.
- * Ranking keeps one enormous week from washing out the other hundred.
- */
-export function heatCuts(weeks) {
-  const sorted = weeks.filter((n) => n > 0).sort((a, b) => a - b);
-  return [0.25, 0.5, 0.75].map((q) => sorted[Math.ceil(q * sorted.length) - 1] ?? 0);
+/** A curve through evenly spaced values that never dips under zero or over a peak. */
+function loadCurve(weeks, x0, w, base, tall) {
+  const peak = Math.max(1, ...weeks), step = w / Math.max(1, weeks.length - 1);
+  const pts = weeks.map((n, i) => [x0 + i * step, base - (n / peak) * tall]);
+  const line = pts.slice(1).reduce((path, [x, y], i) => {
+    const mid = r1(x - step / 2);
+    return `${path}C${mid} ${r1(pts[i][1])} ${mid} ${r1(y)} ${r1(x)} ${r1(y)}`;
+  }, `M${r1(pts[0][0])} ${r1(pts[0][1])}`);
+  return { line, area: `${line}V${r1(base)}H${r1(x0)}z`, pts, peak };
 }
-export const heatLevel = (n, cuts) => (n > 0 ? 1 + cuts.filter((cut) => n > cut).length : 0);
 
-function boardLayout(L, groups, total, act, t) {
-  const { W, bus, brk, name, x0, step, cell, fs } = L;
-  const weeks = total.weeks?.length || 13;
-  const cuts = heatCuts(groups.flatMap((g) => g.list).flatMap((p) => p.weekly || []));
-  const out = [], flows = [];
-  const most = `${num(cuts[2] + 1)}+`, keyX = W - most.length * 7.2 - 5 * 14 - 4;
-  out.push(txt(0, 34, 'Commits per week, 90 days', { fs, weight: 600, fill: t.text }));
+function boardLayout(L, groups, total, d, act, t) {
+  const { W, bus, brk, name, x0, w, fs, id } = L;
+  const out = [], flows = [], engineers = d.metrics?.engineers;
+  const fill = (key, c, a) => `<linearGradient id="${id}${key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity="${a}"/><stop offset="1" stop-color="${c}" stop-opacity="0.04"/></linearGradient>`;
+  out.push(fill('h', t.hot, 0.8), fill('q', t.muted, 0.4));
+
+  // The headline and the total: every curve below adds up to this one.
+  const daily = Math.round(total.commits / WINDOW_DAYS), base = 236, [big, small, sub, max] = L.head;
+  if (!total.measured) out.push(txt(0, 108, 'Not measured', { fs: small, weight: 700, fill: t.text }));
+  else out.push(big
+    ? txt(-4, 104, num(daily), { fs: big, weight: 800, fill: t.text }) + txt(0, 141, 'commits a day', { fs: small, weight: 700, fill: t.text })
+    : txt(0, 48, `${num(daily)} commits a day`, { fs: small, weight: 800, fill: t.text }));
+  wrapLines(`${num(total.commits)} in ${WINDOW_DAYS} days across ${total.measured} products${engineers === 1 ? ', by one engineer and a team of AI agents' : ''}.`, max)
+    .forEach((ln, i) => out.push(txt(0, sub + i * 18, ln, { fs: 13, fill: t.muted })));
   if (total.weeks) {
-    out.push(txt(keyX - 4, 34, '0', { fs: 12, anchor: 'end', fill: t.muted }), txt(W, 34, most, { fs: 12, anchor: 'end', fill: t.muted }));
-    out.push(...t.heat.map((c, i) => `<rect x="${r1(keyX + i * 14)}" y="24" width="11" height="11" rx="2.5" fill="${c}"/>`));
+    const c = loadCurve(total.weeks, L.tx, L.tw, base, L.tall), at = total.weeks.indexOf(c.peak), [px, py] = c.pts[at];
+    out.push(`<path d="${c.area}" fill="url(#${id}h)"/><path d="${c.line}" fill="none" stroke="${t.hot}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${r1(px)}" cy="${r1(py)}" r="4" fill="${t.spark}"/>`);
+    const right = px > L.tx + L.tw / 2;
+    out.push(txt(px + (right ? -11 : 11), py + 5, `${num(c.peak)} in one week`, { fs: 13, weight: 700, anchor: right ? 'end' : undefined, fill: t.text }));
+    flows.push(flow(c.line, 0, t, 4));
   }
+  out.push(`<path d="M${bus} ${base}H${L.end}" stroke="${t.hot}" stroke-width="4" stroke-linecap="round"/>`);
 
-  // Every column of the grid below adds up to the bar above it.
-  const base = 138, tall = 62;
-  if (total.weeks) {
-    const peak = Math.max(1, ...total.weeks), at = total.weeks.indexOf(peak), last = weeks - 1;
-    total.weeks.forEach((n, i) => {
-      const h = Math.max(1, (n / peak) * tall), x = x0 + i * step;
-      out.push(`<rect x="${r1(x)}" y="${r1(base - h)}" width="${cell}" height="${r1(h)}" rx="${Math.min(2, r1(h / 2))}" fill="${i === at || i === last ? t.hot : t.heat[2]}"/>`);
-    });
-    const tag = (i) => txt(i === last ? x0 + i * step + cell : x0 + i * step + cell / 2, base - (total.weeks[i] / peak) * tall - 7, num(total.weeks[i]), { fs: 12, weight: 600, anchor: i === last ? 'end' : 'middle', fill: t.text });
-    out.push(tag(at));
-    if (last - at > L.apart) out.push(tag(last));
-  }
-  out.push(txt(name, base, 'All products', { fs, weight: 600, fill: t.text }));
-  out.push(txt(W, base, num(total.commits), { fs, weight: 700, anchor: 'end', fill: t.text }));
-
-  const top = base - 5;
-  let y = base + 20, busFrom = top + L.src, lastRow = y;
-  groups.forEach((g, gi) => {
-    y += 18;
+  let y = base + 4, lastRow = y;
+  groups.forEach((g) => {
+    y += 32;
     out.push(txt(name, y, g.category, { fs: 12, fill: t.muted }));
-    const first = y + 20;
-    g.list.forEach((p, i) => {
-      const cy = first + i * 28, on = isFresh(p, act);
-      const tone = on ? t.hot : t.muted;
+    g.list.forEach((p) => {
+      y += 38;
+      const cy = y - 8, on = isFresh(p, act), tone = on ? t.hot : t.muted;
       out.push(`<path d="M${bus} ${cy}H${name - 7}" stroke="${tone}" stroke-width="1.5"${on ? '' : ' stroke-dasharray="2 3"'}/>${breaker(brk, cy, 10, on, t)}`);
-      if (on) flows.push(flow(`M${bus} ${top + L.src}V${cy}H${name - 7}`, flows.length * 0.35, t));
-      out.push(txt(name, cy + 4.5, p.name, { fs, weight: 600, fill: on ? t.text : t.muted }));
-      if (L.ver) {
-        const parked = /^live\b/i.test(p.status) ? '' : p.status.toLowerCase();
-        out.push(txt(L.ver, cy + 4.5, parked || realVersion(p.version) || '', { fs: 12, fill: t.muted }));
-      }
-      if (p.weekly) p.weekly.forEach((n, k) => out.push(`<rect x="${r1(x0 + k * step)}" y="${cy - 9}" width="${cell}" height="18" rx="2.5" fill="${t.heat[heatLevel(n, cuts)]}"/>`));
-      else out.push(txt(x0, cy + 4.5, 'not measured', { fs: 12, fill: t.muted }));
-      out.push(txt(W, cy + 4.5, p.recent == null ? '\u2013' : num(p.recent), { fs, anchor: 'end', fill: t.text }));
+      const state = (/^live\b/i.test(p.status) ? '' : p.status.toLowerCase()) || realVersion(p.version) || '';
+      out.push(txt(name, state ? cy - 1 : cy + 4.5, p.name, { fs, weight: 600, fill: on ? t.text : t.muted }));
+      if (state) out.push(txt(name, cy + 13.5, state, { fs: 12, fill: t.muted }));
+      if (p.weekly) {
+        const c = loadCurve(p.weekly, x0, w, cy + 14, 32);
+        out.push(`<path class="load" d="${c.area}" fill="url(#${id}${on ? 'h' : 'q'})"/><path d="${c.line}" fill="none" stroke="${tone}" stroke-width="1.6" stroke-linejoin="round"/>`);
+        if (on) flows.push(flow(c.line, 0.6 + flows.length * 0.35, t, 2.6));
+      } else out.push(txt(x0, cy + 4.5, 'not measured', { fs: 12, fill: t.muted }));
+      out.push(txt(W, cy + 5, p.recent == null ? '\u2013' : num(p.recent), { fs: fs + 1, weight: 700, anchor: 'end', fill: t.text }));
       lastRow = cy;
     });
-    y = lastRow + 16;
-    if (gi === groups.length - 1) y = lastRow;
   });
-  const spine = `<path d="M${bus} ${busFrom}V${lastRow}" stroke="${t.hot}" stroke-width="4" stroke-linecap="round"/>`;
-  const ky = lastRow + 42;
-  const key = [
-    breaker(brk, ky - 4.5, 10, true, t), txt(name, ky, `shipped in the last ${FRESH_DAYS} days`, { fs: 12, fill: t.muted }),
-    act?.asOf ? txt(W, ky, fmtDate(act.asOf), { fs: 12, anchor: 'end', fill: t.muted }) : '',
-  ];
-  return { h: ky + 24, svg: [spine, ...out, ...key, ...flows, source(bus, top, L.src, t)].join('\n  ') };
+  const ky = lastRow + 48;
+  return {
+    h: ky + 42,
+    svg: [
+      `<path d="M${bus} ${base}V${lastRow}" stroke="${t.hot}" stroke-width="4" stroke-linecap="round"/>`, ...out,
+      breaker(brk, ky - 4.5, 10, true, t), txt(name, ky, `shipped in the last ${FRESH_DAYS} days`, { fs: 12, fill: t.muted }),
+      txt(name, ky + 19, `Each curve is scaled to its own peak.`, { fs: 12, fill: t.muted }),
+      act?.asOf && L.date ? txt(W, ky, fmtDate(act.asOf), { fs: 12, anchor: 'end', fill: t.muted }) : '', ...flows,
+    ].join('\n  '),
+  };
 }
 
 export function boardSvg(d, act, t) {
   const groups = portfolio(d, act), total = windowTotals(d, act);
-  const wide = boardLayout({ W: WIDE_W, bus: 12, brk: 34, name: 56, ver: 182, x0: 286, step: 31, cell: 27, fs: 14, src: 12, apart: 1 }, groups, total, act, t);
-  const narrow = boardLayout({ W: NARROW_W, bus: 9, brk: 22, name: 36, ver: 0, x0: 142, step: 10.6, cell: 8.6, fs: 12.5, src: 9, apart: 3 }, groups, total, act, t);
+  const wide = boardLayout({ id: 'bw', W: WIDE_W, end: 680, bus: 12, brk: 34, name: 56, x0: 190, w: 490, tx: 190, tw: 490, tall: 176, head: [92, 21, 165, 23], fs: 14, date: true }, groups, total, d, act, t);
+  const narrow = boardLayout({ id: 'bn', W: NARROW_W, end: NARROW_W, bus: 9, brk: 22, name: 36, x0: 146, w: 124, tx: 9, tw: 311, tall: 100, head: [0, 29, 73, 40], fs: 12.5 }, groups, total, d, act, t);
   const all = groups.flatMap((g) => g.list);
   const most = total.weeks && Math.max(...total.weeks), latest = total.weeks?.at(-1);
   const peak = !total.weeks ? '' : latest === most ? ` The latest week was the busiest, with ${num(most)}.` : ` The busiest week had ${num(most)}; the latest had ${num(latest)}.`;
-  const label = `Single-line diagram of the portfolio with commits per week over the 90 days to ${act?.asOf}. ${num(total.commits)} commits across ${total.measured} products.${peak} `
+  const label = `Single-line diagram of the portfolio, with a curve of commits per week for each product over the ${WINDOW_DAYS} days to ${act?.asOf}. ${num(total.commits)} commits across ${total.measured} products.${peak} `
     + `${groups.map((g) => `${g.category}: ${g.list.map((p) => `${p.name} ${p.recent == null ? 'not measured' : num(p.recent)}`).join(', ')}`).join('. ')}. `
     + `${total.fresh} of ${total.products} shipped in the last ${FRESH_DAYS} days${total.fresh < total.products ? `; quiet: ${all.filter((p) => !isFresh(p, act)).map((p) => p.name).join(', ')}` : ''}.`;
+  return figure(wide.h, label, t, wide.svg, narrow.svg);
+}
+
+// ---------------------------------------------------------------------------
+// Map: which back end feeds each product, and where people get it
+// ---------------------------------------------------------------------------
+
+const CHANNELS = [
+  ['Web', (p) => p.platforms.some((x) => /^(web|pwa)$/i.test(x))],
+  ['Google Play', (p) => Boolean(p.links?.googlePlay)],
+  ['App Store', (p) => Boolean(p.links?.appStore)],
+];
+
+/** Back ends, products and channels, with the links between them. Built from the project list alone. */
+export function topology(d) {
+  const products = d.projects.filter((p) => p.repo && p.backend);
+  const names = [...new Set(products.map((p) => p.backend))];
+  const backends = names.map((name) => ({ name, list: products.filter((p) => p.backend === name) })).sort((a, b) => b.list.length - a.list.length);
+  const order = backends.flatMap((b) => b.list);
+  const channels = CHANNELS.map(([name, has]) => ({ name, list: order.filter(has) })).filter((c) => c.list.length);
+  return { backends, order, channels };
+}
+
+function mapLayout(L, { backends, order, channels }, t) {
+  const { a, pill, z, fs, id } = L, top = 40, pitch = 36, bar = 9, ph = 26;
+  const span = order.length * pitch, rowY = new Map(order.map((p, i) => [p, top + pitch * (i + 0.5)]));
+  const tones = [t.hot, t.cool], tone = new Map(backends.flatMap((b, i) => b.list.map((p) => [p, tones[i % 2]])));
+  const [pa, pb] = pill, out = [], runs = [], flows = [];
+  // Stack each side's bars down its edge, one slot per link, and share the spare height between them.
+  const stack = (groups, slot) => {
+    const gap = (span - groups.reduce((n, g) => n + g.list.length * slot, 0)) / groups.length;
+    let y = top + gap / 2;
+    return groups.map((g) => { const at = { ...g, y, h: g.list.length * slot, slot }; y += at.h + gap; return at; });
+  };
+  const bend = (x1, y1, x2, y2) => `C${r1((x1 + x2) / 2)} ${r1(y1)} ${r1((x1 + x2) / 2)} ${r1(y2)} ${r1(x2)} ${r1(y2)}`;
+  const label = (g, x, side, c) => {
+    const n = `${g.list.length}`;
+    if (L.beside) out.push(txt(x, g.y + g.h / 2 - 1, g.name, { fs: 17, weight: 700, anchor: side, fill: t.text }), txt(x, g.y + g.h / 2 + 18, `${n} ${g.list.length === 1 ? 'product' : 'products'}`, { fs: 13, anchor: side, fill: t.muted }));
+    else out.push(txt(x, g.y - 8, `${g.name} ${n}`, { fs: 12.5, weight: 700, anchor: side, fill: c, halo: t.bg, haloW: 7 }));
+  };
+  const entry = new Map();
+  stack(backends, 20).forEach((b, i) => {
+    const c = tones[i % 2];
+    b.list.forEach((p, k) => entry.set(p, [b.y + (k + 0.5) * b.slot, c]));
+    out.push(`<rect x="${a}" y="${r1(b.y)}" width="${bar}" height="${r1(b.h)}" rx="4" fill="${c}"/>`);
+    label(b, L.beside ? a - 16 : a, L.beside ? 'end' : undefined, t.text);
+  });
+  const ends = stack(channels, 13);
+  ends.forEach((c, ci) => {
+    out.push(`<rect x="${z}" y="${r1(c.y)}" width="${bar}" height="${r1(c.h)}" rx="4" fill="${t.text}"/>`);
+    label(c, L.beside ? z + bar + 16 : z + bar, L.beside ? undefined : 'end', t.text);
+    c.list.forEach((p, k) => {
+      const ry = rowY.get(p), y = c.y + (k + 0.5) * c.slot, [ey] = entry.get(p);
+      const path = `d="M${pb} ${ry}${bend(pb, ry, z, y)}" fill="none" stroke="${tone.get(p)}"`;
+      runs.push(`<path ${path} stroke-width="${c.slot - 2}" stroke-opacity="0.12"/><path ${path} stroke-width="${L.sw}" stroke-opacity="0.6"/>`);
+      flows.push(flow(`M${a + bar} ${r1(ey)}${bend(a + bar, ey, pa, ry)}H${pb}${bend(pb, ry, z, y)}`, (order.indexOf(p) * 0.45 + ci * 2.1) % 8, t, L.sw + 1));
+    });
+  });
+  const feeders = order.map((p) => {
+    const path = `d="M${a + bar} ${r1(entry.get(p)[0])}${bend(a + bar, entry.get(p)[0], pa, rowY.get(p))}" fill="none" stroke="${tone.get(p)}"`;
+    return `<path ${path} stroke-width="17" stroke-opacity="0.2"/><path ${path} stroke-width="${L.sw + 1}" stroke-opacity="0.85"/>`;
+  });
+  const pills = order.map((p) => `<rect x="${pa}" y="${rowY.get(p) - ph / 2}" width="${pb - pa}" height="${ph}" rx="${ph / 2}" fill="${t.bg}" stroke="${tone.get(p)}" stroke-width="1.5"/>${txt((pa + pb) / 2, rowY.get(p) + 4.5, p.name, { fs, weight: 600, anchor: 'middle', fill: t.text })}`);
+  return { h: top + span + 36, svg: [...feeders, ...runs, ...flows, ...pills, ...out].join('\n  ') };
+}
+
+export function mapSvg(d, act, t) {
+  const topo = topology(d);
+  const wide = mapLayout({ a: 112, pill: [292, 428], z: 604, fs: 13.5, sw: 2, beside: true }, topo, t);
+  const narrow = mapLayout({ a: 0, pill: [98, 212], z: 311, fs: 12, sw: 1.5, beside: false }, topo, t);
+  const names = (list) => list.map((p) => p.name).join(', ');
+  const label = `Map of ${topo.order.length} products from back end to audience. ${topo.backends.map((b) => `${b.name} runs ${names(b.list)}`).join('. ')}. ${topo.channels.map((c) => `${c.name}: ${c.list.length === topo.order.length ? `all ${c.list.length}` : names(c.list)}`).join('. ')}.`;
   return figure(wide.h, label, t, wide.svg, narrow.svg);
 }
 
@@ -275,62 +540,83 @@ export function boardSvg(d, act, t) {
 // System: how a change ships, drawn as a protection scheme
 // ---------------------------------------------------------------------------
 
+/** The lane drawn as tripped, so the figure shows a failed change stopping at the gate. */
+const TRIPPED = 2;
+
 export function systemSvg(d, act, t) {
   const { steps, lanes, trip, loop } = d.system;
   const [intent, plan, build, review, check, live] = steps;
-  const H = 424;
-  const wire = (path, o = '') => `<path d="${path}" fill="none" stroke="${t.hot}" stroke-width="2"${o}/>`;
-  const planBox = (cx, cy, s) => `<rect x="${cx - s / 2}" y="${cy - s / 2}" width="${s}" height="${s}" rx="6" fill="${t.bg}" stroke="${t.hot}" stroke-width="2"/>`
-    + `<path d="M${cx - s * 0.22} ${cy - s * 0.17}h${r1(s * 0.44)}M${cx - s * 0.22} ${cy}h${r1(s * 0.44)}M${cx - s * 0.22} ${cy + s * 0.17}h${r1(s * 0.24)}" stroke="${t.hot}" stroke-width="2" stroke-linecap="round"/>`;
-  const gate = (cx, cy, s, delay) => `<rect class="glow" x="${cx - s / 2 - 6}" y="${cy - s / 2 - 6}" width="${s + 12}" height="${s + 12}" rx="7" fill="${t.hot}" style="animation-delay:${delay}s"/>${breaker(cx, cy, s, true, t)}`
-    + `<path d="M${cx - s * 0.24} ${cy + s * 0.02}l${r1(s * 0.17)} ${r1(s * 0.18)}l${r1(s * 0.32)} ${r1(-s * 0.36)}" fill="none" stroke="${t.ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const target = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${t.bg}" stroke="${t.hot}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${r1(r * 0.38)}" fill="${t.hot}"/>`;
+  const H = 512, bad = t.scene.beacon;
+  const wire = (path) => `<path d="${path}" fill="none" stroke="${t.hot}" stroke-width="10" stroke-opacity="0.14"/><path d="${path}" fill="none" stroke="${t.hot}" stroke-width="2.5"/>`;
+  const dead = (path) => `<path d="${path}" fill="none" stroke="${t.muted}" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" stroke-opacity="0.6"/>`;
+  const halo = (cx, cy, rs) => rs.map((r, i) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${t.hot}" fill-opacity="${[0.16, 0.1, 0.06][i]}"/>`).join('');
+  const planBox = (cx, cy, s) => `<rect x="${cx - s / 2}" y="${cy - s / 2}" width="${s}" height="${s}" rx="8" fill="${t.bg}" stroke="${t.hot}" stroke-width="2.5"/>`
+    + `<path d="M${r1(cx - s * 0.22)} ${r1(cy - s * 0.17)}h${r1(s * 0.44)}M${r1(cx - s * 0.22)} ${cy}h${r1(s * 0.44)}M${r1(cx - s * 0.22)} ${r1(cy + s * 0.17)}h${r1(s * 0.24)}" stroke="${t.hot}" stroke-width="2.5" stroke-linecap="round"/>`;
+  const pass = (cx, cy, s, delay) => `<rect class="glow" x="${cx - s / 2 - 5}" y="${cy - s / 2 - 5}" width="${s + 10}" height="${s + 10}" rx="7" fill="${t.hot}" style="animation-delay:${r1(delay)}s"/>${breaker(cx, cy, s, true, t)}`
+    + `<path d="M${r1(cx - s * 0.24)} ${r1(cy + s * 0.02)}l${r1(s * 0.17)} ${r1(s * 0.18)}l${r1(s * 0.32)} ${r1(-s * 0.36)}" fill="none" stroke="${t.ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const fail = (cx, cy, s) => `<rect x="${cx - s / 2}" y="${cy - s / 2}" width="${s}" height="${s}" rx="2" fill="${t.bg}" stroke="${bad}" stroke-width="2.4"/>`
+    + `<path d="M${r1(cx - s * 0.2)} ${r1(cy - s * 0.2)}l${r1(s * 0.4)} ${r1(s * 0.4)}m0 ${r1(-s * 0.4)}l${r1(-s * 0.4)} ${r1(s * 0.4)}" stroke="${bad}" stroke-width="2.4" stroke-linecap="round"/>`;
+  // A gate is a solid wall across every lane.
+  const wall = (x, y, w, h, dx) => `<path class="ft" d="M${x} ${y}l${dx} ${-dx * 0.6}h${w}l${-dx} ${dx * 0.6}z"/><path class="fl" d="M${x + w} ${y}l${dx} ${-dx * 0.6}v${h}l${-dx} ${dx * 0.6}z"/><rect class="fr" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+  // What passes both gates joins the city.
+  const town = (cx, cy, k) => {
+    const lot = [[0, -13, 58], [-17, -7, 34], [17, -7, 42], [-34, 0, 20], [34, 0, 24], [0, 0, 28], [-17, 7, 18], [17, 7, 14]];
+    return `<ellipse cx="${cx}" cy="${cy}" rx="${r1(74 * k)}" ry="${r1(58 * k)}" fill="${t.hot}" fill-opacity="0.12"/><ellipse cx="${cx}" cy="${cy}" rx="${r1(62 * k)}" ry="${r1(40 * k)}" fill="${t.hot}" fill-opacity="0.14"/>`
+      + block(cx, cy + 6 * k, 56 * k, 6 * k, t, { left: t.scene.edge[0], right: t.scene.edge[1], top: t.scene.plate[1] })
+      + `<path d="M${r1(cx - 56 * k)} ${r1(cy + 6 * k)}l${r1(56 * k)} ${r1(20.2 * k)} ${r1(56 * k)} ${r1(-20.2 * k)}" fill="none" stroke="${t.hot}" stroke-width="1.6" stroke-linejoin="round"/>`
+      + lot.map(([x, y, h]) => block(cx + x * k, cy + y * k, 12 * k, h * k, t, { glass: true })).join('');
+  };
+  // Each agent's work stacks up along its own branch, and every block lands with a flash.
+  const commit = (cx, cy, a, h, i, k) => block(cx, cy, a, h, t, { glass: true, top: t.hot })
+    + `<path class="glow" d="M${r1(cx - a)} ${r1(cy - h)}l${a} ${r1(a * 0.36)} ${a} ${r1(-a * 0.36)} ${-a} ${r1(-a * 0.36)}z" fill="${t.spark}" style="animation-delay:${r1(0.9 + k * 0.5 + i * 0.23)}s"/>`;
 
-  // Wide: left to right. Lanes fan out from the plan and meet again before the gates.
-  const y = 132, laneY = lanes.map((_, i) => y + (i - (lanes.length - 1) / 2) * 44);
-  const X = { intent: 20, plan: 166, out: 200, a: 222, b: 436, in: 458, review: 506, check: 610, live: 730 };
-  const lanePath = (ly) => `M${X.plan} ${y}H${X.out}C${X.a - 6} ${y} ${X.out + 6} ${ly} ${X.a} ${ly}H${X.b}C${X.in - 6} ${ly} ${X.b + 6} ${y} ${X.in} ${y}H${X.review}`;
-  const words = (x, s, max, anchor) => txt(x, 262, s.title, { fs: 15, weight: 700, anchor, fill: t.text })
-    + wrapLines(s.detail, max).map((ln, i) => txt(x, 283 + i * 18, ln, { fs: 13, anchor, fill: t.muted })).join('');
+  // Wide: left to right. Each change keeps its own branch through both gates, then joins main.
+  const y = 186, gapY = 66, laneY = lanes.map((_, i) => y + (i - (lanes.length - 1) / 2) * gapY);
+  const X = { intent: 24, plan: 136, a: 206, b: 456, review: 506, check: 594, out: 622, live: 716 };
+  const enter = (ly) => `M${X.plan} ${y}C${X.plan + 46} ${y} ${X.a - 46} ${ly} ${X.a} ${ly}`;
+  const leave = (ly) => `C${X.out + 44} ${ly} ${X.live - 62} ${y} ${X.live - 18} ${y}`;
+  const topY = laneY[0] - 34, tallY = laneY.at(-1) - laneY[0] + 68;
+  const words = (x, s, max, anchor) => txt(x, 358, s.title, { fs: 16, weight: 700, anchor, fill: t.text })
+    + wrapLines(s.detail, max).map((ln, i) => txt(x, 380 + i * 18, ln, { fs: 13, anchor, fill: t.muted })).join('');
   const wide = [
-    wire(`M${X.intent} ${y}H${X.plan}M${X.review} ${y}H${X.live}`),
-    ...laneY.map((ly) => wire(lanePath(ly))),
-    ...laneY.map((ly) => flow(`M${X.intent} ${y}H${X.plan}${lanePath(ly).replace(/^M[^H]+/, '')}H${X.live}`, 0, t, 4)),
-    ...lanes.map((name, i) => `<rect x="${X.a}" y="${laneY[i] - 15}" width="${X.b - X.a}" height="30" rx="6" fill="${t.bg}" stroke="${t.line}"/>`
-      + `<rect class="glow" x="${X.a}" y="${laneY[i] - 15}" width="${X.b - X.a}" height="30" rx="6" fill="none" stroke="${t.hot}" stroke-width="2" style="animation-delay:${r1(1.4 + i * 0.15)}s"/>`
-      + txt((X.a + X.b) / 2, laneY[i] + 4.5, name, { fs: 13, anchor: 'middle', fill: t.text })),
-    source(X.intent, y, 18, t), planBox(X.plan, y, 36), gate(X.review, y, 30, 3.6), gate(X.check, y, 30, 4.5), target(X.live, y, 18),
-    `<path d="M${X.review} ${y - 34}v-10H${X.check}v10" fill="none" stroke="${t.muted}" stroke-width="1"/>`,
-    txt((X.review + X.check) / 2, y - 54, trip, { fs: 13, anchor: 'middle', fill: t.muted }),
-    words(0, intent, 15), words(X.plan, plan, 15, 'middle'), words((X.a + X.b) / 2, build, 27, 'middle'),
-    words(X.review, review, 14, 'middle'), words(X.check, check, 14, 'middle'), words(WIDE_W, live, 13, 'end'),
-    `<path d="M${X.live} 344V372a8 8 0 0 1 -8 8H${X.plan + 8}a8 8 0 0 1 -8 -8V340" fill="none" stroke="${t.muted}" stroke-width="1.5" stroke-dasharray="4 5"/>`
-      + `<path d="M${X.plan - 5} 346l5 -7l5 7" fill="none" stroke="${t.muted}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
-    txt((X.plan + X.live) / 2, 384.5, loop, { fs: 13, anchor: 'middle', fill: t.text, halo: t.bg, haloW: 16 }),
+    wire(`M${X.intent} ${y}H${X.plan}`),
+    ...laneY.map((ly, i) => (i === TRIPPED ? wire(`${enter(ly)}H${X.check - 14}`) + dead(`M${X.check + 14} ${ly}H${X.out}${leave(ly)}`) : wire(`${enter(ly)}H${X.out}${leave(ly)}`))),
+    wall(X.review - 21, topY, 42, tallY, 12), wall(X.check - 21, topY, 42, tallY, 12),
+    ...laneY.map((ly) => `<path d="M${X.review - 21} ${ly}h42M${X.check - 21} ${ly}h8" stroke="${t.hot}" stroke-width="2.5"/>`),
+    ...laneY.map((ly, i) => flow(`M${X.intent} ${y}H${X.plan}${enter(ly).replace(/^M[^C]+/, '')}H${i === TRIPPED ? X.check - 14 : X.out}${i === TRIPPED ? '' : leave(ly)}`, i * 0.23, t, 4)),
+    ...laneY.flatMap((ly, i) => [0, 1, 2, 3, 4].map((k) => commit(X.a + 21 + k * 52, ly, 9, 8 + k * 6, i, k))),
+    ...lanes.map((name, i) => txt((X.a + X.b) / 2, laneY[i] + 21, name, { fs: 13, anchor: 'middle', fill: t.text })),
+    ...laneY.map((ly, i) => pass(X.review, ly, 26, 3.4 + i * 0.23) + (i === TRIPPED ? fail(X.check, ly, 26) : pass(X.check, ly, 26, 4.1 + i * 0.23))),
+    halo(X.intent, y, [28]), source(X.intent, y, 21, t), planBox(X.plan, y, 42), town(X.live, y, 0.86),
+    txt((X.review + X.check) / 2, topY - 18, trip, { fs: 13, weight: 600, anchor: 'middle', fill: t.text }),
+    words(0, intent, 10), words(X.plan, plan, 15, 'middle'), words((X.a + X.b) / 2, build, 30, 'middle'),
+    words(X.review, review, 13, 'middle'), words(X.check, check, 10, 'middle'), words(WIDE_W, live, 13, 'end'),
+    `<path d="M${X.live} 422V456a10 10 0 0 1 -10 10H${X.plan + 10}a10 10 0 0 1 -10 -10V444" fill="none" stroke="${t.muted}" stroke-width="1.5" stroke-dasharray="4 5"/>`
+      + `<path d="M${X.plan - 5} 449l5 -7l5 7" fill="none" stroke="${t.muted}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    txt((X.plan + X.live) / 2, 471, loop, { fs: 15, weight: 600, anchor: 'middle', fill: t.text, halo: t.bg, haloW: 18 }),
   ].join('\n  ');
 
   // Narrow: top to bottom, like the commit graph it describes.
-  const cx = 34, tx = 88;
-  const Y = { intent: 42, plan: 96, a: 150, b: 210, review: 258, check: 310, live: 362 };
-  const laneX = lanes.map((_, i) => cx + (i - (lanes.length - 1) / 2) * 17);
-  const drop = (lx) => `M${cx} ${Y.plan}V${Y.a - 30}C${cx} ${Y.a - 12} ${lx} ${Y.a - 22} ${lx} ${Y.a - 4}V${Y.b + 4}C${lx} ${Y.b + 22} ${cx} ${Y.b + 12} ${cx} ${Y.b + 30}V${Y.review}`;
+  const cx = 45, tx = 112, laneX = lanes.map((_, i) => cx + (i - (lanes.length - 1) / 2) * 26);
+  const Y = { intent: 40, plan: 98, a: 148, b: 236, review: 274, check: 336, out: 356, live: 418 };
+  const dropIn = (lx) => `M${cx} ${Y.plan}C${cx} ${Y.plan + 32} ${lx} ${Y.a - 32} ${lx} ${Y.a}`;
+  const dropOut = (lx) => `C${lx} ${Y.out + 26} ${cx} ${Y.live - 42} ${cx} ${Y.live - 14}`;
   const row = (yy, s) => {
-    const lines = wrapLines(s.detail, 32);
-    const y0 = yy - (lines.length * 17) / 2 + 3;
-    return txt(tx, y0, s.title, { fs: 15, weight: 700, fill: t.text }) + lines.map((ln, i) => txt(tx, y0 + 18 + i * 17, ln, { fs: 12.5, fill: t.muted })).join('');
+    const lines = wrapLines(s.detail, 27), y0 = yy - (lines.length * 16) / 2 + 3;
+    return txt(tx, y0, s.title, { fs: 15, weight: 700, fill: t.text }) + lines.map((ln, i) => txt(tx, y0 + 18 + i * 16, ln, { fs: 12.5, fill: t.muted })).join('');
   };
   const narrow = [
-    wire(`M${cx} ${Y.intent}V${Y.plan}M${cx} ${Y.review}V${Y.live}`),
-    ...laneX.map((lx) => wire(drop(lx))),
-    ...laneX.map((lx) => flow(`M${cx} ${Y.intent}V${Y.plan}${drop(lx).replace(/^M[^V]+/, '')}V${Y.live}`, 0, t, 4)),
-    ...laneX.map((lx) => `<rect x="${lx - 5}" y="${Y.a + 8}" width="10" height="46" rx="3" fill="${t.bg}" stroke="${t.hot}" stroke-width="1.5"/>`),
-    source(cx, Y.intent, 15, t), planBox(cx, Y.plan, 30), gate(cx, Y.review, 26, 3.6), gate(cx, Y.check, 26, 4.5), target(cx, Y.live, 15),
+    wire(`M${cx} ${Y.intent}V${Y.plan}`),
+    ...laneX.map((lx, i) => (i === TRIPPED ? wire(`${dropIn(lx)}V${Y.check - 10}`) + dead(`M${lx} ${Y.check + 10}V${Y.out}${dropOut(lx)}`) : wire(`${dropIn(lx)}V${Y.out}${dropOut(lx)}`))),
+    wall(-6, Y.review - 14, 98, 28, 8), wall(-6, Y.check - 14, 98, 28, 8),
+    ...laneX.map((lx, i) => flow(`M${cx} ${Y.intent}V${Y.plan}${dropIn(lx).replace(/^M[^C]+/, '')}V${i === TRIPPED ? Y.check - 10 : Y.out}${i === TRIPPED ? '' : dropOut(lx)}`, i * 0.23, t, 4)),
+    ...laneX.flatMap((lx, i) => [0, 1, 2, 3].map((k) => commit(lx, Y.a + 16 + k * 24, 7, 6 + k * 3.4, i, k))),
+    ...laneX.map((lx, i) => pass(lx, Y.review, 18, 3.4 + i * 0.23) + (i === TRIPPED ? fail(lx, Y.check, 18) : pass(lx, Y.check, 18, 4.1 + i * 0.23))),
+    halo(cx, Y.intent, [23]), source(cx, Y.intent, 17, t), planBox(cx, Y.plan, 34), town(cx, Y.live + 8, 0.62),
     row(Y.intent, intent), row(Y.plan, plan), row((Y.a + Y.b) / 2, build), row(Y.review, review), row(Y.check, check), row(Y.live, live),
-    `<path d="M${cx} ${Y.live + 18}V${Y.live + 27}a8 8 0 0 1 -8 8H16a8 8 0 0 1 -8 -8V${Y.live + 14}" fill="none" stroke="${t.muted}" stroke-width="1.5" stroke-dasharray="3 3"/>`
-      + `<path d="M3 ${Y.live + 20}l5 -7l5 7" fill="none" stroke="${t.muted}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
-    txt(tx, Y.live + 38, loop, { fs: 12.5, fill: t.text }),
+    txt(0, 484, `${loop}.`, { fs: 12.5, weight: 600, fill: t.text }),
   ].join('\n  ');
-  const label = `How a change ships, drawn as a protection scheme. ${steps.map((s) => `${s.title}: ${s.detail}`).join('. ')}. Lanes: ${[...new Set(lanes)].join(', ')}. ${trip}. ${loop}.`;
+  const label = `How a change ships, drawn as a protection scheme. ${steps.map((s) => `${s.title}: ${s.detail}`).join('. ')}. Lanes: ${[...new Set(lanes)].join(', ')}. ${trip}: one lane is drawn stopped at the test gate. ${loop}.`;
   return figure(H, label, t, wide, narrow);
 }
 
@@ -339,19 +625,19 @@ export function systemSvg(d, act, t) {
 // ---------------------------------------------------------------------------
 
 export function languagesSvg(d, act, t) {
-  const langs = d.metrics.languages, H = 124;
+  const langs = d.metrics.languages, H = 212;
   const total = langs.reduce((n, l) => n + l.lines, 0);
   const share = (l) => `${((l.lines / total) * 100).toFixed(l.lines / total < 0.1 ? 1 : 0)}%`;
-  const draw = (W, cols, top, rowH) => langs.map((l, i) => {
-    const gap = 16, w = (W - gap * (cols - 1)) / cols;
+  const draw = (W, cols, top, rowH) => txt(0, 48, `${fmtBig(total)} lines of source`, { fs: cols > 2 ? 30 : 24, weight: 800, fill: t.text }) + langs.map((l, i) => {
+    const gap = cols > 2 ? 28 : 18, w = (W - gap * (cols - 1)) / cols;
     const x = (i % cols) * (w + gap), y = top + Math.floor(i / cols) * rowH;
-    return txt(x, y, l.name, { fs: 13, fill: t.text }) + txt(x + w, y, share(l), { fs: 13, anchor: 'end', fill: t.muted })
-      + `<rect x="${r1(x)}" y="${y + 9}" width="${r1(w)}" height="4" rx="2" fill="${t.heat[0]}"/><rect x="${r1(x)}" y="${y + 9}" width="${r1(Math.max(3, (w * l.lines) / total))}" height="4" rx="2" fill="${t.hot}"/>`;
+    return txt(x, y, l.name, { fs: 13, weight: 600, fill: t.text }) + txt(x + w, y, share(l), { fs: 13, anchor: 'end', fill: t.muted })
+      + `<rect x="${r1(x)}" y="${y + 9}" width="${r1(w)}" height="8" rx="4" fill="${t.track}"/><rect x="${r1(x)}" y="${y + 9}" width="${r1(Math.max(8, (w * l.lines) / total))}" height="8" rx="4" fill="${t.hot}"/>`;
   }).join('\n  ');
   if (!total) {
     const none = (y) => txt(0, y, 'Source lines: Unknown', { fs: 13, fill: t.muted });
-    return figure(H, 'Languages by share of source lines. Unknown: no source was readable at the last refresh.', t, none(66), none(66));
+    return figure(H, 'Languages by share of source lines. Unknown: no source was readable at the last refresh.', t, none(110), none(110));
   }
   const label = `Languages by share of ${fmtBig(total)} lines of source: ${langs.map((l) => `${l.name} ${share(l)}`).join(', ')}.`;
-  return figure(H, label, t, draw(WIDE_W, 3, 42, 44), draw(NARROW_W, 2, 30, 34));
+  return figure(H, label, t, draw(WIDE_W, 3, 100, 56), draw(NARROW_W, 2, 88, 44));
 }
