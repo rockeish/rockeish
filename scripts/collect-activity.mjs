@@ -372,6 +372,22 @@ export function isShallow(base) {
   }
 }
 
+/**
+ * Fetch the missing history of a shallow checkout, so one truncated clone does not
+ * leave a product off the page until someone notices. Only adds history: the working
+ * tree and branches are untouched. If it cannot, the checkout stays shallow and the
+ * callers leave it out, as before.
+ */
+export function completeHistory(base, timeout = 120000) {
+  if (!isShallow(base)) return true;
+  try {
+    execFileSync('git', ['-C', base, 'fetch', '--quiet', '--unshallow', 'origin'], {
+      stdio: 'ignore', timeout, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+    });
+  } catch { /* offline, no remote or no access */ }
+  return !isShallow(base);
+}
+
 /** The ref to count from in a checkout, resolved against what actually exists. */
 function localRef(base) {
   const present = [];
@@ -474,6 +490,7 @@ export async function apiStats(repo, packagePath = 'package.json', { retries = 3
 async function main() {
   const inventory = repositoryInventory();
   requireCheckoutRoot();
+  for (const { dir } of inventory.repositories) completeHistory(join(REPOS_ROOT, dir));
   const out = [];
   const weekly = {};
   for (const target of targets) {
