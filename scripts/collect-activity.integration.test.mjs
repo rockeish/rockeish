@@ -104,12 +104,33 @@ test('collector computes public headline metrics from reachable shipped history 
     languages: [
       { name: 'TypeScript', lines: 3 }, { name: 'JavaScript', lines: 2 }, { name: 'CSS', lines: 1 },
     ],
+    weekly: {
+      Demo: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      Paused: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+    },
   });
   assert.equal(result.window, '90d');
   assert.deepEqual(result.repos.map(({ name, recent }) => ({ name, recent })), [
     { name: 'Demo', recent: 1 }, { name: 'Paused', recent: 1 },
   ]);
   assert.equal('lessons' in result, false, 'free text from an earlier payload is not carried forward');
+});
+
+test('a shallow checkout is left out of the figures instead of being undercounted', (t) => {
+  const f = fixture(t, [
+    { name: 'Demo', repo: 'public-demo', localRepo: 'demo', status: 'Live' },
+    { name: 'Paused', repo: 'paused', status: 'Live' },
+  ], '{}');
+  const full = f.repo('origin', { 'app.js': 'a();\n' });
+  for (const n of [1, 2, 3]) full.git(['commit', '--allow-empty', '-m', `Change ${n}`]);
+  full.git(['clone', '--quiet', '--depth', '1', `file://${full.base}`, join(f.dir, 'repos', 'demo')]);
+  f.repo('paused', { 'app.js': 'a();\n' });
+  f.run();
+  const result = JSON.parse(readFileSync(f.activityFile, 'utf8'));
+  assert.deepEqual(result.repos.map(({ name }) => name), ['Paused'], 'no row claims the truncated count');
+  assert.deepEqual(result.metrics.commitsByRepo, [{ label: 'Paused', commits: 1 }]);
+  assert.equal(result.metrics.historyCoverage.commitsMeasured, 1, 'coverage says so');
+  assert.deepEqual(Object.keys(result.metrics.weekly), ['Paused']);
 });
 
 test('collector preserves the published activity byte-for-byte when no repository is reachable', (t) => {

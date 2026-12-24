@@ -1,460 +1,357 @@
 /**
- * visuals.mjs: the SVG cards for the profile page.
+ * visuals.mjs: the SVG figures for the profile page.
  *
- * Visual language: power systems and oscilloscopes. A three-phase scope hero, the
- * portfolio drawn as a single-line diagram, product meters, a gated circuit for
- * the delivery pipeline, a donut, concentric dial and ranked commit bars. Full cards are drawn
- * at FULL_W so text stays readable in a phone-width column.
+ * Visual language: a utility single-line diagram drawn in one metal. Copper marks
+ * whatever is energized; everything else is ink or hairline. Four figures, each with
+ * one job: who (hero), what is moving (board), how it ships (system), in what (languages).
  *
- * Rules every card follows (GitHub renders SVGs through camo inside <img>):
+ * One file serves every width. GitHub rewrites the media query on themed <picture>
+ * sources, so a phone cannot be sent a different file. Each figure therefore carries a
+ * wide and a narrow layout and shows one of them with a media query of its own, which a
+ * browser evaluates against the width of the image. Both layouts share one height, so the
+ * page reserves the right space before the image loads.
+ *
+ * Rules every figure follows (GitHub renders SVGs through camo inside <img>):
  *  - no scripts, external fonts/images or foreignObject; system font stack only
  *  - CSS animation only, so prefers-reduced-motion switches all motion off
- *  - the un-animated base state is the finished graphic; animation only moves or
- *    brightens content that is already visible
+ *  - the un-animated base state is the finished graphic; animation only adds light
  *  - every number comes from the data files; nothing is invented here
  *
- * Each card is a pure function (data, activity, theme) -> SVG string.
+ * Each figure is a pure function (data, activity, theme) -> SVG string.
  */
 
 import { esc, fmtBig, fmtDate, fmtShort, num } from './showcase-format.mjs';
 
+/** Ink and canvas match GitHub's own; `heat` runs from no commits to the busiest week. */
 export const THEMES = {
   dark: {
-    bg: '#060b10', panel: '#0c141c', panel2: '#101b26', line: '#1d2d3b', grid: '#112130', text: '#e8f1f2', muted: '#8ca2af',
-    pa: '#fbbf24', pb: '#34d399', pc: '#38bdf8', ok: '#4ade80', halo: '#060b10', ink: '#04090d',
-    series: ['#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa', '#fb923c', '#7d93a3'],
+    bg: '#0d1117', line: '#30363d', text: '#f0f6fc', muted: '#9198a1', hot: '#e8975c', ink: '#0d1117',
+    heat: ['#1b2028', '#48301f', '#7d4e2f', '#b87344', '#f3ac76'],
   },
   light: {
-    bg: '#fbfcfd', panel: '#f0f4f7', panel2: '#e7edf2', line: '#c4d1da', grid: '#e1e8ee', text: '#0f2230', muted: '#4a6171',
-    pa: '#b45309', pb: '#047857', pc: '#0369a1', ok: '#15803d', halo: '#fbfcfd', ink: '#ffffff',
-    series: ['#0369a1', '#047857', '#b45309', '#be185d', '#6d28d9', '#c2410c', '#5f7788'],
+    bg: '#ffffff', line: '#d1d9e0', text: '#1f2328', muted: '#59636e', hot: '#a84f16', ink: '#ffffff',
+    heat: ['#eff2f5', '#f8d4b8', '#eeb288', '#d17c43', '#96450f'],
   },
 };
 
-const FONT = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
 const MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace";
 const DAY = 86400000;
 export const FRESH_DAYS = 14;
-/** Full-width cards are drawn at 440 units so a 340px phone column shows 13-unit text at 10px or larger. */
-export const FULL_W = 440;
+/** Content widths of the two layouts, the padding around them, and where the narrow one takes over. */
+export const WIDE_W = 760;
+export const NARROW_W = 320;
+const WIDE_PAD = 20;
+const NARROW_PAD = 14;
+export const SWITCH_AT = 667;
 
 const r1 = (n) => Math.round(n * 10) / 10;
 
 const CSS = `
-    @keyframes scroll { to { transform: translateX(190px); } }
-    @keyframes flow { from { stroke-dashoffset: 5; } to { stroke-dashoffset: -100; } }
-    @keyframes halo { 0%, 100% { opacity: .25; } 50% { opacity: .85; } }
-    @keyframes blink { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-    @keyframes gauge { from { stroke-opacity: .55; } }
-    @keyframes lit { 0%, 100% { stroke-opacity: .5; } 6%, 20% { stroke-opacity: 1; } }
-    @keyframes litfill { 0%, 100% { fill-opacity: 0; } 6%, 20% { fill-opacity: .22; } }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes scan { to { transform: translateX(var(--span, 700px)); } }
-    .scroll { animation: scroll 7s linear infinite; }
-    .flow { stroke-dasharray: 5 195; stroke-dashoffset: 5; stroke-linecap: round; animation: flow 3.2s linear infinite; }
-    .halo { animation: halo 2.8s ease-in-out infinite; }
-    .blink { animation: blink 2.4s ease-in-out infinite; }
-    .gauge { animation: gauge 1.6s ease-out; }
-    .gate { animation: lit 6s ease-in-out infinite; }
-    .gatefill { animation: litfill 6s ease-in-out infinite; }
-    .spin { animation: spin 90s linear infinite; }
-    .scan { animation: scan 9s linear infinite; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .flow, .scan { display: none; } }`;
+    .n { display: none; }
+    @media (max-width: ${SWITCH_AT}px) { .w { display: none; } .n { display: inline; } }
+    @keyframes scroll { to { transform: translateX(var(--period)); } }
+    @keyframes flow { 0% { stroke-dashoffset: 4; } 70%, 100% { stroke-dashoffset: -100; } }
+    @keyframes glow { 0%, 100% { opacity: 0; } 12% { opacity: .55; } 30% { opacity: 0; } }
+    .scroll { animation: scroll 9s linear infinite; }
+    .flow { stroke-dasharray: 4 196; stroke-dashoffset: 4; stroke-linecap: round; animation: flow 8s linear infinite; }
+    .glow { opacity: 0; animation: glow 8s ease-out infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .flow { display: none; } }`;
 
-/** One text element. Attribute order is fixed so the collision test can read it back. */
+/** One text element. Attribute order is fixed so the layout tests can read it back. */
 function txt(x, y, s, o = {}) {
-  const fill = o.fill;
   return `<text x="${r1(x)}" y="${r1(y)}" font-family="${o.mono ? MONO : FONT}" font-size="${o.fs ?? 13}"`
     + `${o.weight ? ` font-weight="${o.weight}"` : ''}${o.anchor ? ` text-anchor="${o.anchor}"` : ''}`
-    + `${o.ls ? ` letter-spacing="${o.ls}"` : ''}${o.halo ? ` stroke="${o.halo}" stroke-width="${o.haloW ?? 5}" stroke-linejoin="round" paint-order="stroke"` : ''}`
-    + ` fill="${fill}"${o.cls ? ` class="${o.cls}"` : ''}>${esc(s)}</text>`;
+    + `${o.halo ? ` stroke="${o.halo}" stroke-width="${o.haloW ?? 6}" stroke-linejoin="round" paint-order="stroke"` : ''}`
+    + ` fill="${o.fill}">${esc(s)}</text>`;
 }
 
-function doc(w, h, inner, label, t) {
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(label)}">
+const layout = (cls, w, pad, h, inner) =>
+  `<svg class="${cls}" viewBox="${-pad} 0 ${w + 2 * pad} ${h}" width="100%" height="${h}" preserveAspectRatio="xMidYMid meet" overflow="visible">
+  ${inner}
+  </svg>`;
+
+/** Both layouts on one card. The card has no viewBox, so its frame stays crisp at any width. */
+function figure(h, label, t, wide, narrow) {
+  return `<svg width="100%" height="${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(label)}">
   <style>${CSS}
   </style>
-  <rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="16" fill="${t.bg}" stroke="${t.line}"/>
-  ${inner}
+  <rect width="100%" height="100%" rx="12" fill="${t.bg}"/>
+  ${layout('w', WIDE_W, WIDE_PAD, h, wide)}
+  ${layout('n', NARROW_W, NARROW_PAD, h, narrow)}
+  <rect x="0.5" y="0.5" width="100%" height="${h - 1}" rx="12" fill="none" stroke="${t.line}" style="width:calc(100% - 1px)"/>
 </svg>`;
 }
 
+/** Height a figure was drawn at, for the <img> that shows it. */
+export const figureHeight = (svg) => Number(/^<svg width="100%" height="(\d+)"/.exec(svg)?.[1]);
+
 /** Break a label into lines no longer than max characters, never dropping words. */
 export function wrapLines(s, max) {
-  const words = String(s).split(/\s+/).filter(Boolean);
   const lines = [];
   let cur = '';
-  for (const w of words) {
+  for (const w of String(s).split(/\s+/).filter(Boolean)) {
     if (cur && (cur + ' ' + w).length > max) { lines.push(cur); cur = w; } else cur = cur ? `${cur} ${w}` : w;
   }
   if (cur) lines.push(cur);
   return lines;
 }
 
-const products = (d, act) => {
-  const rows = new Map((act?.repos || []).map((x) => [x.name, x]));
-  return d.architecture.apps.map((name) => ({ name, ...(rows.get(name) || {}) }));
-};
-const isFresh = (row, act) => Boolean(row.lastShipped && act?.asOf
+export const isFresh = (row, act) => Boolean(row?.lastShipped && act?.asOf
   && Date.parse(act.asOf) - Date.parse(row.lastShipped) <= FRESH_DAYS * DAY);
-const realVersion = (v) => (v && !/^v?0\.0\./.test(v) ? v : null);
+export const realVersion = (v) => (v && !/^v?0\.0\./.test(v) ? v : null);
 
-export function initials(name) {
-  const caps = name.replace(/[^A-Za-z ]/g, '').match(/[A-Z]/g) || [];
-  if (caps.length >= 2) return caps.slice(0, 2).join('');
-  return name.slice(0, 2);
+/** Products with a repository, joined to their activity row and weekly series, grouped by category. */
+export function portfolio(d, act) {
+  const rows = new Map((act?.repos || []).map((x) => [x.name, x]));
+  const weekly = act?.metrics?.weekly || {};
+  const groups = new Map();
+  for (const p of d.projects.filter((x) => x.repo)) {
+    const row = { recent: null, ...(rows.get(p.name) || {}), name: p.name, status: p.status, weekly: weekly[p.name] || null };
+    groups.set(p.category, [...(groups.get(p.category) || []), row]);
+  }
+  for (const list of groups.values()) list.sort((a, b) => (b.recent ?? -1) - (a.recent ?? -1));
+  return [...groups].map(([category, list]) => ({ category, list }));
+}
+
+/** Totals over the published window. Products without a measured count are left out, never guessed. */
+export function windowTotals(d, act) {
+  const list = portfolio(d, act).flatMap((g) => g.list);
+  const measured = list.filter((p) => p.recent != null);
+  const series = list.filter((p) => p.weekly);
+  return {
+    products: list.length,
+    measured: measured.length,
+    commits: measured.reduce((n, p) => n + p.recent, 0),
+    fresh: list.filter((p) => isFresh(p, act)).length,
+    weeks: series.length ? series[0].weekly.map((_, i) => series.reduce((n, p) => n + p.weekly[i], 0)) : null,
+  };
 }
 
 // ---------------------------------------------------------------------------
-// Hero: three-phase scope behind the name, with a stat grid
+// Symbols
 // ---------------------------------------------------------------------------
 
-function sinePath(amp, period, phase, y0, x0, x1) {
-  const pts = [];
-  for (let x = x0; x <= x1; x += 5) {
-    pts.push(`${pts.length ? 'L' : 'M'}${r1(x)} ${r1(y0 + amp * Math.sin(((x / period) * 2 * Math.PI) + phase))}`);
-  }
-  return pts.join('');
+const source = (cx, cy, r, t) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${t.bg}" stroke="${t.hot}" stroke-width="2"/>`
+  + `<path d="M${r1(cx - r * 0.55)} ${cy}c${r1(r * 0.18)} ${r1(-r * 0.6)} ${r1(r * 0.37)} ${r1(-r * 0.6)} ${r1(r * 0.55)} 0s${r1(r * 0.37)} ${r1(r * 0.6)} ${r1(r * 0.55)} 0" fill="none" stroke="${t.hot}" stroke-width="2" stroke-linecap="round"/>`;
+/** Filled is closed (current flows); hollow is open. Shape carries the state, not color alone. */
+const breaker = (cx, cy, size, closed, t) => `<rect x="${r1(cx - size / 2)}" y="${r1(cy - size / 2)}" width="${size}" height="${size}" rx="2" `
+  + (closed ? `fill="${t.hot}"/>` : `fill="${t.bg}" stroke="${t.muted}" stroke-width="1.5"/>`);
+const flow = (path, delay, t, w = 3) => `<path class="flow" pathLength="100" d="${path}" fill="none" stroke="${t.heat[4]}" stroke-width="${w}" style="animation-delay:${r1(delay)}s"/>`;
+
+// ---------------------------------------------------------------------------
+// Hero: name, credential, role and four numbers under a three-phase trace
+// ---------------------------------------------------------------------------
+
+function phases({ x0, x1, y, amp, period, t, mask }) {
+  const wave = (phase) => {
+    const pts = [];
+    for (let x = x0 - period; x <= x1; x += 6) pts.push(`${pts.length ? 'L' : 'M'}${r1(x)} ${r1(y + amp * Math.sin((x / period) * 2 * Math.PI + phase))}`);
+    return pts.join('');
+  };
+  const trace = (phase, color, w) => `<path d="${wave(phase)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  return `<g mask="url(#${mask})"><g class="scroll" style="--period:${period}px">${trace(2.094, t.line, 2)}${trace(-2.094, t.line, 2)}${trace(0, t.hot, 2.5)}</g></g>`;
 }
 
 export function heroSvg(d, act, t) {
-  const m = d.metrics;
-  const W = FULL_W, screenH = 226, period = 150, mid = 118, amp = 50, mx = 28;
-  const cov = m.historyCoverage;
+  const m = d.metrics, p = d.profile, H = 292;
+  const total = windowTotals(d, act);
   const stats = [
-    [String(m.repos), 'REPOSITORIES'],
-    [fmtBig(m.commits), 'COMMITS'],
-    [fmtBig(m.linesOfSource), 'SOURCE LINES'],
-    [String(m.appsInProduction), 'LIVE APPS'],
-    [String(m.engineers), 'ENGINEER'],
+    [String(m.appsInProduction), 'live products'],
+    ...(total.commits ? [[num(total.commits), 'commits in 90 days']] : [[fmtBig(m.commits), 'commits']]),
+    [String(m.repos), 'repositories'],
+    [String(m.engineers), m.engineers === 1 ? 'engineer' : 'engineers'],
   ];
-  const gap = 10, cellH = 76, top = 244;
-  let grid = '';
-  for (let x = 37; x < W; x += 37) grid += `<line x1="${x}" y1="0" x2="${x}" y2="${screenH}" stroke="${t.grid}"/>`;
-  for (let y = mid % 37; y < screenH; y += 37) grid += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${t.grid}"/>`;
-  const ticks = [];
-  for (let x = 0; x <= W; x += 7.4) ticks.push(`M${r1(x)} ${mid - (Math.round(x / 7.4) % 5 === 0 ? 5 : 2.5)}v${Math.round(x / 7.4) % 5 === 0 ? 10 : 5}`);
-  const waves = [[t.pa, 0], [t.pb, -2 * Math.PI / 3], [t.pc, 2 * Math.PI / 3]].map(([color, ph]) => {
-    const p = sinePath(amp, period, ph, mid, -period, W);
-    return `<g class="scroll" style="animation-duration:5.5s"><path d="${p}" fill="none" stroke="${color}" stroke-width="7" opacity="0.10" stroke-linejoin="round"/>`
-      + `<path d="${p}" fill="none" stroke="${color}" stroke-width="2.2" opacity="0.75" stroke-linejoin="round"/></g>`;
-  }).join('\n    ');
-  // Three cells on the first row, two wider ones on the second.
-  const rowsOf = [stats.slice(0, 3), stats.slice(3)];
-  let k = 0;
-  const statCells = rowsOf.map((row, ri) => {
-    const cw = (W - 2 * mx - gap * (row.length - 1)) / row.length;
-    return row.map(([n, l], i) => {
-      const x = mx + i * (cw + gap), y = top + ri * (cellH + gap), c = [t.pa, t.pb, t.pc][k++ % 3];
-      return `<g>
-    <rect x="${r1(x)}" y="${y}" width="${r1(cw)}" height="${cellH}" rx="10" fill="${t.panel}" stroke="${t.line}"/>
-    <path d="M${r1(x + 10)} ${y}v8M${r1(x + 10)} ${y}h8" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round"/>
-    ${txt(x + cw / 2, y + 40, n, { fs: n.length > 6 ? 22 : 30, weight: 700, mono: true, anchor: 'middle', fill: t.text })}
-    ${txt(x + cw / 2, y + 62, l, { fs: 13, anchor: 'middle', ls: 0.5, fill: t.muted })}
-  </g>`;
-    }).join('\n  ');
-  }).join('\n  ');
-  const site = d.profile.hub.replace(/^https?:\/\//, '').replace(/\/$/, '');
-  const note = `${cov ? `Measured across ${cov.commitsMeasured} of ${m.repos} repositories · ` : ''}snapshot ${fmtDate(m.asOf)}`;
-  const noteLines = wrapLines(note, 48);
-  const noteY = top + 2 * cellH + gap + 26;
-  const H = noteY + (noteLines.length - 1) * 18 + 18;
-  const legend = ['A', 'B', 'C'].map((p, i) => {
-    const x = mx + 6 + i * 42;
-    return `<path d="M${x} 34h16" stroke="${[t.pa, t.pb, t.pc][i]}" stroke-width="3" stroke-linecap="round"/>${txt(x + 21, 39, p, { fs: 13, weight: 700, mono: true, fill: t.muted })}`;
-  }).join('');
-  const roleLines = wrapLines(d.profile.role, 30);
-  const inner = `<linearGradient id="fadeGrad" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#fff" stop-opacity="0.15"/><stop offset="0.6" stop-color="#fff" stop-opacity="0.15"/><stop offset="0.85" stop-color="#fff" stop-opacity="1"/>
-  </linearGradient>
-  <mask id="fadeLeft" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${screenH}"><rect x="0" y="0" width="${W}" height="${screenH}" fill="url(#fadeGrad)"/></mask>
-  <clipPath id="scope"><rect x="1" y="1" width="${W - 2}" height="${screenH}" rx="15"/></clipPath>
-  <g clip-path="url(#scope)">
-    <rect x="1" y="1" width="${W - 2}" height="${screenH}" fill="${t.panel}" opacity="0.55"/>
-    ${grid}
-    <path d="${ticks.join('')}" stroke="${t.muted}" stroke-width="1" opacity="0.5" fill="none"/>
-    <line x1="0" y1="${mid}" x2="${W}" y2="${mid}" stroke="${t.muted}" opacity="0.35"/>
-    <g mask="url(#fadeLeft)">${waves}</g>
-    <rect class="scan" x="-6" y="0" width="2" height="${screenH}" fill="${t.pb}" opacity="0.35" style="--span:${W + 12}px"/>
-  </g>
-  ${legend}
-  ${txt(W - mx, 39, `${site} ↗`, { fs: 14, weight: 600, anchor: 'end', fill: t.pc })}
-  ${txt(mx, 106, d.profile.name, { fs: 58, weight: 800, fill: t.text, halo: t.halo, haloW: 8 })}
-  ${roleLines.map((ln, i) => txt(mx, 142 + i * 22, ln, { fs: 18, fill: t.text, halo: t.halo, haloW: 6 })).join('\n  ')}
-  ${txt(mx, 142 + roleLines.length * 22 + 10, 'Production systems · deliberate delivery', { fs: 14, fill: t.muted, halo: t.halo, haloW: 5 })}
-  ${statCells}
-  ${noteLines.map((ln, i) => txt(mx, noteY + i * 18, ln, { fs: 13, fill: t.muted })).join('\n  ')}`;
-  const label = `${d.profile.name}, ${d.profile.role}. ${m.repos} repositories, ${fmtBig(m.commits)} commits, ${fmtBig(m.linesOfSource)} source lines, ${m.appsInProduction} live apps, ${m.engineers} engineer. Snapshot ${m.asOf}.`;
-  return doc(W, H, inner, label, t);
+  const name = p.credential ? `${p.name}, ${p.credential}` : p.name;
+  const cell = (x, y, [n, l], fs) => txt(x, y, n, { fs, weight: 700, fill: t.text }) + txt(x, y + 22, l, { fs: 13, fill: t.muted });
+  const fade = (id, x0, x1, stops) => `<linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${x0}" y1="0" x2="${x1}" y2="0">${stops.map(([o, a]) => `<stop offset="${o}" stop-color="#fff" stop-opacity="${a}"/>`).join('')}</linearGradient>`
+    + `<mask id="${id}" maskUnits="userSpaceOnUse" x="${x0}" y="0" width="${x1 - x0}" height="${H}"><rect x="${x0}" y="0" width="${x1 - x0}" height="${H}" fill="url(#${id}g)"/></mask>`;
+
+  const wide = `${fade('fw', -60, 820, [[0, 0], [0.5, 0], [0.72, 1], [1, 1]])}
+  ${phases({ x0: 340, x1: 830, y: 94, amp: 44, period: 210, t, mask: 'fw' })}
+  ${txt(0, 88, name, { fs: 54, weight: 700, fill: t.text })}
+  ${p.role.map((ln, i) => txt(0, 124 + i * 26, ln, { fs: 19, fill: i ? t.muted : t.text })).join('\n  ')}
+  <path d="M0 190H${WIDE_W}" stroke="${t.line}"/>
+  ${stats.map((s, i) => cell(i * 200, 234, s, 34)).join('\n  ')}`;
+  const roleLines = p.role.flatMap((ln, i) => wrapLines(ln, 38).map((line) => [line, i]));
+  const narrow = `${fade('fn', -40, 360, [[0, 0], [0.6, 0], [0.86, 1], [1, 1]])}
+  ${phases({ x0: 180, x1: 370, y: 48, amp: 22, period: 110, t, mask: 'fn' })}
+  ${txt(0, 62, name, { fs: 38, weight: 700, fill: t.text, halo: t.bg })}
+  ${roleLines.map(([ln, i], k) => txt(0, 94 + k * 22, ln, { fs: 14, fill: i ? t.muted : t.text })).join('\n  ')}
+  <path d="M0 142H${NARROW_W}" stroke="${t.line}"/>
+  ${stats.map((s, i) => cell((i % 2) * 170, 182 + Math.floor(i / 2) * 64, s, 27)).join('\n  ')}`;
+  const label = `${name.replace(/\.$/, '')}. ${p.role.join('. ')}. ${stats.map(([n, l]) => `${n} ${l}`).join(', ')}. As of ${m.asOf}.`;
+  return figure(H, label, t, wide, narrow);
 }
 
 // ---------------------------------------------------------------------------
-// Single-line diagram
+// Board: the portfolio as one bus, with thirteen weeks of commits per feeder
 // ---------------------------------------------------------------------------
 
-function transformer(cx, cy, color, t) {
-  return `<circle cx="${cx - 8}" cy="${cy}" r="13" fill="${t.bg}" stroke="${color}" stroke-width="2"/>
-    <circle cx="${cx + 8}" cy="${cy}" r="13" fill="none" stroke="${color}" stroke-width="2"/>`;
+/**
+ * Upper bounds of the first three heat steps: the quartiles of every non-empty week.
+ * Ranking keeps one enormous week from washing out the other hundred.
+ */
+export function heatCuts(weeks) {
+  const sorted = weeks.filter((n) => n > 0).sort((a, b) => a - b);
+  return [0.25, 0.5, 0.75].map((q) => sorted[Math.ceil(q * sorted.length) - 1] ?? 0);
 }
-function source(cx, cy, color, t) {
-  return `<circle cx="${cx}" cy="${cy}" r="16" fill="${t.bg}" stroke="${color}" stroke-width="2"/>
-    <path d="M${cx - 9} ${cy}c3 -8 6 -8 9 0s6 8 9 0" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/>`;
-}
-function breaker(cx, cy, closed, color, t) {
-  return closed
-    ? `<rect x="${cx - 6}" y="${cy - 7}" width="12" height="14" rx="2" fill="${color}" stroke="${color}"/>`
-    : `<rect x="${cx - 6}" y="${cy - 7}" width="12" height="14" rx="2" fill="${t.bg}" stroke="${t.muted}" stroke-width="1.5"/>`;
-}
+export const heatLevel = (n, cuts) => (n > 0 ? 1 + cuts.filter((cut) => n > cut).length : 0);
 
-export function gridSvg(d, act, t) {
-  const W = FULL_W, mx = 28, perRow = 3;
-  const a = d.architecture;
-  // Three incoming feeders: the hub, the back ends and the delivery targets, one item per line.
-  const items = (arr) => arr.flatMap((x) => String(x).split(' · ')).flatMap((x) => wrapLines(x, 16));
-  const sources = [
-    { head: 'HUB', lines: items(['Beyond Volatility']), kind: 'hub', full: 'Beyond Volatility' },
-    { head: 'BACK ENDS', lines: items(a.backends), kind: 'tx', full: a.backends.join(', ') },
-    { head: 'DELIVERY', lines: items(a.delivery), kind: 'tx', full: a.delivery.join(', ') },
-  ];
-  const list = products(d, act);
-  const rows = Math.ceil(list.length / perRow);
-  const srcSlot = (W - 2 * mx) / sources.length;
-  const maxLines = Math.max(...sources.map((x) => x.lines.length));
-  const symY = 78 + maxLines * 17 + 22;
-  const busTop = symY + 52;
-  const busY = (i) => busTop + i * 150;
-  const busH = 18, boxH = 58, slot = (W - 2 * mx) / perRow, boxW = Math.floor(slot) - 8, feed = 46;
-  // Product names step down in size until they keep 8px of padding inside the box.
-  const nameSize = (name) => [15, 14, 13].find((fs) => name.length * fs * 0.6 + 16 <= boxW) ?? 13;
-  let s = txt(mx, 30, 'Portfolio single-line diagram', { fs: 15, weight: 600, fill: t.muted });
-  sources.forEach((src, i) => {
-    const cx = mx + srcSlot * (i + 0.5);
-    const color = src.kind === 'hub' ? t.pa : t.pc;
-    s += txt(cx, 60, src.head, { fs: 13, weight: 700, anchor: 'middle', ls: 1, fill: color });
-    src.lines.forEach((ln, li) => { s += txt(cx, 80 + li * 17, ln, { fs: 13, anchor: 'middle', fill: t.text }); });
-    s += src.kind === 'hub' ? source(cx, symY, color, t) : transformer(cx, symY, color, t);
-    const y0 = symY + 17, y1 = busY(0);
-    s += `<path d="M${r1(cx)} ${y0}V${y1}" stroke="${color}" stroke-width="2" fill="none"/>`;
-    s += breaker(cx, (y0 + y1) / 2 + 2, true, color, t);
-    s += `<path class="flow" pathLength="100" d="M${r1(cx)} ${y0}V${y1}" stroke="${t.ok}" stroke-width="3" fill="none" style="animation-delay:-${(i * 0.9).toFixed(2)}s"/>`;
-  });
-  const bars = [];
-  for (let b = 0; b < rows; b++) {
-    const y = busY(b);
-    bars.push(`<rect x="${mx - 8}" y="${y}" width="${W - 2 * mx + 16}" height="${busH}" rx="4" fill="${b === 0 ? t.pa : t.pc}"/>`);
-    bars.push(txt(W / 2, y + 14, b === 0 ? 'MAIN BUS · DELIVERY' : `BUS ${b + 1}`, { fs: 13, weight: 700, anchor: 'middle', ls: 2, fill: t.ink }));
-    if (b > 0) { // bus tie
-      const tx = mx - 16, y0 = busY(b - 1) + busH, y1 = y;
-      bars.push(`<path d="M${tx} ${y0}V${y1}" stroke="${t.pa}" stroke-width="2" fill="none"/><path d="M${tx} ${y0}h8M${tx} ${y1 + busH / 2}h8" stroke="${t.pa}" stroke-width="2"/>`);
-      bars.push(breaker(tx, (y0 + y1) / 2, true, t.pa, t));
-    }
+function boardLayout(L, groups, total, act, t) {
+  const { W, bus, brk, name, x0, step, cell, fs } = L;
+  const weeks = total.weeks?.length || 13;
+  const cuts = heatCuts(groups.flatMap((g) => g.list).flatMap((p) => p.weekly || []));
+  const out = [], flows = [];
+  const most = `${num(cuts[2] + 1)}+`, keyX = W - most.length * 7.2 - 5 * 14 - 4;
+  out.push(txt(0, 34, 'Commits per week, 90 days', { fs, weight: 600, fill: t.text }));
+  if (total.weeks) {
+    out.push(txt(keyX - 4, 34, '0', { fs: 12, anchor: 'end', fill: t.muted }), txt(W, 34, most, { fs: 12, anchor: 'end', fill: t.muted }));
+    out.push(...t.heat.map((c, i) => `<rect x="${r1(keyX + i * 14)}" y="24" width="11" height="11" rx="2.5" fill="${c}"/>`));
   }
-  s += '\n  ' + bars.join('\n  ');
-  let nFresh = 0;
-  list.forEach((p, i) => {
-    const row = Math.floor(i / perRow), col = i % perRow;
-    const cx = mx + slot * (col + 0.5);
-    const fresh = isFresh(p, act);
-    if (fresh) nFresh++;
-    const y0 = busY(row) + busH, yb = y0 + feed, x = cx - boxW / 2;
-    const stroke = fresh ? t.ok : t.line;
-    s += `\n  <g>`;
-    s += `<path d="M${r1(cx)} ${y0}V${yb}" stroke="${fresh ? t.ok : t.muted}" stroke-width="2" ${fresh ? '' : 'stroke-dasharray="3 5" opacity="0.7" '}fill="none"/>`;
-    s += breaker(cx, y0 + 20, fresh, t.ok, t);
-    if (fresh) {
-      s += `<path class="flow" pathLength="100" d="M${r1(cx)} ${y0}V${yb}" stroke="${t.ok}" stroke-width="3" fill="none" style="animation-delay:-${((i * 0.37) % 3.2).toFixed(2)}s"/>`;
-      s += `<rect class="halo" x="${r1(x - 4)}" y="${yb - 4}" width="${boxW + 8}" height="${boxH + 8}" rx="13" fill="none" stroke="${t.ok}" stroke-width="2" opacity="0.5"/>`;
-    }
-    s += `<rect x="${r1(x)}" y="${yb}" width="${boxW}" height="${boxH}" rx="10" fill="${t.panel}" stroke="${stroke}" stroke-width="${fresh ? 1.6 : 1}"/>`;
-    s += `<circle cx="${r1(x + boxW - 10)}" cy="${yb + 10}" r="3.5" fill="${fresh ? t.ok : t.muted}"${fresh ? ' class="blink"' : ' opacity="0.5"'}/>`;
-    s += txt(cx, yb + 27, p.name, { fs: nameSize(p.name), weight: 700, anchor: 'middle', fill: fresh ? t.text : t.muted });
-    s += txt(cx, yb + 46, realVersion(p.version) || '—', { fs: 13, mono: true, anchor: 'middle', fill: t.muted });
-    s += '</g>';
+
+  // Every column of the grid below adds up to the bar above it.
+  const base = 138, tall = 62;
+  if (total.weeks) {
+    const peak = Math.max(1, ...total.weeks), at = total.weeks.indexOf(peak), last = weeks - 1;
+    total.weeks.forEach((n, i) => {
+      const h = Math.max(1, (n / peak) * tall), x = x0 + i * step;
+      out.push(`<rect x="${r1(x)}" y="${r1(base - h)}" width="${cell}" height="${r1(h)}" rx="${Math.min(2, r1(h / 2))}" fill="${i === at || i === last ? t.hot : t.heat[2]}"/>`);
+    });
+    const tag = (i) => txt(i === last ? x0 + i * step + cell : x0 + i * step + cell / 2, base - (total.weeks[i] / peak) * tall - 7, num(total.weeks[i]), { fs: 12, weight: 600, anchor: i === last ? 'end' : 'middle', fill: t.text });
+    out.push(tag(at));
+    if (last - at > L.apart) out.push(tag(last));
+  }
+  out.push(txt(name, base, 'All products', { fs, weight: 600, fill: t.text }));
+  out.push(txt(W, base, num(total.commits), { fs, weight: 700, anchor: 'end', fill: t.text }));
+
+  const top = base - 5;
+  let y = base + 20, busFrom = top + L.src, lastRow = y;
+  groups.forEach((g, gi) => {
+    y += 18;
+    out.push(txt(name, y, g.category, { fs: 12, fill: t.muted }));
+    const first = y + 20;
+    g.list.forEach((p, i) => {
+      const cy = first + i * 28, on = isFresh(p, act);
+      const tone = on ? t.hot : t.muted;
+      out.push(`<path d="M${bus} ${cy}H${name - 7}" stroke="${tone}" stroke-width="1.5"${on ? '' : ' stroke-dasharray="2 3"'}/>${breaker(brk, cy, 10, on, t)}`);
+      if (on) flows.push(flow(`M${bus} ${top + L.src}V${cy}H${name - 7}`, flows.length * 0.35, t));
+      out.push(txt(name, cy + 4.5, p.name, { fs, weight: 600, fill: on ? t.text : t.muted }));
+      if (L.ver) {
+        const parked = /^live\b/i.test(p.status) ? '' : p.status.toLowerCase();
+        out.push(txt(L.ver, cy + 4.5, parked || realVersion(p.version) || '', { fs: 12, fill: t.muted }));
+      }
+      if (p.weekly) p.weekly.forEach((n, k) => out.push(`<rect x="${r1(x0 + k * step)}" y="${cy - 9}" width="${cell}" height="18" rx="2.5" fill="${t.heat[heatLevel(n, cuts)]}"/>`));
+      else out.push(txt(x0, cy + 4.5, 'not measured', { fs: 12, fill: t.muted }));
+      out.push(txt(W, cy + 4.5, p.recent == null ? '\u2013' : num(p.recent), { fs, anchor: 'end', fill: t.text }));
+      lastRow = cy;
+    });
+    y = lastRow + 16;
+    if (gi === groups.length - 1) y = lastRow;
   });
-  const ly = busY(rows - 1) + busH + feed + boxH + 34;
-  const H = ly + 34;
-  s += `\n  <circle cx="${mx + 5}" cy="${ly - 4}" r="4" fill="${t.ok}" class="blink"/>${txt(mx + 18, ly, `energized: shipped in the last ${FRESH_DAYS} days`, { fs: 13, fill: t.muted })}`;
-  s += `\n  <rect x="${mx}" y="${ly + 11}" width="10" height="12" rx="2" fill="${t.bg}" stroke="${t.muted}" stroke-width="1.5"/>${txt(mx + 18, ly + 22, 'dim: quiet this fortnight', { fs: 13, fill: t.muted })}`;
-  const label = `Single-line diagram of the portfolio. A delivery bus is fed by ${sources.map((x) => x.full).join(', ')}, and feeds ${list.length} products. ${nFresh} of ${list.length} shipped in the last ${FRESH_DAYS} days and are drawn energized: ${list.filter((p) => isFresh(p, act)).map((p) => p.name).join(', ') || 'none'}.`;
-  return doc(W, H, s, label, t);
+  const spine = `<path d="M${bus} ${busFrom}V${lastRow}" stroke="${t.hot}" stroke-width="4" stroke-linecap="round"/>`;
+  const ky = lastRow + 42;
+  const key = [
+    breaker(brk, ky - 4.5, 10, true, t), txt(name, ky, `shipped in the last ${FRESH_DAYS} days`, { fs: 12, fill: t.muted }),
+    act?.asOf ? txt(W, ky, fmtDate(act.asOf), { fs: 12, anchor: 'end', fill: t.muted }) : '',
+  ];
+  return { h: ky + 24, svg: [spine, ...out, ...key, ...flows, source(bus, top, L.src, t)].join('\n  ') };
+}
+
+export function boardSvg(d, act, t) {
+  const groups = portfolio(d, act), total = windowTotals(d, act);
+  const wide = boardLayout({ W: WIDE_W, bus: 12, brk: 34, name: 56, ver: 182, x0: 286, step: 31, cell: 27, fs: 14, src: 12, apart: 1 }, groups, total, act, t);
+  const narrow = boardLayout({ W: NARROW_W, bus: 9, brk: 22, name: 36, ver: 0, x0: 142, step: 10.6, cell: 8.6, fs: 12.5, src: 9, apart: 3 }, groups, total, act, t);
+  const all = groups.flatMap((g) => g.list);
+  const most = total.weeks && Math.max(...total.weeks), latest = total.weeks?.at(-1);
+  const peak = !total.weeks ? '' : latest === most ? ` The latest week was the busiest, with ${num(most)}.` : ` The busiest week had ${num(most)}; the latest had ${num(latest)}.`;
+  const label = `Single-line diagram of the portfolio with commits per week over the 90 days to ${act?.asOf}. ${num(total.commits)} commits across ${total.measured} products.${peak} `
+    + `${groups.map((g) => `${g.category}: ${g.list.map((p) => `${p.name} ${p.recent == null ? 'not measured' : num(p.recent)}`).join(', ')}`).join('. ')}. `
+    + `${total.fresh} of ${total.products} shipped in the last ${FRESH_DAYS} days${total.fresh < total.products ? `; quiet: ${all.filter((p) => !isFresh(p, act)).map((p) => p.name).join(', ')}` : ''}.`;
+  return figure(wide.h, label, t, wide.svg, narrow.svg);
 }
 
 // ---------------------------------------------------------------------------
-// Product tiles with commit gauges
+// System: how a change ships, drawn as a protection scheme
 // ---------------------------------------------------------------------------
 
-export function tilesSvg(d, act, t) {
-  const W = FULL_W, mx = 24, gy = 12, tw = W - 2 * mx, th = 92, top = 64;
-  const list = products(d, act).filter((p) => p.recent != null);
-  const status = new Map(d.projects.map((p) => [p.name, String(p.status).split(' · ')[0]]));
-  const max = Math.max(...list.map((p) => p.recent), 1);
-  const H = top + list.length * (th + gy) - gy + 24;
-  let s = txt(mx, 30, 'Product meters', { fs: 15, weight: 600, fill: t.muted });
-  if (act?.asOf) s += txt(W - mx, 30, `as of ${fmtDate(act.asOf)}`, { fs: 13, anchor: 'end', fill: t.muted });
-  s += txt(mx, 50, 'Gauge: commits over the last 90 days', { fs: 13, fill: t.muted });
-  list.forEach((p, i) => {
-    const x = mx, y = top + i * (th + gy);
-    const fresh = isFresh(p, act);
-    const stat = status.get(p.name) || 'Live';
-    const live = /^live$/i.test(stat);
-    const led = !live ? t.pa : fresh ? t.ok : t.muted;
-    const col = fresh ? t.ok : t.pc;
-    const gcx = x + tw - 52, gcy = y + 60, gr = 30;
-    const pct = Math.max(3, Math.round((p.recent / max) * 100));
-    const a = Math.PI * (1 - pct / 100);
-    const tip = `${r1(gcx + gr * Math.cos(a))} ${r1(gcy - gr * Math.sin(a))}`;
-    const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => {
-      const an = Math.PI * (1 - f);
-      return `M${r1(gcx + (gr + 7) * Math.cos(an))} ${r1(gcy - (gr + 7) * Math.sin(an))}L${r1(gcx + (gr + 11) * Math.cos(an))} ${r1(gcy - (gr + 11) * Math.sin(an))}`;
-    }).join('');
-    const hx = x + 38, hy = y + th / 2, hr = 23;
-    const hex = [0, 1, 2, 3, 4, 5].map((k) => `${r1(hx + hr * Math.cos(Math.PI / 3 * k - Math.PI / 2))},${r1(hy + hr * Math.sin(Math.PI / 3 * k - Math.PI / 2))}`).join(' ');
-    const shipped = p.lastShipped ? `shipped ${fmtShort(p.lastShipped)}` : 'no ship date';
-    s += `\n  <g>
-  <rect x="${r1(x)}" y="${y}" width="${r1(tw)}" height="${th}" rx="12" fill="${t.panel}" stroke="${fresh ? t.ok : t.line}" ${fresh ? 'stroke-opacity="0.7"' : ''}/>
-  <polygon points="${hex}" fill="${t.bg}" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>
-  ${txt(hx, hy + 5, initials(p.name), { fs: 15, weight: 800, anchor: 'middle', fill: col })}
-  ${txt(x + 74, y + 32, p.name, { fs: 17, weight: 700, fill: t.text })}
-  ${txt(x + 74, y + 54, realVersion(p.version) || 'no release label', { fs: 13, mono: true, fill: t.muted })}
-  <circle cx="${x + 79}" cy="${y + 71}" r="4" fill="${led}"${fresh && live ? ' class="blink"' : ' opacity="0.8"'}/>
-  ${txt(x + 89, y + 76, `${stat.toUpperCase()} · ${shipped}`, { fs: 13, fill: led === t.muted ? t.muted : led })}
-  <path d="${ticks}" stroke="${t.muted}" stroke-width="1.2" opacity="0.6" fill="none"/>
-  <path d="M${gcx - gr} ${gcy}A${gr} ${gr} 0 0 1 ${gcx + gr} ${gcy}" pathLength="100" fill="none" stroke="${t.line}" stroke-width="8" stroke-linecap="round"/>
-  <path class="gauge" d="M${gcx - gr} ${gcy}A${gr} ${gr} 0 0 1 ${gcx + gr} ${gcy}" pathLength="100" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${pct} 100"/>
-  <circle cx="${tip.split(' ')[0]}" cy="${tip.split(' ')[1]}" r="2.5" fill="${t.bg}"/>
-  ${txt(gcx, gcy - 4, num(p.recent), { fs: 18, weight: 700, mono: true, anchor: 'middle', fill: t.text })}
-  ${txt(gcx, gcy + 20, 'commits', { fs: 13, anchor: 'middle', fill: t.muted })}
-  </g>`;
-  });
-  const label = `Product meters. ${list.map((p) => `${p.name} ${realVersion(p.version) || 'unversioned'}, last shipped ${p.lastShipped}, ${p.recent} commits in 90 days`).join('; ')}.`;
-  return doc(W, H, s, label, t);
+export function systemSvg(d, act, t) {
+  const { steps, lanes, trip, loop } = d.system;
+  const [intent, plan, build, review, check, live] = steps;
+  const H = 424;
+  const wire = (path, o = '') => `<path d="${path}" fill="none" stroke="${t.hot}" stroke-width="2"${o}/>`;
+  const planBox = (cx, cy, s) => `<rect x="${cx - s / 2}" y="${cy - s / 2}" width="${s}" height="${s}" rx="6" fill="${t.bg}" stroke="${t.hot}" stroke-width="2"/>`
+    + `<path d="M${cx - s * 0.22} ${cy - s * 0.17}h${r1(s * 0.44)}M${cx - s * 0.22} ${cy}h${r1(s * 0.44)}M${cx - s * 0.22} ${cy + s * 0.17}h${r1(s * 0.24)}" stroke="${t.hot}" stroke-width="2" stroke-linecap="round"/>`;
+  const gate = (cx, cy, s, delay) => `<rect class="glow" x="${cx - s / 2 - 6}" y="${cy - s / 2 - 6}" width="${s + 12}" height="${s + 12}" rx="7" fill="${t.hot}" style="animation-delay:${delay}s"/>${breaker(cx, cy, s, true, t)}`
+    + `<path d="M${cx - s * 0.24} ${cy + s * 0.02}l${r1(s * 0.17)} ${r1(s * 0.18)}l${r1(s * 0.32)} ${r1(-s * 0.36)}" fill="none" stroke="${t.ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const target = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${t.bg}" stroke="${t.hot}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${r1(r * 0.38)}" fill="${t.hot}"/>`;
+
+  // Wide: left to right. Lanes fan out from the plan and meet again before the gates.
+  const y = 132, laneY = lanes.map((_, i) => y + (i - (lanes.length - 1) / 2) * 44);
+  const X = { intent: 20, plan: 166, out: 200, a: 222, b: 436, in: 458, review: 506, check: 610, live: 730 };
+  const lanePath = (ly) => `M${X.plan} ${y}H${X.out}C${X.a - 6} ${y} ${X.out + 6} ${ly} ${X.a} ${ly}H${X.b}C${X.in - 6} ${ly} ${X.b + 6} ${y} ${X.in} ${y}H${X.review}`;
+  const words = (x, s, max, anchor) => txt(x, 262, s.title, { fs: 15, weight: 700, anchor, fill: t.text })
+    + wrapLines(s.detail, max).map((ln, i) => txt(x, 283 + i * 18, ln, { fs: 13, anchor, fill: t.muted })).join('');
+  const wide = [
+    wire(`M${X.intent} ${y}H${X.plan}M${X.review} ${y}H${X.live}`),
+    ...laneY.map((ly) => wire(lanePath(ly))),
+    ...laneY.map((ly) => flow(`M${X.intent} ${y}H${X.plan}${lanePath(ly).replace(/^M[^H]+/, '')}H${X.live}`, 0, t, 4)),
+    ...lanes.map((name, i) => `<rect x="${X.a}" y="${laneY[i] - 15}" width="${X.b - X.a}" height="30" rx="6" fill="${t.bg}" stroke="${t.line}"/>`
+      + `<rect class="glow" x="${X.a}" y="${laneY[i] - 15}" width="${X.b - X.a}" height="30" rx="6" fill="none" stroke="${t.hot}" stroke-width="2" style="animation-delay:${r1(1.4 + i * 0.15)}s"/>`
+      + txt((X.a + X.b) / 2, laneY[i] + 4.5, name, { fs: 13, anchor: 'middle', fill: t.text })),
+    source(X.intent, y, 18, t), planBox(X.plan, y, 36), gate(X.review, y, 30, 3.6), gate(X.check, y, 30, 4.5), target(X.live, y, 18),
+    `<path d="M${X.review} ${y - 34}v-10H${X.check}v10" fill="none" stroke="${t.muted}" stroke-width="1"/>`,
+    txt((X.review + X.check) / 2, y - 54, trip, { fs: 13, anchor: 'middle', fill: t.muted }),
+    words(0, intent, 15), words(X.plan, plan, 15, 'middle'), words((X.a + X.b) / 2, build, 27, 'middle'),
+    words(X.review, review, 14, 'middle'), words(X.check, check, 14, 'middle'), words(WIDE_W, live, 13, 'end'),
+    `<path d="M${X.live} 344V372a8 8 0 0 1 -8 8H${X.plan + 8}a8 8 0 0 1 -8 -8V340" fill="none" stroke="${t.muted}" stroke-width="1.5" stroke-dasharray="4 5"/>`
+      + `<path d="M${X.plan - 5} 346l5 -7l5 7" fill="none" stroke="${t.muted}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    txt((X.plan + X.live) / 2, 384.5, loop, { fs: 13, anchor: 'middle', fill: t.text, halo: t.bg, haloW: 16 }),
+  ].join('\n  ');
+
+  // Narrow: top to bottom, like the commit graph it describes.
+  const cx = 34, tx = 88;
+  const Y = { intent: 42, plan: 96, a: 150, b: 210, review: 258, check: 310, live: 362 };
+  const laneX = lanes.map((_, i) => cx + (i - (lanes.length - 1) / 2) * 17);
+  const drop = (lx) => `M${cx} ${Y.plan}V${Y.a - 30}C${cx} ${Y.a - 12} ${lx} ${Y.a - 22} ${lx} ${Y.a - 4}V${Y.b + 4}C${lx} ${Y.b + 22} ${cx} ${Y.b + 12} ${cx} ${Y.b + 30}V${Y.review}`;
+  const row = (yy, s) => {
+    const lines = wrapLines(s.detail, 32);
+    const y0 = yy - (lines.length * 17) / 2 + 3;
+    return txt(tx, y0, s.title, { fs: 15, weight: 700, fill: t.text }) + lines.map((ln, i) => txt(tx, y0 + 18 + i * 17, ln, { fs: 12.5, fill: t.muted })).join('');
+  };
+  const narrow = [
+    wire(`M${cx} ${Y.intent}V${Y.plan}M${cx} ${Y.review}V${Y.live}`),
+    ...laneX.map((lx) => wire(drop(lx))),
+    ...laneX.map((lx) => flow(`M${cx} ${Y.intent}V${Y.plan}${drop(lx).replace(/^M[^V]+/, '')}V${Y.live}`, 0, t, 4)),
+    ...laneX.map((lx) => `<rect x="${lx - 5}" y="${Y.a + 8}" width="10" height="46" rx="3" fill="${t.bg}" stroke="${t.hot}" stroke-width="1.5"/>`),
+    source(cx, Y.intent, 15, t), planBox(cx, Y.plan, 30), gate(cx, Y.review, 26, 3.6), gate(cx, Y.check, 26, 4.5), target(cx, Y.live, 15),
+    row(Y.intent, intent), row(Y.plan, plan), row((Y.a + Y.b) / 2, build), row(Y.review, review), row(Y.check, check), row(Y.live, live),
+    `<path d="M${cx} ${Y.live + 18}V${Y.live + 27}a8 8 0 0 1 -8 8H16a8 8 0 0 1 -8 -8V${Y.live + 14}" fill="none" stroke="${t.muted}" stroke-width="1.5" stroke-dasharray="3 3"/>`
+      + `<path d="M3 ${Y.live + 20}l5 -7l5 7" fill="none" stroke="${t.muted}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    txt(tx, Y.live + 38, loop, { fs: 12.5, fill: t.text }),
+  ].join('\n  ');
+  const label = `How a change ships, drawn as a protection scheme. ${steps.map((s) => `${s.title}: ${s.detail}`).join('. ')}. Lanes: ${[...new Set(lanes)].join(', ')}. ${trip}. ${loop}.`;
+  return figure(H, label, t, wide, narrow);
 }
 
 // ---------------------------------------------------------------------------
-// Pipeline as a gated circuit
+// Languages: share of source lines
 // ---------------------------------------------------------------------------
-
-const ICONS = {
-  PLAN: 'M-9 -12h18a2 2 0 0 1 2 2v20a2 2 0 0 1 -2 2h-18a2 2 0 0 1 -2 -2v-20a2 2 0 0 1 2 -2zM-5 -4h10M-5 1h10M-5 6h5',
-  BUILD: 'M-6 -8l-8 8l8 8M6 -8l8 8l-8 8M3 -12l-6 24',
-  VERIFY: 'M0 -13l11 5v10c0 6 -5 10 -11 12c-6 -2 -11 -6 -11 -12v-10zM-5 1l4 4l7 -9',
-  SHIP: 'M0 9v-19M-7 -3l7 -7l7 7M-11 14h22',
-};
-
-export function pipelineSvg(d, act, t) {
-  // Drawn top to bottom so each gate's description gets the full width on a phone.
-  const W = FULL_W, mx = 28, steps = d.pipeline, gs = 52, gx = mx + gs / 2, tx = mx + gs + 22;
-  const colors = [t.pc, t.pb, t.pa, t.ok];
-  const wrapped = steps.map((p) => wrapLines(p.detail, 36));
-  const tops = [];
-  let y = 54;
-  for (const w of wrapped) { tops.push(y); y += Math.max(gs, 28 + w.length * 19) + 24; }
-  const H = y;
-  const cys = tops.map((t0) => t0 + gs / 2);
-  const trace = `M${gx} ${cys[0]}V${cys[cys.length - 1]}`;
-  let s = txt(mx, 30, 'How a change ships', { fs: 15, weight: 600, fill: t.muted });
-  s += `\n  <path d="${trace}" stroke="${t.line}" stroke-width="3" fill="none"/>
-  <path class="flow" pathLength="100" d="${trace}" stroke="${t.ok}" stroke-width="4" fill="none" style="animation-duration:6s"/>`;
-  steps.forEach((p, i) => {
-    const col = colors[i % colors.length], x = mx, y0 = tops[i], cy = cys[i];
-    const delay = (i * 1.5).toFixed(1);
-    const icon = ICONS[String(p.phase).toUpperCase()] || 'M0 -12l12 12l-12 12l-12 -12z';
-    s += `\n  <g>
-  <rect x="${x}" y="${y0}" width="${gs}" height="${gs}" rx="13" fill="${t.bg}"/>
-  <rect class="gatefill" x="${x}" y="${y0}" width="${gs}" height="${gs}" rx="13" fill="${col}" fill-opacity="0" style="animation-delay:${delay}s"/>
-  <rect class="gate" x="${x}" y="${y0}" width="${gs}" height="${gs}" rx="13" fill="none" stroke="${col}" stroke-width="2.5" stroke-opacity="0.85" style="animation-delay:${delay}s"/>
-  <g transform="translate(${gx} ${cy})"><path d="${icon}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-  ${txt(tx, y0 + 18, `${String(i + 1).padStart(2, '0')}  ${String(p.phase)}`, { fs: 17, weight: 700, ls: 1, fill: t.text })}`;
-    wrapped[i].forEach((ln, li) => { s += `\n  ${txt(tx, y0 + 42 + li * 19, ln, { fs: 14, fill: t.muted })}`; });
-    s += '\n  </g>';
-  });
-  const label = `Delivery pipeline drawn as a circuit with four gates: ${steps.map((p) => `${p.phase}: ${p.detail}`).join('. ')}.`;
-  return doc(W, H, s, label, t);
-}
-
-// ---------------------------------------------------------------------------
-// Language mix donut (half width)
-// ---------------------------------------------------------------------------
-
-export const HALF_W = 380;
 
 export function languagesSvg(d, act, t) {
-  const langs = d.metrics.languages;
+  const langs = d.metrics.languages, H = 124;
   const total = langs.reduce((n, l) => n + l.lines, 0);
-  const W = HALF_W, H = 420, cx = W / 2, cy = 188, rad = 90, sw = 30, gap = 0.7;
-  const col = (i, name) => (name === 'Other' ? t.series[t.series.length - 1] : t.series[i % (t.series.length - 1)]);
-  let s = txt(24, 30, 'Language mix', { fs: 14, fill: t.muted });
-  s += `\n  <circle class="spin" cx="${cx}" cy="${cy}" r="${rad + 26}" fill="none" stroke="${t.line}" stroke-dasharray="2 9" style="transform-origin:${cx}px ${cy}px"/>`;
-  s += `\n  <circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="${t.panel}" stroke-width="${sw}"/>`;
-  let acc = 0;
-  langs.forEach((l, i) => {
-    const p = (l.lines / total) * 100;
-    const len = Math.max(0.5, p - gap);
-    s += `\n  <circle class="gauge" cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="${col(i, l.name)}" stroke-width="${sw}" pathLength="100" stroke-dasharray="${len.toFixed(2)} ${(100 - len).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"/>`;
-    acc += p;
-  });
-  s += `\n  ${txt(cx, cy + 4, fmtBig(total), { fs: 30, weight: 700, mono: true, anchor: 'middle', fill: t.text })}`;
-  s += `\n  ${txt(cx, cy + 26, 'lines of source', { fs: 12, anchor: 'middle', fill: t.muted })}`;
-  const colW = (W - 48) / 2;
-  langs.forEach((l, i) => {
-    const x = 24 + (i % 2) * colW, y = 336 + Math.floor(i / 2) * 24;
-    const pct = `${((l.lines / total) * 100).toFixed(1)}%`;
-    s += `\n  <rect x="${x}" y="${y - 11}" width="12" height="12" rx="3" fill="${col(i, l.name)}"/>${txt(x + 19, y, l.name, { fs: 13, fill: t.text })}${txt(x + colW - 12, y, pct, { fs: 13, mono: true, anchor: 'end', fill: t.muted })}`;
-  });
-  const label = `Language mix across ${fmtBig(total)} lines of tracked source: ${langs.map((l) => `${l.name} ${((l.lines / total) * 100).toFixed(1)}%`).join(', ')}.`;
-  return doc(W, H, s, label, t);
-}
-
-// ---------------------------------------------------------------------------
-// Cadence dial: concentric rings of 90-day commits (half width)
-// ---------------------------------------------------------------------------
-
-export function cadenceSvg(d, act, t) {
-  const rows = (act?.repos || []).filter((x) => x.name !== 'this profile' && x.recent != null)
-    .sort((x, y) => y.recent - x.recent);
-  const W = HALF_W, cx = HALF_W / 2, step = 13, inner = 34, sw = 8, sweep = 75;
-  const rout = inner + step * (rows.length - 1), cy = 62 + rout + 6, H = Math.round(cy + rout + sw / 2 + 24);
-  const max = Math.max(...rows.map((x) => x.recent), 1);
-  const total = rows.reduce((n, x) => n + x.recent, 0);
-  let s = txt(24, 30, 'Cadence: 90-day commits', { fs: 14, fill: t.muted });
-  rows.forEach((row, k) => {
-    const R = rout - step * k;
-    const color = [t.pc, t.pb, t.pa][k % 3];
-    const len = Math.max(1.5, (row.recent / max) * sweep);
-    s += `\n  <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${t.line}" stroke-width="${sw}" pathLength="100" stroke-dasharray="${sweep} 100" stroke-linecap="round" transform="rotate(-90 ${cx} ${cy})"/>`;
-    s += `\n  <circle class="gauge" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${color}" stroke-width="${sw}" pathLength="100" stroke-dasharray="${len.toFixed(2)} 100" stroke-linecap="round" transform="rotate(-90 ${cx} ${cy})"/>`;
-    s += `\n  ${txt(cx - 10, cy - R + 4, `${row.name}  ${num(row.recent)}`, { fs: 11.5, anchor: 'end', fill: isFresh(row, act) ? t.text : t.muted })}`;
-  });
-  s += `\n  ${txt(cx, cy, fmtBig(total), { fs: 18, weight: 700, mono: true, anchor: 'middle', fill: t.text })}`;
-  s += `\n  ${txt(cx, cy + 15, 'commits', { fs: 11.5, anchor: 'middle', fill: t.muted })}`;
-  if (act?.asOf) s += `\n  ${txt(W - 24, 30, `as of ${fmtDate(act.asOf)}`, { fs: 12, anchor: 'end', fill: t.muted })}`;
-  const label = `Cadence dial of commits over the trailing 90 days, as of ${act?.asOf}: ${rows.map((x) => `${x.name} ${x.recent}`).join('; ')}. ${num(total)} in total.`;
-  return doc(W, H, s, label, t);
-}
-
-// ---------------------------------------------------------------------------
-// Commits by repository
-// ---------------------------------------------------------------------------
-
-export function commitsSvg(d, act, t) {
-  // Ranked bars: every repository keeps a readable label at phone width, unlike treemap cells.
-  const m = d.metrics;
-  const W = FULL_W, mx = 24, top = 70, rowH = 38, barH = 9;
-  const items = m.commitsByRepo.map((r) => ({ label: r.label, value: r.commits })).sort((a, b) => b.value - a.value);
-  const max = Math.max(...items.map((i) => i.value), 1);
-  let s = txt(mx, 30, 'Commits by repository', { fs: 15, weight: 600, fill: t.muted });
-  s += txt(W - mx, 30, `${fmtBig(m.commits)} measured`, { fs: 13, anchor: 'end', fill: t.muted });
-  s += txt(mx, 50, 'Bar length is share of the largest', { fs: 13, fill: t.muted });
-  items.forEach((it, i) => {
-    const other = /^other/i.test(it.label);
-    const color = other ? t.series[t.series.length - 1] : t.series[i % (t.series.length - 1)];
-    const y = top + i * rowH, bw = Math.max(4, ((W - 2 * mx) * it.value) / max);
-    s += `\n  ${txt(mx, y + 14, it.label, { fs: 14, weight: 600, fill: other ? t.muted : t.text })}${txt(W - mx, y + 14, num(it.value), { fs: 14, mono: true, anchor: 'end', fill: t.muted })}`;
-    s += `\n  <rect x="${mx}" y="${y + 21}" width="${W - 2 * mx}" height="${barH}" rx="4.5" fill="${t.panel2}"/>`;
-    s += `<rect class="gauge" x="${mx}" y="${y + 21}" width="${r1(bw)}" height="${barH}" rx="4.5" fill="${color}" fill-opacity="${other ? 0.6 : 0.9}"/>`;
-  });
-  const H = top + items.length * rowH + 16;
-  s += `\n  <rect class="scan" x="${mx - 6}" y="${top}" width="2" height="${items.length * rowH - 8}" fill="${t.pb}" opacity="0.35" style="--span:${W - 2 * mx + 12}px"/>`;
-  const label = `Commits by repository, ${fmtBig(m.commits)} measured in total: ${items.map((i) => `${i.label} ${num(i.value)}`).join('; ')}.`;
-  return doc(W, H, s, label, t);
+  const share = (l) => `${((l.lines / total) * 100).toFixed(l.lines / total < 0.1 ? 1 : 0)}%`;
+  const draw = (W, cols, top, rowH) => langs.map((l, i) => {
+    const gap = 16, w = (W - gap * (cols - 1)) / cols;
+    const x = (i % cols) * (w + gap), y = top + Math.floor(i / cols) * rowH;
+    return txt(x, y, l.name, { fs: 13, fill: t.text }) + txt(x + w, y, share(l), { fs: 13, anchor: 'end', fill: t.muted })
+      + `<rect x="${r1(x)}" y="${y + 9}" width="${r1(w)}" height="4" rx="2" fill="${t.heat[0]}"/><rect x="${r1(x)}" y="${y + 9}" width="${r1(Math.max(3, (w * l.lines) / total))}" height="4" rx="2" fill="${t.hot}"/>`;
+  }).join('\n  ');
+  if (!total) {
+    const none = (y) => txt(0, y, 'Source lines: Unknown', { fs: 13, fill: t.muted });
+    return figure(H, 'Languages by share of source lines. Unknown: no source was readable at the last refresh.', t, none(66), none(66));
+  }
+  const label = `Languages by share of ${fmtBig(total)} lines of source: ${langs.map((l) => `${l.name} ${share(l)}`).join(', ')}.`;
+  return figure(H, label, t, draw(WIDE_W, 3, 42, 44), draw(NARROW_W, 2, 30, 34));
 }

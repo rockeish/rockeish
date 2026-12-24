@@ -13,6 +13,7 @@ import {
   countCheckouts,
   groupLanguages,
   localStats,
+  weeklyBuckets,
   publicVersion,
   repositoryRoot,
   sourceLanguage,
@@ -94,6 +95,7 @@ test('localStats reads release metadata from origin/main, not an older checked-o
     const stats = localStats('demo', 'package.json', reposRoot);
     assert.equal(stats.version, 'v3.16.9');
     assert.equal(stats.recent, 2);
+    assert.deepEqual(stats.weekly, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]);
   } finally {
     rmSync(reposRoot, { recursive: true, force: true });
   }
@@ -135,6 +137,7 @@ test('apiStats sums the last 13 weeks when stats are ready (200)', async () => {
     const stats = await apiStats('demo', 'package.json', { retryDelayMs: 0 });
     // last 13 of totals 1..20 -> 8..20 = 182
     assert.equal(stats.recent, 182);
+    assert.deepEqual(stats.weekly, [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
     assert.equal(stats.version, null);
   } finally {
     global.fetch = original;
@@ -246,4 +249,16 @@ test('countCheckouts counts real clones and ignores linked worktrees', () => {
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test('weeklyBuckets places every commit once, newest last', () => {
+  const now = 1_000_000_000, day = 86400;
+  const weeks = weeklyBuckets([now, now - 6.9 * day, now - 7 * day, now - 89 * day, now - 90 * day, now + 60], now);
+  assert.deepEqual(weeks, [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3], 'a clock slightly ahead still counts as this week');
+  assert.equal(weeklyBuckets([now - 91 * day], now)[0], 1, 'the edge of the window stays in the oldest week');
+});
+
+test('a shallow checkout is never the source when it is all there is', () => {
+  assert.equal(chooseSource({ hasLocalCheckout: true, hasToken: true, shallow: true }), 'api');
+  assert.equal(chooseSource({ hasLocalCheckout: true, hasToken: false, shallow: true }), 'none');
 });

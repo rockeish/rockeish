@@ -4,8 +4,8 @@
  *
  * Collects public-safe "recently shipped" activity for the showcase and writes
  * data/activity.json. PUBLIC-SAFE ONLY: repo display name, latest version tag,
- * last-shipped date, and a recent-commit count — never commit messages, diffs,
- * or any private detail.
+ * last-shipped date, and commit counts (90 days, and per week) — never commit
+ * messages, diffs, or any private detail.
  *
  * Two modes, chosen PER TARGET and local-first:
  *   - Local: reads the sibling git checkout under ~/repos. Exact, immediate,
@@ -67,9 +67,10 @@ const targets = [
  * `/stats/commit_activity` answers 202 on a cold cache and leaves `recent`
  * null. The public "Commits · 90d" column and the velocity chart had been
  * empty ever since. Git on disk answers exactly, immediately, and for free.
+ * The one exception is a shallow checkout, which cannot answer at all.
  */
-export function chooseSource({ hasLocalCheckout, hasToken }) {
-  if (hasLocalCheckout) return 'local';
+export function chooseSource({ hasLocalCheckout, hasToken, shallow = false }) {
+  if (hasLocalCheckout && !shallow) return 'local';
   return hasToken ? 'api' : 'none';
 }
 
@@ -234,6 +235,9 @@ export function chooseVersion(tagVersion, packageVersion) {
   return tagVersion || packageVersion || null;
 }
 
+/** A product counts as live when its reviewed status says so and a repository stands behind it. */
+export const isLiveApp = (project) => /\blive\b/i.test(project.status || '') && Boolean(project.repo);
+
 /**
  * The headline figures the hero renders, COMPUTED rather than typed.
  *
@@ -263,6 +267,10 @@ function computeMetrics(projects, asOf, inventory) {
     let commit;
     try {
       if (realpathSync(base).split('/').includes('ai-runtime')) continue;
+      if (isShallow(base)) {
+        console.warn(`collect-activity: ${member.dir} is a shallow checkout; leaving it out of the totals (fix: git fetch --unshallow)`);
+        continue;
+      }
       commit = execFileSync('git', ['-C', base, 'rev-parse', '--verify', `${localRef(base)}^{commit}`], {
         encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
       }).trim();
@@ -298,9 +306,7 @@ function computeMetrics(projects, asOf, inventory) {
   // Requires `repo`, not `localRepo`: the hub site is a production web property
   // but it is not an app, and it only has a local checkout. Counting it would
   // inflate the headline, and a public profile must never overstate.
-  const appsInProduction = projects.filter(
-    (project) => /\blive\b/i.test(project.status || '') && project.repo,
-  ).length;
+  const appsInProduction = projects.filter(isLiveApp).length;
 
   return {
     asOf,
@@ -333,6 +339,39 @@ export function countCheckouts(reposRoot = REPOS_ROOT) {
   }
 }
 
+export const WEEKS = 13;
+
+/**
+ * Commits per week over the published 90-day window, oldest first.
+ *
+ * Every commit the window contains lands in exactly one bucket, so the weekly
+ * series always adds up to the 90-day count beside it. Buckets are seven days
+ * wide counted back from now, which leaves the oldest one six days wide.
+ */
+export function weeklyBuckets(commitTimes, now) {
+  const weeks = Array(WEEKS).fill(0);
+  for (const time of commitTimes) {
+    const age = Math.floor((now - time) / (7 * 86400));
+    weeks[WEEKS - 1 - Math.min(WEEKS - 1, Math.max(0, age))] += 1;
+  }
+  return weeks;
+}
+
+/**
+ * A shallow clone holds only the newest commits, so counting it publishes a
+ * number that is too low and looks normal. Observed live: one product dropped
+ * from 595 commits in 90 days to 7 overnight when its checkout became shallow.
+ */
+export function isShallow(base) {
+  try {
+    return execFileSync('git', ['-C', base, 'rev-parse', '--is-shallow-repository'], {
+      encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim() === 'true';
+  } catch {
+    return false; // not a checkout; the caller already treats that as unreachable
+  }
+}
+
 /** The ref to count from in a checkout, resolved against what actually exists. */
 function localRef(base) {
   const present = [];
@@ -348,13 +387,15 @@ function localRef(base) {
   return chooseRef(present);
 }
 
-export function localStats(repo, packagePath = 'package.json', reposRoot = REPOS_ROOT) {
+export function localStats(repo, packagePath = 'package.json', reposRoot = REPOS_ROOT, now = Date.now() / 1000) {
   const base = join(reposRoot, repo);
   const git = (args) => execFileSync('git', ['-C', base, ...args], { encoding: 'utf8' }).trim();
   try {
     const ref = localRef(base);
     const lastShipped = git(['log', '-1', '--format=%cs', ref]);
-    const recent = git(['log', '--since=90 days ago', '--oneline', ref]).split('\n').filter(Boolean).length;
+    const times = git(['log', '--since=90 days ago', '--format=%ct', ref]).split('\n').filter(Boolean).map(Number);
+    const recent = times.length;
+    const weekly = weeklyBuckets(times, now);
     let tagVersion = null;
     let packageVersion = null;
     // An untagged repo makes `describe` fail loudly on stderr every run; that
@@ -378,7 +419,7 @@ export function localStats(repo, packagePath = 'package.json', reposRoot = REPOS
       if (packageData.version) packageVersion = `v${packageData.version}`;
     } catch { /* package metadata is optional */ }
     const version = publicVersion(chooseVersion(tagVersion, packageVersion));
-    return { lastShipped, recent, version };
+    return { lastShipped, recent, version, weekly };
   } catch {
     return null;
   }
@@ -406,6 +447,7 @@ export async function apiStats(repo, packagePath = 'package.json', { retries = 3
   } catch { /* package metadata is optional */ }
   const version = publicVersion(chooseVersion(tagVersion, packageVersion));
   let recent = null;
+  let weekly = null;
   // GitHub stats endpoints return 202 with an EMPTY body while computing on a
   // cold cache, then 200 once the cache is warm. Asking once and giving up left
   // the whole 90-day column empty, so retry a bounded number of times — but
@@ -420,30 +462,38 @@ export async function apiStats(repo, packagePath = 'package.json', { retries = 3
     try {
       const weeks = await s.json();
       if (Array.isArray(weeks) && weeks.length) {
-        recent = weeks.slice(-13).reduce((n, w) => n + (w.total || 0), 0);
+        const totals = weeks.slice(-WEEKS).map((w) => w.total || 0);
+        weekly = [...Array(WEEKS - totals.length).fill(0), ...totals];
+        recent = totals.reduce((n, total) => n + total, 0);
       }
     } catch { /* stats not ready yet */ }
   }
-  return lastShipped ? { lastShipped, recent, version } : null;
+  return lastShipped ? { lastShipped, recent, version, weekly } : null;
 }
 
 async function main() {
   const inventory = repositoryInventory();
   requireCheckoutRoot();
   const out = [];
+  const weekly = {};
   for (const target of targets) {
     // Isolate per-target failures: a transient API error on one repo must not
     // abort the whole refresh — skip that target and keep going.
     try {
+      const base = join(REPOS_ROOT, target.localRepo);
       const source = chooseSource({
-        hasLocalCheckout: existsSync(join(REPOS_ROOT, target.localRepo, '.git')),
+        hasLocalCheckout: existsSync(join(base, '.git')),
         hasToken: Boolean(token),
+        shallow: isShallow(base),
       });
       if (source === 'none') continue;
       const stats = source === 'local'
         ? localStats(target.localRepo, target.packagePath)
         : await apiStats(target.repo, target.packagePath);
-      if (stats && stats.lastShipped) out.push({ name: target.name, ...stats });
+      if (!stats?.lastShipped) continue;
+      const { weekly: weeks, ...row } = stats;
+      out.push({ name: target.name, ...row });
+      if (weeks) weekly[target.name] = weeks;
     } catch (err) {
       console.warn(`collect-activity: skipping ${target.repo} — ${err?.message || err}`);
     }
@@ -457,6 +507,7 @@ async function main() {
   const asOf = out.reduce((max, r) => (r.lastShipped > max ? r.lastShipped : max), '0000-00-00');
   const metrics = computeMetrics(data.projects, asOf, inventory);
   if (!metrics) throw new Error('Project metrics unavailable; refusing profile refresh');
+  metrics.weekly = weekly;
   const payload = { asOf, window: '90d', repoCount: inventory.receipt, repos: out, metrics };
   writeFileSync(join(ROOT, 'data', 'activity.json'), JSON.stringify(payload, null, 2) + '\n');
   console.log(

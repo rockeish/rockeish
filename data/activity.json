@@ -18,6 +18,18 @@
   },
   "repos": [
     {
+      "name": "Grid Lab",
+      "lastShipped": "2026-12-23",
+      "recent": 1109,
+      "version": "v2.0.0"
+    },
+    {
+      "name": "ReliefFlow",
+      "lastShipped": "2026-12-23",
+      "recent": 744,
+      "version": "v2.1.1"
+    },
+    {
       "name": "EngiByte",
       "lastShipped": "2026-12-23",
       "recent": 670,
@@ -72,12 +84,6 @@
       "version": "v1.2.3"
     },
     {
-      "name": "ReliefFlow",
-      "lastShipped": "2026-12-23",
-      "recent": 115,
-      "version": "v2.1.1"
-    },
-    {
       "name": "this profile",
       "lastShipped": "2026-12-22",
       "recent": 98,
@@ -86,11 +92,11 @@
   ],
   "metrics": {
     "asOf": "2026-12-24",
-    "commits": 17325,
+    "commits": 17970,
     "commitsByRepo": [
       {
         "label": "Other repositories",
-        "commits": 6829
+        "commits": 5720
       },
       {
         "label": "ParentPod",
@@ -109,6 +115,10 @@
         "commits": 1260
       },
       {
+        "label": "Grid Lab",
+        "commits": 1109
+      },
+      {
         "label": "EngiByte",
         "commits": 840
       },
@@ -121,15 +131,15 @@
         "commits": 781
       },
       {
-        "label": "Bid Spotter",
-        "commits": 272
+        "label": "ReliefFlow",
+        "commits": 760
       },
       {
-        "label": "ReliefFlow",
-        "commits": 115
+        "label": "Bid Spotter",
+        "commits": 272
       }
     ],
-    "appsInProduction": 9,
+    "appsInProduction": 10,
     "repos": 24,
     "historyCoverage": {
       "scope": "owned non-archived repositories",
@@ -166,6 +176,173 @@
         "name": "Other",
         "lines": 39067
       }
-    ]
+    ],
+    "weekly": {
+      "Grid Lab": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        68,
+        35,
+        15,
+        30,
+        39,
+        114,
+        57,
+        751
+      ],
+      "EngiByte": [
+        6,
+        19,
+        21,
+        17,
+        18,
+        168,
+        13,
+        14,
+        39,
+        125,
+        110,
+        65,
+        55
+      ],
+      "Compliance OS": [
+        39,
+        40,
+        12,
+        11,
+        29,
+        19,
+        6,
+        4,
+        1,
+        24,
+        10,
+        7,
+        15
+      ],
+      "ParentPod": [
+        72,
+        24,
+        19,
+        13,
+        14,
+        16,
+        5,
+        24,
+        23,
+        26,
+        20,
+        23,
+        59
+      ],
+      "Longevity": [
+        13,
+        38,
+        9,
+        24,
+        20,
+        42,
+        30,
+        13,
+        64,
+        50,
+        24,
+        46,
+        94
+      ],
+      "JaLingo": [
+        43,
+        44,
+        13,
+        38,
+        89,
+        53,
+        24,
+        9,
+        52,
+        88,
+        50,
+        72,
+        43
+      ],
+      "ReliefFlow": [
+        22,
+        19,
+        18,
+        38,
+        16,
+        28,
+        62,
+        59,
+        129,
+        50,
+        110,
+        127,
+        66
+      ],
+      "TheLoop": [
+        5,
+        16,
+        23,
+        16,
+        7,
+        20,
+        7,
+        3,
+        9,
+        30,
+        22,
+        11,
+        7
+      ],
+      "RealInvestorX": [
+        73,
+        30,
+        37,
+        28,
+        29,
+        31,
+        7,
+        20,
+        55,
+        53,
+        64,
+        69,
+        64
+      ],
+      "Bid Spotter": [
+        6,
+        18,
+        6,
+        4,
+        7,
+        17,
+        7,
+        3,
+        9,
+        28,
+        22,
+        21,
+        37
+      ],
+      "Apex": [
+        11,
+        26,
+        22,
+        5,
+        8,
+        14,
+        15,
+        9,
+        40,
+        43,
+        25,
+        48,
+        47
+      ]
+    }
   }
 }

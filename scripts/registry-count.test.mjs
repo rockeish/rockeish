@@ -165,7 +165,8 @@ test('unreadable authored source remains Unknown instead of a declared or zero t
   assert.equal(activity.metrics.historyCoverage.sourceMeasured, 0);
   assert.equal(activity.metrics.linesOfSource, null);
   assert.equal(f.run('generate-showcase.mjs').status, 0);
-  assert.match(readFileSync(join(f.dir, 'assets/hero.light.svg'), 'utf8'), /Unknown/);
+  assert.match(readFileSync(join(f.dir, 'assets/languages.light.svg'), 'utf8'), /Unknown/);
+  assert.match(readFileSync(join(f.dir, 'README.md'), 'utf8'), /Unknown source lines/);
 });
 
 test('history coverage cannot silently claim a different inventory denominator', (t) => {
