@@ -1,178 +1,195 @@
-By day, I lead reliability-compliance work in the energy sector.
+By day, I lead reliability-compliance work in the energy sector. On my own, I build and run 10 live products with AI agents that work behind review and test gates.
 
-- <a href="https://gridlab.beyondvolatility.com/grid-lab/">Explore Grid Lab in 3D</a>
-- <a href="https://reliefflow.beyondvolatility.com/stretches/desk">Explore a ReliefFlow desk break</a>
+**Try one:** <a href="https://gridlab.beyondvolatility.com/grid-lab/">Grid Lab in 3D</a> · <a href="https://engibyte-power-triangle.rockeish.chatgpt.site/">Move a power triangle</a> · <a href="https://reliefflow.beyondvolatility.com/stretches/desk">Take a desk break</a> · <a href="https://jalingo.beyondvolatility.com/press">Watch JaLingo</a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero.dark.svg">
-  <img src="assets/hero.light.svg" alt="Rock, Reliability &amp; systems engineer · full-stack builder. 24 repositories, 17.3K commits, 2.5M source lines, 9 live apps, 1 engineer. Snapshot 2026-12-24." width="100%">
+  <img src="assets/hero.light.svg" alt="Rock, P.E. Energy reliability and compliance lead. Full-stack builder, web to mobile. 10 live products, 5,397 commits in 90 days, 17,970 commits all time, 2.5M source lines, 24 repositories, 1 engineer. As of 2026-12-24. Drawn as a transmission line feeding a city of 11 streets, one per product, with a tower for each week that had commits." width="100%" height="652">
 </picture>
 
 <p align="center">
-  <a href="#what-i-build">What I build</a>
-  &nbsp;·&nbsp;
-  <a href="#the-portfolio">Portfolio</a>
-  &nbsp;·&nbsp;
-  <a href="#how-i-ship">How I ship</a>
-  &nbsp;·&nbsp;
-  <a href="#by-the-numbers">By the numbers</a>
-  &nbsp;·&nbsp;
-  <a href="#selected-work">Selected work</a>
-  &nbsp;·&nbsp;
-  <a href="#engineering-practices">Practices</a>
-  &nbsp;·&nbsp;
-  <a href="#connect">Connect</a>
+  <a href="#portfolio">Portfolio</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#how-i-ship-with-ai">How I ship with AI</a> ·
+  <a href="#flagships">Flagships</a> ·
+  <a href="#more-products">More products</a> ·
+  <a href="#stack-and-practices">Stack and practices</a> ·
+  <a href="https://www.linkedin.com/in/rockeish-mckenzie-p-e-8b83212a/">LinkedIn</a>
 </p>
 
-## What I build
+## Portfolio
 
-- **EngiByte** · [Move the power triangle](https://engibyte-power-triangle.rockeish.chatgpt.site/) or [print the worksheet](https://engibyte-power-triangle.rockeish.chatgpt.site/EngiByte-worksheet.pdf). What happens to power factor as reactive power falls? AI-checked practice, pending licensed professional review.
-- **JaLingo** · [Play on iPhone](https://apps.apple.com/us/app/jalingo/id6809227114) or [watch the 22-second preview](https://jalingo.beyondvolatility.com/press). Choose a reply on a Kingston street before revealing the English meaning. The Patwa awaits speaker review. Some voices are synthetic.
-
-## The portfolio
-
-24 repositories, one system: a shared hub for distribution, a portfolio of products, two back ends, and native + web delivery connected by common release controls. 10 of 10 products shipped in the last two weeks and are drawn energized.
+All 11 products shipped in the last 14 days.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/grid.dark.svg">
-  <img src="assets/grid.light.svg" alt="Single-line diagram of the portfolio. A delivery bus is fed by Beyond Volatility, Firebase / Firestore, Supabase + pgvector, Vercel, Firebase Hosting, App Store · Google Play, and feeds 10 products. 10 of 10 shipped in the last 14 days and are drawn energized: ParentPod, Longevity, RealInvestorX, Apex, Compliance OS, Bid Spotter, EngiByte, JaLingo, ReliefFlow, TheLoop." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/board.dark.svg">
+  <img src="assets/board.light.svg" alt="Single-line diagram of the portfolio, with a curve of commits per week for each product over the 90 days to 2026-12-24. 5,397 commits across 11 products. The latest week was the busiest, with 1,238. Energy &amp; engineering: Grid Lab 1,109, EngiByte 670, Compliance OS 217. Consumer: ReliefFlow 744, JaLingo 618, Longevity 467, ParentPod 338, TheLoop 176. Data &amp; analysis: RealInvestorX 560, Apex 313, Bid Spotter 185. 11 of 11 shipped in the last 14 days." width="100%" height="836">
 </picture>
+
+<details>
+<summary>Exact numbers</summary>
+
+| Product | Version | Shipped | 90 days | All time |
+|---|---|---|--:|--:|
+| **Grid Lab** | `v2.0.0` | Dec 23 | 1,109 | 1,109 |
+| **EngiByte** | `v1.3.9` | Dec 23 | 670 | 840 |
+| **Compliance OS** | `v3.43.13` | Dec 20 | 217 | – |
+| **ReliefFlow** | `v2.1.1` | Dec 23 | 744 | 760 |
+| **JaLingo** | `v1.1.0` | Dec 24 | 618 | 781 |
+| **Longevity** | `v2.0.307` | Dec 23 | 467 | 1,624 |
+| **ParentPod** | `v2.62.521` | Dec 23 | 338 | 3,006 |
+| **TheLoop** | `v1.2.3` | Dec 19 | 176 | 834 |
+| **RealInvestorX** | `v5.54.59` | Dec 23 | 560 | 1,764 |
+| **Apex** | `v1.0.3` | Dec 23 | 313 | 1,260 |
+| **Bid Spotter** | `v2.1.0` | Dec 23 | 185 | 272 |
+
+<sub>All time: 17,970 commits and 2.5M source lines. Commits cover 23 of 24 repositories; source lines cover 23 of 24. A dash means no separate total. Nothing is estimated.</sub>
+
+</details>
+
+## Architecture
+
+11 products on 2 back ends (Firebase and Supabase), 4 on the App Store and 7 on Google Play. They share one set of release controls.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/tiles.dark.svg">
-  <img src="assets/tiles.light.svg" alt="Product meters. ParentPod v2.62.521, last shipped 2026-12-23, 338 commits in 90 days; Longevity v2.0.307, last shipped 2026-12-23, 467 commits in 90 days; RealInvestorX v5.54.59, last shipped 2026-12-23, 560 commits in 90 days; Apex v1.0.3, last shipped 2026-12-23, 313 commits in 90 days; Compliance OS v3.43.13, last shipped 2026-12-20, 217 commits in 90 days; Bid Spotter v2.1.0, last shipped 2026-12-23, 185 commits in 90 days; EngiByte v1.3.9, last shipped 2026-12-23, 670 commits in 90 days; JaLingo v1.1.0, last shipped 2026-12-24, 618 commits in 90 days; ReliefFlow v2.1.1, last shipped 2026-12-23, 115 commits in 90 days; TheLoop v1.2.3, last shipped 2026-12-19, 176 commits in 90 days." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/map.dark.svg">
+  <img src="assets/map.light.svg" alt="Map of 11 products from back end to audience. Firebase runs Grid Lab, EngiByte, Compliance OS, ParentPod, Longevity, JaLingo, ReliefFlow, TheLoop, Bid Spotter. Supabase runs RealInvestorX, Apex. Web: all 11. Google Play: EngiByte, ParentPod, Longevity, JaLingo, ReliefFlow, RealInvestorX, Apex. App Store: ParentPod, JaLingo, ReliefFlow, Apex." width="100%" height="472">
 </picture>
 
-## How I ship
+## How I ship with AI
+
+I run AI agents the way a grid runs protection: isolate, test, and energize only when every gate closes.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline.dark.svg">
-  <img src="assets/pipeline.light.svg" alt="Delivery pipeline drawn as a circuit with four gates: PLAN: Intent → a scoped change plan with acceptance criteria and explicit constraints. BUILD: Changes proceed in isolated worktrees with focused tests and reviewable diffs. VERIFY: Tests, typecheck, lint, security checks, and targeted adversarial review. SHIP: Version → deploy → health check → documentation and changelog update." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/system.dark.svg">
+  <img src="assets/system.light.svg" alt="How a change ships, drawn as a protection scheme. Intent: I set the goal and the limits. Plan: One lead session splits the work. Build: Several agents at once, each in its own git worktree. Review: Risky changes get a second read. Test: CI on the exact commit. Live: Checked where people use it. Lanes: Cloud model, own worktree, Local model, small tasks. Fail a gate, nothing ships: one lane is drawn stopped at the test gate. A repeat mistake becomes a test." width="100%" height="512">
 </picture>
 
-Shared standards and repository-specific release gates connect each change to tests, review, deployment verification, and documentation updates.
+- **Isolated work.** Each task gets its own branch and git worktree, so several agents build at once without editing the same files. Work in progress is capped.
+- **The right model.** Frontier cloud models plan, build and review. Models on my own hardware take small text tasks a script can check, never money, sign-in or security.
+- **Real gates.** Changes to money, sign-in, security rules or production data get a separate review of the actual diff. Nothing merges until CI passes on that exact commit.
+- **Done means live.** A change counts once it is deployed and checked where people use it.
+- **Some calls stay mine.** Spending, pricing, customer data and anything signed in my name.
+
+<details>
+<summary>Commands and shared standards</summary>
 
 | Command | What it does |
 |---|---|
-| `/ship` | release gate — version, build, test, deploy, verify, update docs |
+| `/ship` | release gate: version, build, test, deploy, verify, update docs |
 | `/git-sync` | rebase main and resolve mechanical conflicts with validation |
 | `/repo-audit` | security, dependency, dead-code, a11y & perf sweep |
 | `/new-app` | scaffold a repo with baseline standards, CI, security checks, and documentation |
 | `/brain-maintenance` | maintain the knowledge base and reconcile the task hub |
 | `/retro` | turn repeatable workflows into maintained tooling and checks |
 
-**Shared engineering standards:** `architecture` · `coding-standards` · `typescript` · `react` · `security` · `git-workflow` — maintained centrally and applied according to each repository's stack and risk profile.
+Every repository starts from the same written standards: `architecture`, `coding-standards`, `typescript`, `react`, `security`, `git-workflow`.
 
-## By the numbers
+</details>
 
-<sub>History snapshot dated Dec 24, 2026. Repository count covers all non-archived repositories owned on GitHub, including infrastructure. Count observed 2026-12-24T06:41:03.038Z. Commits cover 23 of 24 repositories; source lines cover 23 of 24. Unavailable history is outside these measured subtotals.</sub>
+## Flagships
 
-<p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/languages.dark.svg">
-  <img src="assets/languages.light.svg" alt="Language mix across 2.5M lines of tracked source: TypeScript 50.5%, JavaScript 27.7%, Python 14.9%, CSS 4.2%, PHP 1.1%, Other 1.6%." width="380">
-</picture></p>
+**[Grid Lab](https://gridlab.beyondvolatility.com/grid-lab/)**. Fault a transmission line in 3D and watch protection and generators respond.  
+<sub>React, TypeScript, Three.js, Vite, Firebase, Cloudflare</sub>
 
-<p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/cadence.dark.svg">
-  <img src="assets/cadence.light.svg" alt="Cadence dial of commits over the trailing 90 days, as of 2026-12-24: EngiByte 670; JaLingo 618; RealInvestorX 560; Longevity 467; ParentPod 338; Apex 313; Compliance OS 217; Bid Spotter 185; TheLoop 176; ReliefFlow 115. 3,659 in total." width="380">
-</picture></p>
+<details open>
+<summary>How it works</summary>
+
+**Simulation.** Power flow, faults and generator dynamics solve in the browser on the public 9-, 39- and 118-bus test cases. Fault a line or bus and watch the relays, governors, exciters and load shedding respond.
+
+**Standards.** Teaching models cover NERC PRC-029-2 ride-through, PRC-019-2 coordination and BAL-003-2 frequency response.
+
+**Evidence.** Results are checked against independent references: pandapower for power flow, SciPy for dynamics and a phase-domain fault solve. Values are labeled calculated, sourced or authored. It is for learning, not for operating a real system.
+
+</details>
+
+**[ParentPod](https://parentpodapp.com)**. A shared baby tracker for the whole care team.  
+<sub>TypeScript, React, Vite, Capacitor, Firebase · [App Store](https://apps.apple.com/app/parentpod/id6759841193) · [Google Play](https://play.google.com/store/apps/details?id=com.parentpod.app)</sub>
+
+<details>
+<summary>How it works</summary>
+
+**Problem.** Caring for a baby is a team sport, but the tools assume one logged-in parent.
+
+**Architecture.** One React and TypeScript codebase ships to iOS, Android and the web through Capacitor. Entries save on the device first, in SQLite on phones and IndexedDB on the web, then sync through Firestore.
+
+**Access.** Firestore rules enforce per-child access on the server and deny by default.
+
+**Release.** Stripe on the web and RevenueCat in the app stores resolve to one entitlement. A version gate blocks outdated apps.
+
+</details>
+
+**[JaLingo](https://jalingo.beyondvolatility.com)**. A story game set in Jamaica. Choose a reply in Patwa, then reveal the English meaning. The Patwa awaits review by Jamaican speakers. Some voices are synthetic.  
+<sub>Godot, C#, Next.js, Firebase · [App Store](https://apps.apple.com/us/app/jalingo/id6809227114) · [Google Play](https://play.google.com/store/apps/details?id=com.jalingo.app)</sub>
+
+<details>
+<summary>How it works</summary>
+
+**Problem.** Phrase drills teach words. They don't teach what to say back.
+
+**Architecture.** A Godot game in C#. Story and learning rules live in a C# library that runs and tests without the game engine.
+
+**Delivery.** Kingston is walkable and the island map covers all 14 parishes. Parish packs download separately and must pass a signature check before they load.
+
+</details>
+
+## More products
+
+### Energy & engineering
+
+- **[EngiByte](https://engibyte.beyondvolatility.com)**. Short engineering lessons with practice questions and worked answers. AI-checked practice, pending licensed professional review.  
+  <sub>TypeScript, React Native, Expo, Firebase · [Power triangle](https://engibyte-power-triangle.rockeish.chatgpt.site/) · [Worksheet](https://engibyte-power-triangle.rockeish.chatgpt.site/EngiByte-worksheet.pdf) · [Google Play](https://play.google.com/store/apps/details?id=com.engibyte.app)</sub>
+- **[Compliance OS](https://compliance.beyondvolatility.com/)** (parked). Maps NERC requirements to controls, evidence, gaps and review.  
+  <sub>TypeScript, React, Firebase</sub>
+
+### Consumer
+
+- **[Longevity](https://longevity.beyondvolatility.com/)**. See what your days are doing to your energy.  
+  <sub>TypeScript, Next.js, React, Capacitor, Firebase · [Google Play](https://play.google.com/store/apps/details?id=com.longevity.health)</sub>
+- **[ReliefFlow](https://reliefflow.beyondvolatility.com)**. Guided stretching that fits the minutes you have.  
+  <sub>TypeScript, Next.js, React, Firebase · [App Store](https://apps.apple.com/app/id6826588921) · [Google Play](https://play.google.com/store/apps/details?id=com.reliefflow.app)</sub>
+- **[TheLoop](https://theloop.beyondvolatility.com/)**. A private chronological feed for people you know.  
+  <sub>TypeScript, React, Vite, Firebase</sub>
+
+### Data & analysis
+
+- **[RealInvestorX](https://realinvestorx.beyondvolatility.com/)**. Real-estate deal review with explicit assumptions.  
+  <sub>TypeScript, React, Express, Turborepo, Supabase · [Google Play](https://play.google.com/store/apps/details?id=com.realinvestorx.app)</sub>
+- **[Bid Spotter](https://bidspotter.beyondvolatility.com)**. Government work you can answer, ranked daily.  
+  <sub>TypeScript, React, Vite, Firebase</sub>
+- **[Apex](https://apex.beyondvolatility.com/)**. Personal finance and retirement planning with Monte Carlo runs.  
+  <sub>TypeScript, React, Vite, Supabase · [App Store](https://apps.apple.com/app/id6837826100) · [Google Play](https://play.google.com/store/apps/details?id=com.beyondvolatility.apex)</sub>
+
+### Platform
+
+- **[Beyond Volatility](https://beyondvolatility.com)**. The hub that indexes every product, with free calculators.  
+  <sub>WordPress, PHP</sub>
+
+## Stack and practices
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/commits.dark.svg">
-  <img src="assets/commits.light.svg" alt="Commits by repository, 17.3K measured in total: Other repositories 6,829; ParentPod 3,006; RealInvestorX 1,764; Longevity 1,624; Apex 1,260; EngiByte 840; TheLoop 834; JaLingo 781; Bid Spotter 272; ReliefFlow 115." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/languages.dark.svg">
+  <img src="assets/languages.light.svg" alt="Languages by share of 2.5M lines of source: TypeScript 50%, JavaScript 28%, Python 15%, CSS 4.2%, PHP 1.1%, Other 1.6%." width="100%" height="212">
 </picture>
 
-## Selected work
+**Languages:** TypeScript, JavaScript, Python, PHP, C#, SQL, Bash  
+**Frontend:** React, Next.js, Vite, Tailwind CSS, Radix UI, Capacitor  
+**Backend:** Node.js, Express, Firebase, Supabase, PostgreSQL, pgvector  
+**Infra & delivery:** Vercel, Firebase Hosting, GitHub Actions, Turborepo, Cloudflare  
+**Quality & tooling:** Zod, Sentry, RevenueCat, Doppler, ESLint, Prettier
 
-- **[ParentPod](https://parentpodapp.com)** · `Live`  
-  A shared baby tracker for the whole care team.  
-  <sub>TypeScript · React · Vite · Capacitor · Firebase · [App Store ↗](https://apps.apple.com/app/parentpod/id6759841193) · [Play ↗](https://play.google.com/store/apps/details?id=com.parentpod.app)</sub>
-- **[Longevity](https://longevity.beyondvolatility.com/)** · `Live`  
-  See what your days are doing to your energy.  
-  <sub>TypeScript · Next.js · React · Capacitor · Firebase · [Live ↗](https://longevity.beyondvolatility.com/)</sub>
-- **[RealInvestorX](https://realinvestorx.beyondvolatility.com/)** · `Live`  
-  Real-estate deal review with explicit assumptions.  
-  <sub>TypeScript · React · Express · Turborepo · Supabase · [Live ↗](https://realinvestorx.beyondvolatility.com/)</sub>
-- **[Apex](https://apex.beyondvolatility.com/)** · `Live · personal tool`  
-  Personal-finance & FIRE planning.  
-  <sub>TypeScript · React · Vite · Supabase · [App Store ↗](https://apps.apple.com/app/id6837826100) · [Play ↗](https://play.google.com/store/apps/details?id=com.beyondvolatility.apex)</sub>
-- **[Compliance OS](https://compliance.beyondvolatility.com/)** · `Parked`  
-  Controls & audit-evidence platform.  
-  <sub>TypeScript · React · Firebase · [Live ↗](https://compliance.beyondvolatility.com/)</sub>
-- **[Bid Spotter](https://bidspotter.beyondvolatility.com)** · `Live`  
-  Government work you can answer, ranked daily.  
-  <sub>TypeScript · React · Vite · Firebase · [Live ↗](https://bidspotter.beyondvolatility.com)</sub>
-- **[EngiByte](https://engibyte.beyondvolatility.com)** · `Live · revived 2026-07-11`  
-  Scroll less. Know more.  
-  <sub>TypeScript · React Native · Expo · Firebase · [Live ↗](https://engibyte.beyondvolatility.com)</sub>
-- **[JaLingo](https://jalingo.beyondvolatility.com)** · `Live`  
-  What would you say next in Kingston?  
-  <sub>Godot · C# · Next.js · [App Store ↗](https://apps.apple.com/us/app/jalingo/id6809227114) · [Play ↗](https://play.google.com/store/apps/details?id=com.jalingo.app)</sub>
-- **[ReliefFlow](https://reliefflow.beyondvolatility.com)** · `Live`  
-  Your daily reset.  
-  <sub>TypeScript · Next.js · React · Firebase · [App Store ↗](https://apps.apple.com/app/id6826588921) · [Play ↗](https://play.google.com/store/apps/details?id=com.reliefflow.app)</sub>
-- **[TheLoop](https://theloop.beyondvolatility.com/)** · `Live · maintained`  
-  A private chronological feed for people you know.  
-  <sub>TypeScript · React · Vite · Firebase · [Live ↗](https://theloop.beyondvolatility.com/)</sub>
-- **[Beyond Volatility](https://beyondvolatility.com)** · `Live`  
-  The hub — the front door to the portfolio.  
-  <sub>WordPress · PHP · [Live ↗](https://beyondvolatility.com)</sub>
-
-<details>
-<summary><b>ParentPod — deep dive</b></summary>
-
-**Problem.** Caring for a baby is a team sport, but the tools assume one logged-in parent — state fragments across people and devices.
-
-**Architecture.** React + Vite in a Capacitor shell (one codebase → iOS, Android, Web). Firestore provides real-time multi-caregiver sync; security rules enforce role-scoped access server-side; RevenueCat handles cross-platform subscriptions.
-
-**Engineering.** Local-first activity capture reconciles through Firestore, with separate tested release paths for the web and native stores.
-
-</details>
-
-<details>
-<summary><b>Full stack &amp; tooling</b></summary>
-
-**Languages**  
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"> <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript"> <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP"> <img src="https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white" alt="SQL"> <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" alt="Bash">
-
-**Frontend**  
-<img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"> <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js"> <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite"> <img src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"> <img src="https://img.shields.io/badge/Radix%20UI-161618?style=flat-square&logo=radixui&logoColor=white" alt="Radix UI"> <img src="https://img.shields.io/badge/Capacitor-119EFF?style=flat-square&logo=capacitor&logoColor=white" alt="Capacitor">
-
-**Backend**  
-<img src="https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js"> <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express"> <img src="https://img.shields.io/badge/Firebase-DD2C00?style=flat-square&logo=firebase&logoColor=white" alt="Firebase"> <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase"> <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL"> <img src="https://img.shields.io/badge/pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="pgvector">
-
-**Infra & delivery**  
-<img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel"> <img src="https://img.shields.io/badge/Firebase%20Hosting-FFCA28?style=flat-square&logo=firebase&logoColor=black" alt="Firebase Hosting"> <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions"> <img src="https://img.shields.io/badge/Turborepo-EF4444?style=flat-square&logo=turborepo&logoColor=white" alt="Turborepo"> <img src="https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare">
-
-**Quality & tooling**  
-<img src="https://img.shields.io/badge/Zod-3E67B1?style=flat-square&logo=zod&logoColor=white" alt="Zod"> <img src="https://img.shields.io/badge/Sentry-362D59?style=flat-square&logo=sentry&logoColor=white" alt="Sentry"> <img src="https://img.shields.io/badge/RevenueCat-F25A5A?style=flat-square" alt="RevenueCat"> <img src="https://img.shields.io/badge/Doppler-3391FF?style=flat-square&logo=doppler&logoColor=white" alt="Doppler"> <img src="https://img.shields.io/badge/ESLint-4B32C3?style=flat-square&logo=eslint&logoColor=white" alt="ESLint"> <img src="https://img.shields.io/badge/Prettier-F7B93E?style=flat-square&logo=prettier&logoColor=black" alt="Prettier">
-
-</details>
-
-## Engineering practices
-
-- **Typed contracts and boundary validation** are required for new or changed external inputs.
-- **Test the behavior and the failure path** — a bugfix starts with a failing test that reproduces it.
-- **Secrets stay out of source control** — builds and deploys receive them through environment configuration or managed secret stores; only public client configuration ships.
-- **Authorization belongs server-side** — Firestore rules and Supabase RLS protect current privileged paths.
-- **One fast CI check per app** keeps builds cheap: a green build merges, then deploys through the release gate and is verified live.
-- **Conflicts are resolved before merge** — semantic conflicts stop for review and a new validation pass.
-- **Accessibility & cross-platform** — semantic markup, keyboard paths, and Capacitor guards for native builds.
+- **Validate at the edge.** New or changed external inputs get typed contracts.
+- **Reproduce first.** A bug fix starts with a failing test.
+- **Authorize on the server.** Firestore rules and Supabase row-level security protect privileged paths.
+- **Keep secrets out of git.** Builds and deploys read them from the environment or a managed store.
+- **Keep CI fast.** One quick check per app. Green merges, then deploys through the release gate.
+- **Resolve conflicts before merge.** Conflicts in meaning stop for review and a fresh test run.
+- **Build for everyone.** Semantic markup and keyboard paths, with platform guards for native builds.
 
 ## Connect
 
-<p align="center">
-  <a href="https://github.com/rockeish"><img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"></a>
-  <a href="https://www.linkedin.com/in/rockeish-mckenzie-p-e-8b83212a/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="https://beyondvolatility.com"><img src="https://img.shields.io/badge/Portfolio-0b1220?style=flat-square&logo=safari&logoColor=white" alt="Portfolio"></a>
-  <a href="https://parentpodapp.com"><img src="https://img.shields.io/badge/ParentPod-111111?style=flat-square&logo=appstore&logoColor=white" alt="ParentPod"></a>
-  <a href="https://www.instagram.com/parentpodapp/"><img src="https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram"></a>
-  <a href="https://www.tiktok.com/@parentpodapp"><img src="https://img.shields.io/badge/TikTok-000000?style=flat-square&logo=tiktok&logoColor=white" alt="TikTok"></a>
-  <a href="https://x.com/ParentingP0fn9"><img src="https://img.shields.io/badge/X-000000?style=flat-square&logo=x&logoColor=white" alt="X"></a>
-</p>
+**[LinkedIn](https://www.linkedin.com/in/rockeish-mckenzie-p-e-8b83212a/)** · **[beyondvolatility.com](https://beyondvolatility.com)** · ParentPod on [Instagram](https://www.instagram.com/parentpodapp/), [TikTok](https://www.tiktok.com/@parentpodapp), [X](https://x.com/ParentingP0fn9)
 
 ---
 
-Last updated: 2026-12-12
-
-<sub>App repositories are private — this work ships to production, not public forks. This entire page — copy, tables, and every animated SVG (light + dark) — is generated from data (<a href="data/projects.json">projects.json</a> + <a href="data/activity.json">activity.json</a>) by <a href="scripts/generate-showcase.mjs"><code>generate-showcase.mjs</code></a> and refreshed by a stamp-guarded local schedule. Short link to this page → <b><a href="https://github.com/rockeish">github.com/rockeish</a></b> · full portfolio → <b><a href="https://beyondvolatility.com">beyondvolatility.com</a></b>.</sub>
+<sub>Data as of Dec 24, 2026. App repositories are private. Every word, number and figure here is generated from <a href="data/projects.json">projects.json</a> and <a href="data/activity.json">activity.json</a> by <a href="scripts/generate-showcase.mjs">generate-showcase.mjs</a>, refreshed by a stamp-guarded local schedule.</sub>

@@ -1,26 +1,26 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { buildReadme, esc, fmtDate, mdCell, recentlyShipped, renderAll } from './generate-showcase.mjs';
+import { buildReadme, esc, fmtDate, mdCell, numbersTable, renderAll } from './generate-showcase.mjs';
 
 const projects = JSON.parse(readFileSync(new URL('../data/projects.json', import.meta.url), 'utf8'));
 const activity = JSON.parse(readFileSync(new URL('../data/activity.json', import.meta.url), 'utf8'));
 
-// A markdown table row must have exactly 3 cells (4 pipes) so the table renders.
+// A markdown table row must keep its five cells (six pipes) so the table renders.
 function pipeCount(line) {
   return (line.match(/(?<!\\)\|/g) || []).length; // count UNescaped pipes
 }
+const demoTable = (name, version) => numbersTable(
+  { projects: [{ name, repo: 'demo', category: 'One', status: 'Live' }], metrics: { commitsByRepo: [{ label: name, commits: 1200 }] } },
+  { asOf: '2026-06-30', repos: [{ name, version, recent: 5, lastShipped: '2026-06-29' }] },
+);
 
-test('recentlyShipped escapes a `|` in a version tag so the table stays valid', () => {
-  const md = recentlyShipped({
-    asOf: '2026-06-30',
-    repos: [{ name: 'demo', version: 'v1|2', recent: 5 }],
-  });
-  const row = md.split('\n').find((l) => l.startsWith('| **demo**'));
+test('the numbers table escapes a `|` in a version tag so the table stays valid', () => {
+  const row = demoTable('demo', 'v1|2').split('\n').find((l) => l.startsWith('| **demo**'));
   assert.ok(row, 'row for demo present');
-  // Without escaping the stray `|` would create a 4th cell (5 unescaped pipes).
-  assert.equal(pipeCount(row), 4, `row should have 4 unescaped pipes, got: ${row}`);
+  assert.equal(pipeCount(row), 6, `row should have 6 unescaped pipes, got: ${row}`);
   assert.ok(row.includes('\\|'), 'the literal pipe is backslash-escaped');
+  assert.ok(row.endsWith('| Jun 29 | 5 | 1,200 |'), row);
 });
 
 test('HTML attribute values escape every delimiter, not only angle brackets', () => {
@@ -49,7 +49,7 @@ function assertWellFormed(svg, name) {
 
 test('every SVG (both themes) renders complete and well-formed', () => {
   const all = renderAll();
-  assert.ok(Object.keys(all).length >= 6, 'all infographics render');
+  assert.deepEqual(Object.keys(all), ['hero', 'board', 'map', 'system', 'languages'], 'all infographics render');
   for (const [name, themes] of Object.entries(all)) {
     for (const [theme, svg] of Object.entries(themes)) {
       const id = `${name}.${theme}`;
@@ -64,12 +64,8 @@ test('every SVG (both themes) renders complete and well-formed', () => {
   }
 });
 
-test('recentlyShipped strips backticks from a name to avoid breaking code spans', () => {
-  const md = recentlyShipped({
-    asOf: '2026-06-30',
-    repos: [{ name: 'de`mo', version: 'v1.0.0', recent: 1 }],
-  });
-  const row = md.split('\n').find((l) => l.startsWith('| **de'));
+test('the numbers table strips backticks from a name to avoid breaking code spans', () => {
+  const row = demoTable('de`mo', 'v1.0.0').split('\n').find((l) => l.startsWith('| **de'));
   assert.ok(row && !row.replace(/`([^`]*)`/g, '').includes('`'),
     'no unmatched backticks remain in the row');
 });
@@ -135,4 +131,21 @@ test('featured project links appear once and before the visual hero', () => {
   assert.equal(intro, 0);
   assert.ok(position > intro && position < readme.indexOf('<picture>'));
   assert.equal(readme.split(link).length, 2);
+});
+
+test('claims that need a disclosure carry it on the page', () => {
+  const readme = buildReadme(projects, activity);
+  assert.match(readme, /\[EngiByte\][^\n]*pending licensed professional review/);
+  assert.match(readme, /\[JaLingo\][^\n]*awaits review by Jamaican speakers\. Some voices are synthetic/);
+  assert.match(readme, /\[Compliance OS\][^\n]*\(parked\)/);
+  assert.match(readme, /for learning, not for operating a real system/);
+});
+
+test('every product appears once, as a flagship or in the list, and the live count is derived', () => {
+  const readme = buildReadme(projects, activity);
+  for (const p of projects.projects) assert.equal(readme.split(`**[${p.name}](`).length, 2, p.name);
+  assert.ok(readme.startsWith(`${projects.profile.intro} `));
+  assert.ok(!readme.includes('{live}'));
+  const next = buildReadme({ ...projects, metrics: { ...projects.metrics, appsInProduction: 42 } }, activity);
+  assert.ok(next.includes('42 live products'));
 });

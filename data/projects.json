@@ -3,12 +3,14 @@
   "_statusSource": "Reconcile project status wording against current, dated readiness evidence in the owning repository before publishing. Never restate private rationale here.",
   "profile": {
     "name": "Rock",
+    "credential": "P.E.",
     "intro": "By day, I lead reliability-compliance work in the energy sector.",
-    "role": "Reliability & systems engineer · full-stack builder",
-    "employer": "a large energy company",
-    "location": "Chicago",
+    "lead": "On my own, I build and run {live} live products with AI agents that work behind review and test gates.",
+    "role": [
+      "Energy reliability and compliance lead",
+      "Full-stack builder, web to mobile"
+    ],
     "hub": "https://beyondvolatility.com",
-    "lastUpdated": "2026-12-12",
     "github": "https://github.com/rockeish",
     "linkedin": "https://www.linkedin.com/in/rockeish-mckenzie-p-e-8b83212a/"
   },
@@ -96,75 +98,69 @@
   },
   "featured": [
     {
-      "label": "Explore Grid Lab in 3D",
+      "label": "Grid Lab in 3D",
       "url": "https://gridlab.beyondvolatility.com/grid-lab/"
     },
     {
-      "label": "Explore a ReliefFlow desk break",
+      "label": "Move a power triangle",
+      "url": "https://engibyte-power-triangle.rockeish.chatgpt.site/"
+    },
+    {
+      "label": "Take a desk break",
       "url": "https://reliefflow.beyondvolatility.com/stretches/desk"
+    },
+    {
+      "label": "Watch JaLingo",
+      "url": "https://jalingo.beyondvolatility.com/press"
     }
   ],
-  "currently": [
-    "**EngiByte** · [Move the power triangle](https://engibyte-power-triangle.rockeish.chatgpt.site/) or [print the worksheet](https://engibyte-power-triangle.rockeish.chatgpt.site/EngiByte-worksheet.pdf). What happens to power factor as reactive power falls? AI-checked practice, pending licensed professional review.",
-    "**JaLingo** · [Play on iPhone](https://apps.apple.com/us/app/jalingo/id6809227114) or [watch the 22-second preview](https://jalingo.beyondvolatility.com/press). Choose a reply on a Kingston street before revealing the English meaning. The Patwa awaits speaker review. Some voices are synthetic."
-  ],
-  "architecture": {
-    "clients": [
-      "Web · React / Next.js",
-      "Mobile · iOS + Android"
+  "system": {
+    "lead": "I run AI agents the way a grid runs protection: isolate, test, and energize only when every gate closes.",
+    "steps": [
+      {
+        "title": "Intent",
+        "detail": "I set the goal and the limits"
+      },
+      {
+        "title": "Plan",
+        "detail": "One lead session splits the work"
+      },
+      {
+        "title": "Build",
+        "detail": "Several agents at once, each in its own git worktree"
+      },
+      {
+        "title": "Review",
+        "detail": "Risky changes get a second read"
+      },
+      {
+        "title": "Test",
+        "detail": "CI on the exact commit"
+      },
+      {
+        "title": "Live",
+        "detail": "Checked where people use it"
+      }
     ],
-    "apps": [
-      "ParentPod",
-      "Longevity",
-      "RealInvestorX",
-      "Apex",
-      "Compliance OS",
-      "Bid Spotter",
-      "EngiByte",
-      "JaLingo",
-      "ReliefFlow",
-      "TheLoop"
+    "lanes": [
+      "Cloud model, own worktree",
+      "Cloud model, own worktree",
+      "Cloud model, own worktree",
+      "Local model, small tasks"
     ],
-    "backends": [
-      "Firebase / Firestore",
-      "Supabase + pgvector"
+    "trip": "Fail a gate, nothing ships",
+    "loop": "A repeat mistake becomes a test",
+    "rules": [
+      "**Isolated work.** Each task gets its own branch and git worktree, so several agents build at once without editing the same files. Work in progress is capped.",
+      "**The right model.** Frontier cloud models plan, build and review. Models on my own hardware take small text tasks a script can check, never money, sign-in or security.",
+      "**Real gates.** Changes to money, sign-in, security rules or production data get a separate review of the actual diff. Nothing merges until CI passes on that exact commit.",
+      "**Done means live.** A change counts once it is deployed and checked where people use it.",
+      "**Some calls stay mine.** Spending, pricing, customer data and anything signed in my name."
     ],
-    "delivery": [
-      "Vercel",
-      "Firebase Hosting",
-      "App Store · Google Play"
-    ],
-    "services": [
-      "Firebase",
-      "Supabase",
-      "Vercel",
-      "App stores"
-    ]
-  },
-  "pipeline": [
-    {
-      "phase": "PLAN",
-      "detail": "Intent → a scoped change plan with acceptance criteria and explicit constraints"
-    },
-    {
-      "phase": "BUILD",
-      "detail": "Changes proceed in isolated worktrees with focused tests and reviewable diffs"
-    },
-    {
-      "phase": "VERIFY",
-      "detail": "Tests, typecheck, lint, security checks, and targeted adversarial review"
-    },
-    {
-      "phase": "SHIP",
-      "detail": "Version → deploy → health check → documentation and changelog update"
-    }
-  ],
-  "platform": {
-    "summary": "Shared standards and repository-specific release gates connect each change to tests, review, deployment verification, and documentation updates.",
     "commands": [
       {
         "name": "ship",
-        "does": "release gate — version, build, test, deploy, verify, update docs"
+        "does": "release gate: version, build, test, deploy, verify, update docs"
       },
       {
         "name": "git-sync",
@@ -196,22 +192,28 @@
       "git-workflow"
     ]
   },
+  "flagships": [
+    "Grid Lab",
+    "ParentPod",
+    "JaLingo"
+  ],
   "practices": [
-    "**Typed contracts and boundary validation** are required for new or changed external inputs.",
-    "**Test the behavior and the failure path** — a bugfix starts with a failing test that reproduces it.",
-    "**Secrets stay out of source control** — builds and deploys receive them through environment configuration or managed secret stores; only public client configuration ships.",
-    "**Authorization belongs server-side** — Firestore rules and Supabase RLS protect current privileged paths.",
-    "**One fast CI check per app** keeps builds cheap: a green build merges, then deploys through the release gate and is verified live.",
-    "**Conflicts are resolved before merge** — semantic conflicts stop for review and a new validation pass.",
-    "**Accessibility & cross-platform** — semantic markup, keyboard paths, and Capacitor guards for native builds."
+    "**Validate at the edge.** New or changed external inputs get typed contracts.",
+    "**Reproduce first.** A bug fix starts with a failing test.",
+    "**Authorize on the server.** Firestore rules and Supabase row-level security protect privileged paths.",
+    "**Keep secrets out of git.** Builds and deploys read them from the environment or a managed store.",
+    "**Keep CI fast.** One quick check per app. Green merges, then deploys through the release gate.",
+    "**Resolve conflicts before merge.** Conflicts in meaning stop for review and a fresh test run.",
+    "**Build for everyone.** Semantic markup and keyboard paths, with platform guards for native builds."
   ],
   "stack": {
     "Languages": [
       "TypeScript",
       "JavaScript",
-      "PHP",
-      "SQL",
       "Python",
+      "PHP",
+      "C#",
+      "SQL",
       "Bash"
     ],
     "Frontend": [
@@ -248,6 +250,96 @@
   },
   "projects": [
     {
+      "name": "Grid Lab",
+      "category": "Energy & engineering",
+      "status": "Live",
+      "tagline": "Fault a transmission line in 3D and watch protection and generators respond.",
+      "blurb": "An interactive power-system lab in the browser: power flow, faults, protection and generator dynamics on public test cases.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Three.js",
+        "Vite",
+        "Firebase",
+        "Cloudflare"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "url": "https://gridlab.beyondvolatility.com/grid-lab/",
+      "repo": "grid-lab",
+      "highlights": [
+        "Solves power flow, faults and dynamics in the browser on the 9-, 39- and 118-bus public test cases"
+      ],
+      "deepdive": {
+        "Simulation": "Power flow, faults and generator dynamics solve in the browser on the public 9-, 39- and 118-bus test cases. Fault a line or bus and watch the relays, governors, exciters and load shedding respond.",
+        "Standards": "Teaching models cover NERC PRC-029-2 ride-through, PRC-019-2 coordination and BAL-003-2 frequency response.",
+        "Evidence": "Results are checked against independent references: pandapower for power flow, SciPy for dynamics and a phase-domain fault solve. Values are labeled calculated, sourced or authored. It is for learning, not for operating a real system."
+      },
+      "backend": "Firebase"
+    },
+    {
+      "name": "EngiByte",
+      "category": "Energy & engineering",
+      "status": "Live",
+      "tagline": "Short engineering lessons with practice questions and worked answers.",
+      "blurb": "Short STEM and engineering lessons with practice questions, worked answers and review sessions.",
+      "stack": [
+        "TypeScript",
+        "React Native",
+        "Expo",
+        "Firebase"
+      ],
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
+      "url": "https://engibyte.beyondvolatility.com",
+      "repo": "engibyte",
+      "packagePath": "mobile/package.json",
+      "highlights": [
+        "Electrician practice uses original worked examples with answers you can reveal one at a time",
+        "One Expo/React Native codebase → iOS, Android, and an installable PWA; onboarding-derived public handles keep private identity off leaderboards"
+      ],
+      "links": {
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.engibyte.app"
+      },
+      "note": "AI-checked practice, pending licensed professional review.",
+      "more": [
+        {
+          "label": "Power triangle",
+          "url": "https://engibyte-power-triangle.rockeish.chatgpt.site/"
+        },
+        {
+          "label": "Worksheet",
+          "url": "https://engibyte-power-triangle.rockeish.chatgpt.site/EngiByte-worksheet.pdf"
+        }
+      ],
+      "backend": "Firebase"
+    },
+    {
+      "name": "Compliance OS",
+      "category": "Energy & engineering",
+      "status": "Parked",
+      "tagline": "Maps NERC requirements to controls, evidence, gaps and review.",
+      "blurb": "Map NERC requirements to controls, evidence, gaps, and role-based review workflows.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Firebase"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "url": "https://compliance.beyondvolatility.com/",
+      "repo": "compliance",
+      "highlights": [
+        "Governed NERC library with 117 standards and 789 requirements; evidence management and role-based review workflows"
+      ],
+      "backend": "Firebase"
+    },
+    {
       "name": "ParentPod",
       "category": "Consumer",
       "status": "Live",
@@ -276,10 +368,12 @@
         "Firestore rules enforce multi-caregiver access server-side; native IAP via RevenueCat"
       ],
       "deepdive": {
-        "Problem": "Caring for a baby is a team sport, but the tools assume one logged-in parent — state fragments across people and devices.",
-        "Architecture": "React + Vite in a Capacitor shell (one codebase → iOS, Android, Web). Firestore provides real-time multi-caregiver sync; security rules enforce role-scoped access server-side; RevenueCat handles cross-platform subscriptions.",
-        "Engineering": "Local-first activity capture reconciles through Firestore, with separate tested release paths for the web and native stores."
-      }
+        "Problem": "Caring for a baby is a team sport, but the tools assume one logged-in parent.",
+        "Architecture": "One React and TypeScript codebase ships to iOS, Android and the web through Capacitor. Entries save on the device first, in SQLite on phones and IndexedDB on the web, then sync through Firestore.",
+        "Access": "Firestore rules enforce per-child access on the server and deny by default.",
+        "Release": "Stripe on the web and RevenueCat in the app stores resolve to one entitlement. A version gate blocks outdated apps."
+      },
+      "backend": "Firebase"
     },
     {
       "name": "Longevity",
@@ -307,7 +401,95 @@
       ],
       "links": {
         "googlePlay": "https://play.google.com/store/apps/details?id=com.longevity.health"
-      }
+      },
+      "backend": "Firebase"
+    },
+    {
+      "name": "JaLingo",
+      "category": "Consumer",
+      "status": "Live",
+      "tagline": "A story game set in Jamaica. Choose a reply in Patwa, then reveal the English meaning.",
+      "blurb": "A story game set in Jamaica. Choose a reply in Patwa, then reveal the English meaning. The Patwa is a draft awaiting review by Jamaican speakers. Some dialogue uses synthetic voices.",
+      "stack": [
+        "Godot",
+        "C#",
+        "Next.js",
+        "Firebase"
+      ],
+      "platforms": [
+        "iPhone",
+        "Web"
+      ],
+      "url": "https://jalingo.beyondvolatility.com",
+      "repo": "JaLingo",
+      "highlights": [
+        "Walk through Kingston and choose how to answer the people you meet",
+        "The island map covers all 14 parishes. Android testing is underway"
+      ],
+      "links": {
+        "appStore": "https://apps.apple.com/us/app/jalingo/id6809227114",
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.jalingo.app"
+      },
+      "note": "The Patwa awaits review by Jamaican speakers. Some voices are synthetic.",
+      "deepdive": {
+        "Problem": "Phrase drills teach words. They don't teach what to say back.",
+        "Architecture": "A Godot game in C#. Story and learning rules live in a C# library that runs and tests without the game engine.",
+        "Delivery": "Kingston is walkable and the island map covers all 14 parishes. Parish packs download separately and must pass a signature check before they load."
+      },
+      "backend": "Firebase"
+    },
+    {
+      "name": "ReliefFlow",
+      "category": "Consumer",
+      "status": "Live",
+      "tagline": "Guided stretching that fits the minutes you have.",
+      "blurb": "Pick how long you have, from 5 to 60 minutes, and follow a guided timer through a full-body stretching session built around the areas you chose — hips, shoulders, or lower back.",
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Firebase"
+      ],
+      "platforms": [
+        "Web",
+        "PWA"
+      ],
+      "url": "https://reliefflow.beyondvolatility.com",
+      "repo": "reliefflow",
+      "highlights": [
+        "Sessions are assembled to the minutes you actually have rather than fixed to one routine length",
+        "Streaks and a private journal keep the habit visible; installable PWA on Next.js with Firebase Auth and Firestore"
+      ],
+      "links": {
+        "appStore": "https://apps.apple.com/app/id6826588921",
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.reliefflow.app"
+      },
+      "backend": "Firebase"
+    },
+    {
+      "name": "TheLoop",
+      "category": "Consumer",
+      "status": "Live · maintained",
+      "tagline": "A private chronological feed for people you know.",
+      "blurb": "Create a circle, share text updates in order, and message people directly without a recommendation feed.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Vite",
+        "Firebase"
+      ],
+      "platforms": [
+        "Web",
+        "PWA"
+      ],
+      "url": "https://theloop.beyondvolatility.com/",
+      "repo": "TheLoop",
+      "localRepo": "theloop",
+      "highlights": [
+        "Circle-based access, chronological text posts, direct messaging, and explicit analytics consent",
+        "Text posts and direct messages are live; media uploads and paid memberships remain disabled pending their backend services"
+      ],
+      "backend": "Firebase"
     },
     {
       "name": "RealInvestorX",
@@ -333,52 +515,8 @@
       ],
       "links": {
         "googlePlay": "https://play.google.com/store/apps/details?id=com.realinvestorx.app"
-      }
-    },
-    {
-      "name": "Apex",
-      "category": "Data & analysis",
-      "status": "Live · personal tool",
-      "tagline": "Personal-finance & FIRE planning.",
-      "blurb": "Import, categorize, and chart cash flow and net worth — with Monte Carlo retirement simulations.",
-      "stack": [
-        "TypeScript",
-        "React",
-        "Vite",
-        "Supabase"
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "url": "https://apex.beyondvolatility.com/",
-      "repo": "apex",
-      "highlights": [
-        "React + Vite on Supabase (Postgres + row-level security); spreadsheet-style importer + Monte Carlo engine"
-      ],
-      "links": {
-        "appStore": "https://apps.apple.com/app/id6837826100",
-        "googlePlay": "https://play.google.com/store/apps/details?id=com.beyondvolatility.apex"
-      }
-    },
-    {
-      "name": "Compliance OS",
-      "category": "Platform",
-      "status": "Parked",
-      "tagline": "Controls & audit-evidence platform.",
-      "blurb": "Map NERC requirements to controls, evidence, gaps, and role-based review workflows.",
-      "stack": [
-        "TypeScript",
-        "React",
-        "Firebase"
-      ],
-      "platforms": [
-        "Web"
-      ],
-      "url": "https://compliance.beyondvolatility.com/",
-      "repo": "compliance",
-      "highlights": [
-        "Governed NERC library with 117 standards and 789 requirements; evidence management and role-based review workflows"
-      ]
+      },
+      "backend": "Supabase"
     },
     {
       "name": "Bid Spotter",
@@ -401,118 +539,40 @@
       "highlights": [
         "Thirteen governed source connectors with nine live-verified and unverified providers truthfully disabled",
         "Technically ready for a bounded pilot; product-specific demand remains unvalidated until the documented five-operator test passes"
-      ]
+      ],
+      "backend": "Firebase"
     },
     {
-      "name": "EngiByte",
-      "category": "Consumer",
-      "status": "Live · revived 2026-07-11",
-      "tagline": "Scroll less. Know more.",
-      "blurb": "Short STEM and engineering lessons with practice questions, worked answers and review sessions.",
-      "stack": [
-        "TypeScript",
-        "React Native",
-        "Expo",
-        "Firebase"
-      ],
-      "platforms": [
-        "Web",
-        "iOS",
-        "Android"
-      ],
-      "url": "https://engibyte.beyondvolatility.com",
-      "repo": "engibyte",
-      "packagePath": "mobile/package.json",
-      "highlights": [
-        "Electrician practice uses original worked examples with answers you can reveal one at a time",
-        "One Expo/React Native codebase → iOS, Android, and an installable PWA; onboarding-derived public handles keep private identity off leaderboards"
-      ],
-      "links": {
-        "googlePlay": "https://play.google.com/store/apps/details?id=com.engibyte.app"
-      }
-    },
-    {
-      "name": "JaLingo",
-      "category": "Consumer",
-      "status": "Live",
-      "tagline": "What would you say next in Kingston?",
-      "blurb": "A story game set in Jamaica. Choose a reply in Patwa, then reveal the English meaning. The Patwa is a draft awaiting review by Jamaican speakers. Some dialogue uses synthetic voices.",
-      "stack": [
-        "Godot",
-        "C#",
-        "Next.js"
-      ],
-      "platforms": [
-        "iPhone",
-        "Web"
-      ],
-      "url": "https://jalingo.beyondvolatility.com",
-      "repo": "JaLingo",
-      "highlights": [
-        "Walk through Kingston and choose how to answer the people you meet",
-        "The island map covers all 14 parishes. Android testing is underway"
-      ],
-      "links": {
-        "appStore": "https://apps.apple.com/us/app/jalingo/id6809227114",
-        "googlePlay": "https://play.google.com/store/apps/details?id=com.jalingo.app"
-      }
-    },
-    {
-      "name": "ReliefFlow",
-      "category": "Consumer",
-      "status": "Live",
-      "tagline": "Your daily reset.",
-      "blurb": "Pick how long you have, from 5 to 60 minutes, and follow a guided timer through a full-body stretching session built around the areas you chose — hips, shoulders, or lower back.",
-      "stack": [
-        "TypeScript",
-        "Next.js",
-        "React",
-        "Firebase"
-      ],
-      "platforms": [
-        "Web",
-        "PWA"
-      ],
-      "url": "https://reliefflow.beyondvolatility.com",
-      "repo": "reliefflow",
-      "highlights": [
-        "Sessions are assembled to the minutes you actually have rather than fixed to one routine length",
-        "Streaks and a private journal keep the habit visible; installable PWA on Next.js with Firebase Auth and Firestore"
-      ],
-      "links": {
-        "appStore": "https://apps.apple.com/app/id6826588921",
-        "googlePlay": "https://play.google.com/store/apps/details?id=com.reliefflow.app"
-      }
-    },
-    {
-      "name": "TheLoop",
-      "category": "Consumer",
-      "status": "Live · maintained",
-      "tagline": "A private chronological feed for people you know.",
-      "blurb": "Create a circle, share text updates in order, and message people directly without a recommendation feed.",
+      "name": "Apex",
+      "category": "Data & analysis",
+      "status": "Live · personal tool",
+      "tagline": "Personal finance and retirement planning with Monte Carlo runs.",
+      "blurb": "Import, categorize, and chart cash flow and net worth — with Monte Carlo retirement simulations.",
       "stack": [
         "TypeScript",
         "React",
         "Vite",
-        "Firebase"
+        "Supabase"
       ],
       "platforms": [
-        "Web",
-        "PWA"
+        "Web"
       ],
-      "url": "https://theloop.beyondvolatility.com/",
-      "repo": "TheLoop",
-      "localRepo": "theloop",
+      "url": "https://apex.beyondvolatility.com/",
+      "repo": "apex",
       "highlights": [
-        "Circle-based access, chronological text posts, direct messaging, and explicit analytics consent",
-        "Text posts and direct messages are live; media uploads and paid memberships remain disabled pending their backend services"
-      ]
+        "React + Vite on Supabase (Postgres + row-level security); spreadsheet-style importer + Monte Carlo engine"
+      ],
+      "links": {
+        "appStore": "https://apps.apple.com/app/id6837826100",
+        "googlePlay": "https://play.google.com/store/apps/details?id=com.beyondvolatility.apex"
+      },
+      "backend": "Supabase"
     },
     {
       "name": "Beyond Volatility",
       "category": "Platform",
       "status": "Live",
-      "tagline": "The hub — the front door to the portfolio.",
+      "tagline": "The hub that indexes every product, with free calculators.",
       "blurb": "Public hub and blog that indexes every product, plus a suite of free interactive financial and lifestyle tools.",
       "stack": [
         "WordPress",
@@ -530,7 +590,6 @@
     }
   ],
   "connect": {
-    "github": "https://github.com/rockeish",
     "linkedin": "https://www.linkedin.com/in/rockeish-mckenzie-p-e-8b83212a/",
     "hub": "https://beyondvolatility.com",
     "flagship": "https://parentpodapp.com",
