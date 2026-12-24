@@ -135,7 +135,7 @@ test('featured project links appear once and before the visual hero', () => {
 
 test('claims that need a disclosure carry it on the page', () => {
   const readme = buildReadme(projects, activity);
-  assert.match(readme, /\[EngiByte\][^\n]*pending licensed professional review/);
+  assert.match(readme, /\[EngiByte\][^\n]*mock exams and electrician questions were not part of that review/);
   assert.match(readme, /\[JaLingo\][^\n]*awaits review by Jamaican speakers\. Some voices are synthetic/);
   assert.match(readme, /\[Compliance OS\][^\n]*\(parked\)/);
   assert.match(readme, /for learning, not for operating a real system/);

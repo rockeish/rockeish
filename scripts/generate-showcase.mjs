@@ -155,7 +155,7 @@ export function buildReadme(d, act) {
     const count = (name) => topo.channels.find((x) => x.name === name)?.list.length;
     const stores = [['App Store', count('App Store')], ['Google Play', count('Google Play')]].filter(([, n]) => n).map(([name, n]) => `${n} on ${name === 'App Store' ? 'the App Store' : name}`);
     add('Architecture',
-      `${topo.order.length} products on ${topo.backends.length} back ends (${topo.backends.map((b) => b.name).join(' and ')})${stores.length ? `, ${stores.join(' and ')}` : ''}. They share one set of release controls.`,
+      `${topo.order.length} products on ${topo.backends.length} back ends (${topo.backends.map((b) => b.name).join(' and ')})${stores.length ? `, ${stores.join(' and ')}` : ''}. They share one set of release controls. Follow a color from a back end, through its product, to the places people can open it.`,
       fig('map'));
   }
 
