@@ -189,7 +189,7 @@ test('the board leaves out what was not measured instead of drawing zero', () =>
 test('the city has one tower for every product-week with commits, on one height scale', () => {
   const rows = [{ weekly: [0, 4, 16] }, { weekly: [1, 0, 100] }];
   const town = cityscape(rows, THEMES.dark);
-  const surged = [...town.towers.matchAll(/class="surge" d="([^"]+)"/g)].reduce((n, [, d]) => n + d.split('z').length - 1, 0);
+  const surged = [...town.towers.matchAll(/class="ft surge" d="([^"]+)"/g)].reduce((n, [, d]) => n + d.split('z').length - 1, 0);
   assert.equal(surged, 4, 'an empty week is an empty lot');
   assert.equal(towerHeight(0, 100), 0);
   assert.equal(towerHeight(25, 100), towerHeight(100, 100) / 2, 'square-root scale, as the caption says');
@@ -197,8 +197,52 @@ test('the city has one tower for every product-week with commits, on one height 
   assert.equal((town.towers.match(/class="beacon"/g) || []).length, 1, 'only the busiest week carries the beacon');
 
   const measured = portfolio(projects, activity).flatMap((g) => g.list).filter((p) => p.weekly);
-  const drawn = [...renderAll().hero.dark.matchAll(/class="surge" d="([^"]+)"/g)].reduce((n, [, d]) => n + d.split('z').length - 1, 0);
+  const drawn = [...renderAll().hero.dark.matchAll(/class="ft surge" d="([^"]+)"/g)].reduce((n, [, d]) => n + d.split('z').length - 1, 0);
   assert.equal(drawn, measured.flatMap((p) => p.weekly).filter((n) => n > 0).length);
+});
+
+/** The snapshot's products with their weeks replaced, as a later refresh would write them. */
+const future = (weeksOf) => {
+  const act = structuredClone(activity), names = Object.keys(act.metrics.weekly);
+  names.forEach((name, i) => { act.metrics.weekly[name] = weeksOf(i, names.length); });
+  for (const row of act.repos) if (act.metrics.weekly[row.name]) row.recent = act.metrics.weekly[row.name].reduce((a, b) => a + b, 0);
+  return act;
+};
+const span = (f) => Array.from({ length: 13 }, (_, w) => f(w));
+const FUTURES = {
+  'every week equally busy': future(() => span(() => 60)),
+  'a busier portfolio than today': future((i) => span((w) => 700 + ((i * 7 + w * 5) % 13) * 25)),
+  'a new peak in the quietest street': future((i, n) => span((w) => (i === n - 1 ? (w === 12 ? 900 : 1) : 80 + i))),
+  'the peak is about to age out': future((i) => span((w) => (i === 0 ? (w === 0 ? 900 : 0) : 20 + w))),
+  'nothing shipped for a quarter': future(() => span(() => 0)),
+};
+
+// The daily refresh runs these tests on numbers nobody has seen, so the drawing has to hold for them now.
+test('the figures hold their size and layout for activity unlike today\'s', () => {
+  const d = { ...projects, metrics: { ...projects.metrics, ...activity.metrics } };
+  for (const [when, act] of Object.entries(FUTURES)) {
+    for (const [name, draw] of Object.entries({ hero: heroSvg, board: boardSvg })) {
+      const svg = draw(d, act, THEMES.dark);
+      assert.ok(Buffer.byteLength(svg) < 60 * 1024, `${name} is under 60KB when ${when}: ${Buffer.byteLength(svg)}`);
+      assert.doesNotMatch(svg, /undefined|NaN|Infinity/, `${name} when ${when}`);
+      for (const l of layouts(svg)) {
+        const boxes = textBoxes(l.inner);
+        assert.deepEqual(collisions(boxes), [], `${name} (${l.name}) when ${when}`);
+        for (const b of boxes) assert.ok(b.left >= l.left && b.right <= l.right, `${name} (${l.name}) when ${when}: "${b.content}" leaves the canvas`);
+      }
+    }
+  }
+});
+
+test('no tower rises into the name, wherever the busy weeks fall', () => {
+  const sky = [-24, -130];
+  for (const [when, act] of Object.entries(FUTURES)) {
+    const rows = portfolio(projects, act).flatMap((g) => g.list).filter((p) => p.weekly).sort((a, b) => b.recent - a.recent);
+    const { towers } = cityscape(rows, THEMES.dark, sky);
+    for (const [, d] of towers.matchAll(/class="ft surge" d="([^"]+)"/g)) {
+      for (const [, x, y] of d.matchAll(/M(-?[\d.]+) ?(-?[\d.]+)/g)) assert.ok(Number(x) >= sky[0] || Number(y) >= sky[1], `${when}: a roof at ${x}, ${y}`);
+    }
+  }
 });
 
 test('the map draws every product once and only the channels it really has', () => {

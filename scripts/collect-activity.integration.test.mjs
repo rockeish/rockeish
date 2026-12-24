@@ -124,6 +124,7 @@ test('a shallow checkout is left out of the figures instead of being undercounte
   const full = f.repo('origin', { 'app.js': 'a();\n' });
   for (const n of [1, 2, 3]) full.git(['commit', '--allow-empty', '-m', `Change ${n}`]);
   full.git(['clone', '--quiet', '--depth', '1', `file://${full.base}`, join(f.dir, 'repos', 'demo')]);
+  full.git(['-C', join(f.dir, 'repos', 'demo'), 'remote', 'set-url', 'origin', 'file:///unreachable']);
   f.repo('paused', { 'app.js': 'a();\n' });
   f.run();
   const result = JSON.parse(readFileSync(f.activityFile, 'utf8'));
@@ -131,6 +132,16 @@ test('a shallow checkout is left out of the figures instead of being undercounte
   assert.deepEqual(result.metrics.commitsByRepo, [{ label: 'Paused', commits: 1 }]);
   assert.equal(result.metrics.historyCoverage.commitsMeasured, 1, 'coverage says so');
   assert.deepEqual(Object.keys(result.metrics.weekly), ['Paused']);
+});
+
+test('a shallow checkout that can reach its remote is completed and counted in full', (t) => {
+  const f = fixture(t, [{ name: 'Demo', repo: 'public-demo', localRepo: 'demo', status: 'Live' }], '{}');
+  const full = f.repo('origin', { 'app.js': 'a();\n' });
+  for (const n of [1, 2, 3]) full.git(['commit', '--allow-empty', '-m', `Change ${n}`]);
+  full.git(['clone', '--quiet', '--depth', '1', `file://${full.base}`, join(f.dir, 'repos', 'demo')]);
+  f.run();
+  const result = JSON.parse(readFileSync(f.activityFile, 'utf8'));
+  assert.deepEqual(result.repos.map(({ name, recent }) => [name, recent]), [['Demo', 4]]);
 });
 
 test('collector preserves the published activity byte-for-byte when no repository is reachable', (t) => {

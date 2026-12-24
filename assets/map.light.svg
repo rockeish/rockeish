@@ -6,12 +6,11 @@
     @keyframes glow { 0%, 100% { opacity: 0; } 12% { opacity: .55; } 30% { opacity: 0; } }
     @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
     @keyframes beacon { 0%, 60%, 100% { opacity: .25; } 72%, 84% { opacity: 1; } }
-    @keyframes surge { 0%, 14%, 100% { opacity: 0; } 5% { opacity: .95; } }
     @keyframes drive { to { stroke-dashoffset: -120; } }
     @keyframes sway { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
     .flow { stroke-dasharray: 4 196; stroke-dashoffset: 4; stroke-linecap: round; animation: flow 8s linear infinite; }
     .glow { opacity: 0; animation: glow 8s ease-out infinite; }
-    .surge { opacity: 0; animation: surge 8s ease-out infinite; }
+    .surge { animation: surge 8s ease-out infinite; }
     .drive { animation: drive 9s linear infinite; }
     .sway { animation: sway 17s ease-in-out infinite; }
     .twinkle { animation: twinkle 6s ease-in-out infinite; }

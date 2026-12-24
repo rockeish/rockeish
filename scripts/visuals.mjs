@@ -64,12 +64,11 @@ const CSS = `
     @keyframes glow { 0%, 100% { opacity: 0; } 12% { opacity: .55; } 30% { opacity: 0; } }
     @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
     @keyframes beacon { 0%, 60%, 100% { opacity: .25; } 72%, 84% { opacity: 1; } }
-    @keyframes surge { 0%, 14%, 100% { opacity: 0; } 5% { opacity: .95; } }
     @keyframes drive { to { stroke-dashoffset: -120; } }
     @keyframes sway { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
     .flow { stroke-dasharray: 4 196; stroke-dashoffset: 4; stroke-linecap: round; animation: flow 8s linear infinite; }
     .glow { opacity: 0; animation: glow 8s ease-out infinite; }
-    .surge { opacity: 0; animation: surge 8s ease-out infinite; }
+    .surge { animation: surge 8s ease-out infinite; }
     .drive { animation: drive 9s linear infinite; }
     .sway { animation: sway 17s ease-in-out infinite; }
     .twinkle { animation: twinkle 6s ease-in-out infinite; }
@@ -211,16 +210,19 @@ const conductor = (pts) => pts.slice(1).reduce((path, [x, y], i) => {
 
 // The city uses one parallel projection, so a tower keeps its true height wherever it stands.
 const EAST = 0.94, SOUTH = 0.34;
-/** Tallest tower, in pixels. */
-const SUMMIT = 224;
-export const towerHeight = (n, peak) => (n > 0 ? Math.max(5, Math.round(SUMMIT * Math.sqrt(n / peak))) : 0);
+/** Tallest tower, in pixels, and how many towers get stepped tops (each step costs file size). */
+const SUMMIT = 224, STEPPED = 20;
+export const towerHeight = (n, peak, summit = SUMMIT) => (n > 0 ? Math.max(5, Math.round(summit * Math.sqrt(n / peak))) : 0);
 
 /**
  * Streets are products, blocks are weeks. The busiest product and the latest week meet at the
  * back corner, so the skyline steps down toward the reader and nothing hides behind a taller row.
  * Drawn around (0, 0) at that corner, once per file; both layouts place the same drawing.
+ *
+ * The data moves every day, so the drawing adapts: `sky` is the space the name needs ([right edge,
+ * lowest line]), and the whole height scale comes down if any tower would rise into it.
  */
-export function cityscape(rows, t) {
+export function cityscape(rows, t, sky = null) {
   const S = t.scene, weeks = rows[0].weekly.length, peak = Math.max(1, ...rows.flatMap((r) => r.weekly));
   const cell = Math.min(29, 696 / (rows.length + weeks)), side = cell * 0.64, pad = (cell - side) / 2;
   const at = (w, p, z = 0) => [(w - p) * EAST, (w + p) * SOUTH - z];
@@ -228,6 +230,12 @@ export function cityscape(rows, t) {
   const poly = (...c) => `M${c.map(pt).join('L')}z`;
   // A parallelogram from one corner and two edges, in the shortest path that says so.
   const slab = ([x, y], [ax, ay], [bx, by]) => `M${r1(x)} ${r1(y)}l${r1(ax)} ${r1(ay)} ${r1(bx)} ${r1(by)} ${r1(-ax)} ${r1(-ay)}z`.replace(/ -/g, '-');
+  const lots = rows.flatMap((r, q) => r.weekly.map((n, i) => ({ n, w: weeks - 1 - i, p: q }))).filter((l) => l.n > 0);
+  const summit = sky ? Math.floor(lots.reduce((most, { n, w, p }) => {
+    const [x, y] = at(w * cell + pad, p * cell + pad + side), spire = n === peak ? 30 : 0;
+    return x < sky[0] ? Math.min(most, (y - sky[1] - spire) / Math.sqrt(n / peak)) : most;
+  }, SUMMIT)) : SUMMIT;
+  const heights = lots.map((l) => towerHeight(l.n, peak, summit)).sort((a, b) => b - a), stepped = Math.max(72, heights[STEPPED] ?? 0);
   const W = weeks * cell, P = rows.length * cell, rim = cell * 0.45, back = cell * 2, deep = 13;
   const corners = [at(-rim, -back), at(W + rim, -back), at(W + rim, P + rim), at(-rim, P + rim)];
   const sink = ([x, y]) => [x, y + deep];
@@ -246,11 +254,12 @@ export function cityscape(rows, t) {
   const cols = 3, lights = ['3 2.6', '3 2.6 3 8.2', '3 2.6 3 2.6 3 8.2', '3 8.2 3 2.6'];
   const css = S.pane.map((c, i) => `.g${i} { stroke: ${c}; stroke-width: ${r1(side / 7.2)}px; }`).concat(lights.map((v, i) => `.d${i} { stroke-dasharray: ${v}; }`)).join(' ');
   const draw = [];
-  const add = (layer, w0, p0, w, z0, z1) => {
+  const add = (layer, w0, p0, w, z0, z1, top) => {
     const A = [w0, p0 + w], F = [w0 + w, p0 + w], B = [w0 + w, p0], run = [w * EAST, w * SOUTH], rise = [w * EAST, -w * SOUTH], up = [0, z0 - z1];
     layer.left += slab(at(...A, z0), run, up);
     layer.right += slab(at(...F, z0), rise, up);
-    layer.roof += slab(at(...A, z1), run, rise);
+    if (top) roofs += slab(at(...A, z1), run, rise);
+    else layer.ledge += slab(at(...A, z1), run, rise);
     const tall = z1 - z0 - 5;
     if (tall < 3) return;
     // One dashed stroke per column of windows keeps thousands of them small.
@@ -262,38 +271,36 @@ export function cityscape(rows, t) {
   };
   const paint = (l, k) => {
     if (!l.left) return '';
-    const faces = `<path class="fl" d="${l.left}"/><path class="fr" d="${l.right}"/><path class="ft" d="${l.roof}"/>`;
+    const faces = `<path class="fl" d="${l.left}"/><path class="fr" d="${l.right}"/>${l.ledge ? `<path class="ft" d="${l.ledge}"/>` : ''}`;
     const glass = l.panes.map((d, i) => (d ? `<path class="g${i} d${(k * 3 + i * 2 + 1) % 4}" d="${d}"/>` : '')).join('');
     return faces + glass;
   };
-  const blank = () => ({ left: '', right: '', roof: '', panes: ['', ''] });
-  let crown = null;
+  const blank = () => ({ left: '', right: '', ledge: '', panes: ['', ''] });
+  let crown = null, roofs = '';
   for (let k = 0; k <= rows.length + weeks - 2; k++) {
     const ground = blank(), upper = [];
-    let roofs = '';
+    roofs = '';
     for (let p = Math.max(0, k - weeks + 1); p <= Math.min(rows.length - 1, k); p++) {
-      const w = k - p, n = rows[p].weekly[weeks - 1 - w], h = towerHeight(n, peak);
+      const w = k - p, n = rows[p].weekly[weeks - 1 - w], h = towerHeight(n, peak, summit);
       if (!h) continue;
       const x = w * cell + pad, y = p * cell + pad;
       // Tall towers step back as they rise. The full height is still the week's commits.
-      const tiers = h > 150 ? [[0.52, 1], [0.8, 0.74], [1, 0.46]] : h > 72 ? [[0.68, 1], [1, 0.68]] : [[1, 1]];
+      const tiers = h <= stepped ? [[1, 1]] : h > 150 ? [[0.52, 1], [0.8, 0.74], [1, 0.46]] : [[0.68, 1], [1, 0.68]];
       let z = 0;
       tiers.forEach(([to, size], i) => {
         const layer = i ? (upper[i - 1] ??= blank()) : ground, inset = (side * (1 - size)) / 2;
         const top = Math.round(h * to);
-        add(layer, x + inset, y + inset, side * size, z, top);
+        add(layer, x + inset, y + inset, side * size, z, top, i === tiers.length - 1);
         z = top;
       });
-      const last = side * tiers.at(-1)[1], inset = (side - last) / 2;
-      roofs += slab(at(x + inset, y + inset + last, h), [last * EAST, last * SOUTH], [last * EAST, -last * SOUTH]);
       if (n === peak && !crown) crown = at(x + side / 2, y + side / 2, h);
     }
     draw.push(paint(ground, k) + upper.map((l, i) => paint(l, k + i + 1)).join(''));
     // A surge of light runs from the point of supply to the edge of town.
-    if (roofs) draw.push(`<path class="surge" d="${roofs}" style="animation-delay:${r1(1.2 + k * 0.11)}s"/>`);
+    if (roofs) draw.push(`<path class="ft surge" d="${roofs}" style="animation-delay:${r1(1.2 + k * 0.11)}s"/>`);
   }
   const spire = crown ? `<path d="M${pt(crown)}v-26" stroke="${S.steel}" stroke-width="1.6"/><circle class="beacon" cx="${r1(crown[0])}" cy="${r1(crown[1] - 27)}" r="2.6" fill="${S.beacon}"/>` : '';
-  return { css, base: base + roads, towers: draw.join('') + spire, cell, at };
+  return { css, base: base + roads, towers: draw.join('') + spire, cell, at, corner: towerHeight(rows[0].weekly.at(-1), peak, summit) };
 }
 
 function scene(C, H, t) {
@@ -325,8 +332,9 @@ function supply(C, town, sx, sy, t) {
   const S = t.scene, back = -1.35 * town.cell;
   const place = (w) => { const [x, y] = town.at(w * town.cell, back); return [C.ox + x * sx, C.oy + y * sy]; };
   const line = C.pylons.map(([w, h]) => tower(...place(w), h, t));
-  const end = [C.ox, C.oy - C.tap];
-  const run = (edge, i) => conductor([...line.map((tw) => tw.hang[edge][i]), [end[0], end[1] + i * 9]]);
+  // The line lands on whatever stands at the corner this week, tall or not.
+  const end = [C.ox, C.oy - Math.max(4, town.corner * 0.527) * sy];
+  const run = (edge, i) => conductor([...line.map((tw) => tw.hang[edge][i]), [end[0], end[1] + i * Math.min(9, town.corner * 0.04)]]);
   const near = [0, 1, 2].map((i) => run('left', i)), far = [0, 1, 2].map((i) => run('right', i));
   return `<path d="${far.join('')}" fill="none" stroke="${S.wire}" stroke-width="0.8" opacity="0.6"/>${line.map((tw) => `<use href="#pylon" transform="translate(${r1(tw.foot[0])} ${r1(tw.foot[1])}) scale(${r1((C.pylons[0][1] / PYLON) * 100) / 100})"/>`).join('')}
   <path d="${near.join('')}" fill="none" stroke="${S.wire}" stroke-width="1.2"/>
@@ -351,7 +359,9 @@ export function heroSvg(d, act, t) {
   const room = stats.map(([n, l]) => Math.max(n.length * 26 * 0.6, l.length * 12 * 0.6));
   const space = (WIDE_W - room.reduce((a, b) => a + b, 0)) / Math.max(1, stats.length - 1);
 
-  const town = rows.length ? cityscape(rows, t) : null;
+  // Letters average half their size in width; the name and role end at the last line's descent.
+  const reach = Math.max(name.length * 56, ...p.role.map((ln) => ln.length * 18)) * 0.5 + 8, foot = 117 + (p.role.length - 1) * 25 + 8;
+  const town = rows.length ? cityscape(rows, t, [reach - 374, foot - 278]) : null;
   const W = { ox: 374, oy: 278, sx: 1, sy: 1, clear: [400, 30, 155], orb: [664, 84, 25], tap: 118, pulse: 2.6, pylons: [[17.5, 150], [11.4, 150], [5.4, 150]] };
   const N = { ox: 146, oy: 262, sx: 0.5, sy: 0.62, clear: [290, 18, 116], orb: [276, 146, 13], tap: 72, pulse: 1.8, pylons: [[17.5, 92], [11, 92], [5, 92]] };
   const place = (C) => scene(C, H, t) + (town ? `${supply(C, town, C.sx, C.sy, t)}<use href="#city" transform="translate(${C.ox} ${C.oy}) scale(${C.sx} ${C.sy})"/>` : '');
@@ -364,7 +374,7 @@ export function heroSvg(d, act, t) {
   <radialGradient id="halo">${stops([[0, S.orb[1], 0.5], [0.35, S.orb[1], 0.16], [1, S.orb[1], 0]])}</radialGradient>
   <radialGradient id="under">${stops([[0, S.glow, 0.42], [1, S.glow, 0]])}</radialGradient>
   <linearGradient id="plate" ${down}>${stops([[0, S.plate[0]], [1, S.plate[1]]])}</linearGradient>${town ? `
-  <style>${town.css} .surge { fill: ${t.spark}; }</style>
+  <style>${town.css} @keyframes surge { 0%, 14%, 100% { fill: ${S.roof}; } 5% { fill: ${t.spark}; } }</style>
   <defs><g id="pylon">${tower(0, 0, PYLON, t).svg}</g><g id="city" fill="none">${town.base}${town.towers}</g></defs>` : ''}`;
   const wide = `${place(W)}
   ${txt(0, 84, name, { fs: 56, weight: 800, fill: t.text })}
@@ -406,15 +416,15 @@ function boardLayout(L, groups, total, d, act, t) {
   const daily = Math.round(total.commits / WINDOW_DAYS), base = 236, [big, small, sub, max] = L.head;
   if (!total.measured) out.push(txt(0, 108, 'Not measured', { fs: small, weight: 700, fill: t.text }));
   else out.push(big
-    ? txt(-4, 104, num(daily), { fs: big, weight: 800, fill: t.text }) + txt(0, 141, 'commits a day', { fs: small, weight: 700, fill: t.text })
+    ? txt(-4, 104, num(daily), { fs: Math.floor(big * Math.min(1, 3 / num(daily).length)), weight: 800, fill: t.text }) + txt(0, 141, 'commits a day', { fs: small, weight: 700, fill: t.text })
     : txt(0, 48, `${num(daily)} commits a day`, { fs: small, weight: 800, fill: t.text }));
   wrapLines(`${num(total.commits)} in ${WINDOW_DAYS} days across ${total.measured} products${engineers === 1 ? ', by one engineer and a team of AI agents' : ''}.`, max)
     .forEach((ln, i) => out.push(txt(0, sub + i * 18, ln, { fs: 13, fill: t.muted })));
   if (total.weeks) {
-    const c = loadCurve(total.weeks, L.tx, L.tw, base, L.tall), at = total.weeks.indexOf(c.peak), [px, py] = c.pts[at];
-    out.push(`<path d="${c.area}" fill="url(#${id}h)"/><path d="${c.line}" fill="none" stroke="${t.hot}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${r1(px)}" cy="${r1(py)}" r="4" fill="${t.spark}"/>`);
-    const right = px > L.tx + L.tw / 2;
-    out.push(txt(px + (right ? -11 : 11), py + 5, `${num(c.peak)} in one week`, { fs: 13, weight: 700, anchor: right ? 'end' : undefined, fill: t.text }));
+    const c = loadCurve(total.weeks, L.tx, L.tw, base, L.tall), at = total.weeks.indexOf(c.peak);
+    out.push(`<path d="${c.area}" fill="url(#${id}h)"/><path d="${c.line}" fill="none" stroke="${t.hot}" stroke-width="2.5" stroke-linejoin="round"/>`);
+    const [px, py] = c.pts[at] || [], right = px > L.tx + L.tw / 2;
+    if (at >= 0) out.push(`<circle cx="${r1(px)}" cy="${r1(py)}" r="4" fill="${t.spark}"/>` + txt(px + (right ? -11 : 11), py + 5, `${num(c.peak)} in one week`, { fs: 13, weight: 700, anchor: right ? 'end' : undefined, fill: t.text }));
     flows.push(flow(c.line, 0, t, 4));
   }
   out.push(`<path d="M${bus} ${base}H${L.end}" stroke="${t.hot}" stroke-width="4" stroke-linecap="round"/>`);
