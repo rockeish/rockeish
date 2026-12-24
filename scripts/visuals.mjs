@@ -2,7 +2,8 @@
  * visuals.mjs: the SVG figures for the profile page.
  *
  * Visual language: a utility single-line diagram drawn in one metal. Copper marks
- * whatever is energized; blue marks the second back end; everything else is ink or hairline.
+ * whatever is energized; everything else is ink or hairline. The map is the exception: each
+ * product has a wire color of its own (`wire` in projects.json), so it can be followed end to end.
  * Five figures, each with one job: who (hero), what is moving (board), how it connects (map),
  * how it ships (system), in what (languages). The hero is a city built from the commit data;
  * the system figure shows the same blocks being built, checked and added to it.
@@ -27,7 +28,8 @@ import { esc, fmtBig, fmtDate, fmtShort, num } from './showcase-format.mjs';
 /** Ink and canvas match GitHub's own. `scene` colors the hero: a city at night, or an architect's model of it by day. */
 export const THEMES = {
   dark: {
-    bg: '#0d1117', panel: '#13203a', line: '#30363d', text: '#f0f6fc', muted: '#9198a1', hot: '#e8975c', cool: '#7fb0e6', spark: '#ffd2a6', ink: '#0d1117', track: '#1b2028',
+    bg: '#0d1117', panel: '#13203a', line: '#30363d', text: '#f0f6fc', muted: '#9198a1', hot: '#e8975c', spark: '#ffd2a6', ink: '#0d1117', track: '#1b2028',
+    wires: { rose: '#fd617f', orange: '#c97405', amber: '#fed413', lime: '#9ec20d', green: '#60fa97', teal: '#1ca477', sky: '#12c2f9', blue: '#badcfd', indigo: '#6180fe', violet: '#c25ccc', pink: '#fda7c1' },
     scene: {
       sky: ['#050a16', '#0b1730', '#1d2747', '#0d1117'], left: '#0a1226', right: '#1b2d52', roof: '#2b4270', pane: ['#ffa85e', '#ffd9ae'],
       plate: ['#0b1322', '#101a2e'], edge: ['#0a1222', '#101c33'], road: '#7d4a2c', car: ['#fff3dc', '#ff8a5c'], steel: '#8fa6c4', wire: '#7489a8',
@@ -35,7 +37,8 @@ export const THEMES = {
     },
   },
   light: {
-    bg: '#ffffff', panel: '#eaf2fa', line: '#d1d9e0', text: '#1f2328', muted: '#59636e', hot: '#a84f16', cool: '#2f6fae', spark: '#e0691a', ink: '#ffffff', track: '#eff2f5',
+    bg: '#ffffff', panel: '#eaf2fa', line: '#d1d9e0', text: '#1f2328', muted: '#59636e', hot: '#a84f16', spark: '#e0691a', ink: '#ffffff', track: '#eff2f5',
+    wires: { rose: '#e0497c', orange: '#831c02', amber: '#805c03', lime: '#948d01', green: '#018455', teal: '#02544c', sky: '#0596c3', blue: '#115bcd', indigo: '#8b6ef2', violet: '#551d9f', pink: '#8f427f' },
     scene: {
       sky: ['#cfe3f6', '#e3eef9', '#fdeedd', '#ffffff'], left: '#a9bed4', right: '#dbe6f1', roof: '#f8fbfe', pane: ['#5d7c9d', '#7f9cba'],
       plate: ['#c9d8e6', '#d9e5f0'], edge: ['#8ea6bf', '#a9bed3'], road: '#ffffff', car: ['#a84f16', '#2f6fae'], steel: '#4a6480', wire: '#6d86a0',
@@ -159,7 +162,7 @@ const source = (cx, cy, r, t) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="$
 /** Filled is closed (current flows); hollow is open. Shape carries the state, not color alone. */
 const breaker = (cx, cy, size, closed, t) => `<rect x="${r1(cx - size / 2)}" y="${r1(cy - size / 2)}" width="${size}" height="${size}" rx="2" `
   + (closed ? `fill="${t.hot}"/>` : `fill="${t.bg}" stroke="${t.muted}" stroke-width="1.5"/>`);
-const flow = (path, delay, t, w = 3) => `<path class="flow" pathLength="100" d="${path}" fill="none" stroke="${t.spark}" stroke-width="${w}" style="animation-delay:${r1(delay)}s"/>`;
+const flow = (path, delay, t, w = 3, color = t.spark) => `<path class="flow" pathLength="100" d="${path}" fill="none" stroke="${color}" stroke-width="${w}" style="animation-delay:${r1(delay)}s"/>`;
 
 /** A solid block in the city's projection, standing with its footprint centered on (x, y). */
 function block(x, y, a, h, t, o = {}) {
@@ -495,10 +498,10 @@ export function topology(d) {
 }
 
 function mapLayout(L, { backends, order, channels }, t) {
-  const { a, pill, z, fs, id } = L, top = 40, pitch = 36, bar = 9, ph = 26;
+  const { a, pill, z, fs } = L, top = 40, pitch = 36, bar = 13, ph = 26;
   const span = order.length * pitch, rowY = new Map(order.map((p, i) => [p, top + pitch * (i + 0.5)]));
-  const tones = [t.hot, t.cool], tone = new Map(backends.flatMap((b, i) => b.list.map((p) => [p, tones[i % 2]])));
-  const [pa, pb] = pill, out = [], runs = [], flows = [];
+  const tone = (p) => t.wires[p.wire] ?? t.muted;
+  const [pa, pb] = pill, out = [], runs = [], flows = [], entry = new Map();
   // Stack each side's bars down its edge, one slot per link, and share the spare height between them.
   const stack = (groups, slot) => {
     const gap = (span - groups.reduce((n, g) => n + g.list.length * slot, 0)) / groups.length;
@@ -506,43 +509,39 @@ function mapLayout(L, { backends, order, channels }, t) {
     return groups.map((g) => { const at = { ...g, y, h: g.list.length * slot, slot }; y += at.h + gap; return at; });
   };
   const bend = (x1, y1, x2, y2) => `C${r1((x1 + x2) / 2)} ${r1(y1)} ${r1((x1 + x2) / 2)} ${r1(y2)} ${r1(x2)} ${r1(y2)}`;
-  const label = (g, x, side, c) => {
+  // A bar is the mix of its products: one block of color for each, in the order they are listed.
+  const mix = (g, x) => g.list.forEach((p, k) => out.push(`<rect x="${x}" y="${r1(g.y + k * g.slot + 0.75)}" width="${bar}" height="${g.slot - 1.5}" rx="2.5" fill="${tone(p)}"/>`));
+  const label = (g, x, side) => {
     const n = `${g.list.length}`;
     if (L.beside) out.push(txt(x, g.y + g.h / 2 - 1, g.name, { fs: 17, weight: 700, anchor: side, fill: t.text }), txt(x, g.y + g.h / 2 + 18, `${n} ${g.list.length === 1 ? 'product' : 'products'}`, { fs: 13, anchor: side, fill: t.muted }));
-    else out.push(txt(x, g.y - 8, `${g.name} ${n}`, { fs: 12.5, weight: 700, anchor: side, fill: c, halo: t.bg, haloW: 7 }));
+    else out.push(txt(x, g.y - 8, `${g.name} ${n}`, { fs: 12.5, weight: 700, anchor: side, fill: t.text, halo: t.bg, haloW: 7 }));
   };
-  const entry = new Map();
-  stack(backends, 20).forEach((b, i) => {
-    const c = tones[i % 2];
-    b.list.forEach((p, k) => entry.set(p, [b.y + (k + 0.5) * b.slot, c]));
-    out.push(`<rect x="${a}" y="${r1(b.y)}" width="${bar}" height="${r1(b.h)}" rx="4" fill="${c}"/>`);
-    label(b, L.beside ? a - 16 : a, L.beside ? 'end' : undefined, t.text);
+  const ribbon = (path, w, p) => `<path d="${path}" fill="none" stroke="${tone(p)}" stroke-width="${w}" stroke-opacity="0.24"/><path d="${path}" fill="none" stroke="${tone(p)}" stroke-width="${L.sw}"/>`;
+  stack(backends, 22).forEach((b) => {
+    b.list.forEach((p, k) => entry.set(p, b.y + (k + 0.5) * b.slot));
+    mix(b, a);
+    label(b, L.beside ? a - 16 : a, L.beside ? 'end' : undefined);
   });
-  const ends = stack(channels, 13);
-  ends.forEach((c, ci) => {
-    out.push(`<rect x="${z}" y="${r1(c.y)}" width="${bar}" height="${r1(c.h)}" rx="4" fill="${t.text}"/>`);
-    label(c, L.beside ? z + bar + 16 : z + bar, L.beside ? undefined : 'end', t.text);
+  stack(channels, 13).forEach((c, ci) => {
+    mix(c, z);
+    label(c, L.beside ? z + bar + 16 : z + bar, L.beside ? undefined : 'end');
     c.list.forEach((p, k) => {
-      const ry = rowY.get(p), y = c.y + (k + 0.5) * c.slot, [ey] = entry.get(p);
-      const path = `d="M${pb} ${ry}${bend(pb, ry, z, y)}" fill="none" stroke="${tone.get(p)}"`;
-      runs.push(`<path ${path} stroke-width="${c.slot - 2}" stroke-opacity="0.12"/><path ${path} stroke-width="${L.sw}" stroke-opacity="0.6"/>`);
-      flows.push(flow(`M${a + bar} ${r1(ey)}${bend(a + bar, ey, pa, ry)}H${pb}${bend(pb, ry, z, y)}`, (order.indexOf(p) * 0.45 + ci * 2.1) % 8, t, L.sw + 1));
+      const ry = rowY.get(p), y = c.y + (k + 0.5) * c.slot, ey = entry.get(p);
+      runs.push(ribbon(`M${pb} ${ry}${bend(pb, ry, z, y)}`, c.slot - 4, p));
+      flows.push(flow(`M${a + bar} ${r1(ey)}${bend(a + bar, ey, pa, ry)}H${pb}${bend(pb, ry, z, y)}`, (order.indexOf(p) * 0.45 + ci * 2.1) % 8, t, L.sw + 1, t.text));
     });
   });
-  const feeders = order.map((p) => {
-    const path = `d="M${a + bar} ${r1(entry.get(p)[0])}${bend(a + bar, entry.get(p)[0], pa, rowY.get(p))}" fill="none" stroke="${tone.get(p)}"`;
-    return `<path ${path} stroke-width="17" stroke-opacity="0.2"/><path ${path} stroke-width="${L.sw + 1}" stroke-opacity="0.85"/>`;
-  });
-  const pills = order.map((p) => `<rect x="${pa}" y="${rowY.get(p) - ph / 2}" width="${pb - pa}" height="${ph}" rx="${ph / 2}" fill="${t.bg}" stroke="${tone.get(p)}" stroke-width="1.5"/>${txt((pa + pb) / 2, rowY.get(p) + 4.5, p.name, { fs, weight: 600, anchor: 'middle', fill: t.text })}`);
+  const feeders = order.map((p) => ribbon(`M${a + bar} ${r1(entry.get(p))}${bend(a + bar, entry.get(p), pa, rowY.get(p))}`, 16, p));
+  const pills = order.map((p) => `<rect x="${pa}" y="${rowY.get(p) - ph / 2}" width="${pb - pa}" height="${ph}" rx="${ph / 2}" fill="${t.bg}" stroke="${tone(p)}" stroke-width="2.5"/>${txt((pa + pb) / 2, rowY.get(p) + 4.5, p.name, { fs, weight: 600, anchor: 'middle', fill: t.text })}`);
   return { h: top + span + 36, svg: [...feeders, ...runs, ...flows, ...pills, ...out].join('\n  ') };
 }
 
 export function mapSvg(d, act, t) {
   const topo = topology(d);
-  const wide = mapLayout({ a: 112, pill: [292, 428], z: 604, fs: 13.5, sw: 2, beside: true }, topo, t);
-  const narrow = mapLayout({ a: 0, pill: [98, 212], z: 311, fs: 12, sw: 1.5, beside: false }, topo, t);
+  const wide = mapLayout({ a: 112, pill: [292, 428], z: 604, fs: 13.5, sw: 2.2, beside: true }, topo, t);
+  const narrow = mapLayout({ a: 0, pill: [96, 208], z: 307, fs: 12, sw: 1.8, beside: false }, topo, t);
   const names = (list) => list.map((p) => p.name).join(', ');
-  const label = `Map of ${topo.order.length} products from back end to audience. ${topo.backends.map((b) => `${b.name} runs ${names(b.list)}`).join('. ')}. ${topo.channels.map((c) => `${c.name}: ${c.list.length === topo.order.length ? `all ${c.list.length}` : names(c.list)}`).join('. ')}.`;
+  const label = `Map of ${topo.order.length} products from back end to audience. Each product has its own color, and each bar shows the mix of products behind it. ${topo.backends.map((b) => `${b.name} runs ${names(b.list)}`).join('. ')}. ${topo.channels.map((c) => `${c.name}: ${c.list.length === topo.order.length ? `all ${c.list.length}` : names(c.list)}`).join('. ')}.`;
   return figure(wide.h, label, t, wide.svg, narrow.svg);
 }
 

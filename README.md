@@ -1,6 +1,6 @@
 By day, I lead reliability-compliance work in the energy sector. On my own, I build and run 10 live products with AI agents that work behind review and test gates.
 
-**Try one:** <a href="https://gridlab.beyondvolatility.com/grid-lab/">Grid Lab in 3D</a> · <a href="https://engibyte-power-triangle.rockeish.chatgpt.site/">Move a power triangle</a> · <a href="https://reliefflow.beyondvolatility.com/stretches/desk">Take a desk break</a> · <a href="https://jalingo.beyondvolatility.com/press">Watch JaLingo</a>
+**Try one:** <a href="https://kvsim.com/">Grid Lab in 3D</a> · <a href="https://engibyte-power-triangle.rockeish.chatgpt.site/">Move a power triangle</a> · <a href="https://reliefflowapp.com/stretches/desk">Take a desk break</a> · <a href="https://jalingo.beyondvolatility.com/press">Watch JaLingo</a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero.dark.svg">
@@ -49,11 +49,11 @@ All 11 products shipped in the last 14 days.
 
 ## Architecture
 
-11 products on 2 back ends (Firebase and Supabase), 4 on the App Store and 7 on Google Play. They share one set of release controls.
+11 products on 2 back ends (Firebase and Supabase), 6 on the App Store and 7 on Google Play. They share one set of release controls. Follow a color from a back end, through its product, to the places people can open it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/map.dark.svg">
-  <img src="assets/map.light.svg" alt="Map of 11 products from back end to audience. Firebase runs Grid Lab, EngiByte, Compliance OS, ParentPod, Longevity, JaLingo, ReliefFlow, TheLoop, Bid Spotter. Supabase runs RealInvestorX, Apex. Web: all 11. Google Play: EngiByte, ParentPod, Longevity, JaLingo, ReliefFlow, RealInvestorX, Apex. App Store: ParentPod, JaLingo, ReliefFlow, Apex." width="100%" height="472">
+  <img src="assets/map.light.svg" alt="Map of 11 products from back end to audience. Each product has its own color, and each bar shows the mix of products behind it. Firebase runs Grid Lab, EngiByte, Compliance OS, ParentPod, Longevity, JaLingo, ReliefFlow, TheLoop, Bid Spotter. Supabase runs RealInvestorX, Apex. Web: all 11. Google Play: EngiByte, ParentPod, Longevity, JaLingo, ReliefFlow, RealInvestorX, Apex. App Store: EngiByte, ParentPod, Longevity, JaLingo, ReliefFlow, Apex." width="100%" height="472">
 </picture>
 
 ## How I ship with AI
@@ -89,7 +89,7 @@ Every repository starts from the same written standards: `architecture`, `coding
 
 ## Flagships
 
-**[Grid Lab](https://gridlab.beyondvolatility.com/grid-lab/)**. Fault a transmission line in 3D and watch protection and generators respond.  
+**[Grid Lab](https://kvsim.com/)**. Fault a transmission line in 3D and watch protection and generators respond.  
 <sub>React, TypeScript, Three.js, Vite, Firebase, Cloudflare</sub>
 
 <details open>
@@ -137,27 +137,27 @@ Every repository starts from the same written standards: `architecture`, `coding
 
 ### Energy & engineering
 
-- **[EngiByte](https://engibyte.beyondvolatility.com)**. Short engineering lessons with practice questions and worked answers. AI-checked practice, pending licensed professional review.  
-  <sub>TypeScript, React Native, Expo, Firebase · [Power triangle](https://engibyte-power-triangle.rockeish.chatgpt.site/) · [Worksheet](https://engibyte-power-triangle.rockeish.chatgpt.site/EngiByte-worksheet.pdf) · [Google Play](https://play.google.com/store/apps/details?id=com.engibyte.app)</sub>
+- **[EngiByte](https://engibyte.com/)**. A daily engineering quiz with short crash courses. A licensed engineer reviewed the Power PE question bank and worked problems. The mock exams and electrician questions were not part of that review.  
+  <sub>TypeScript, React Native, Expo, Firebase · [Power triangle](https://engibyte-power-triangle.rockeish.chatgpt.site/) · [Worksheet](https://engibyte-power-triangle.rockeish.chatgpt.site/EngiByte-worksheet.pdf) · [App Store](https://apps.apple.com/us/app/engibyte/id6826589179) · [Google Play](https://play.google.com/store/apps/details?id=com.engibyte.app)</sub>
 - **[Compliance OS](https://compliance.beyondvolatility.com/)** (parked). Maps NERC requirements to controls, evidence, gaps and review.  
   <sub>TypeScript, React, Firebase</sub>
 
 ### Consumer
 
 - **[Longevity](https://longevity.beyondvolatility.com/)**. See what your days are doing to your energy.  
-  <sub>TypeScript, Next.js, React, Capacitor, Firebase · [Google Play](https://play.google.com/store/apps/details?id=com.longevity.health)</sub>
-- **[ReliefFlow](https://reliefflow.beyondvolatility.com)**. Guided stretching that fits the minutes you have.  
-  <sub>TypeScript, Next.js, React, Firebase · [App Store](https://apps.apple.com/app/id6826588921) · [Google Play](https://play.google.com/store/apps/details?id=com.reliefflow.app)</sub>
-- **[TheLoop](https://theloop.beyondvolatility.com/)**. A private chronological feed for people you know.  
+  <sub>TypeScript, Next.js, React, Capacitor, Firebase · [App Store](https://apps.apple.com/us/app/longevity-vitality-compass/id6826589586) · [Google Play](https://play.google.com/store/apps/details?id=com.longevity.health)</sub>
+- **[ReliefFlow](https://reliefflowapp.com/)**. Guided stretching that fits the minutes you have.  
+  <sub>TypeScript, Next.js, React, Capacitor, Firebase · [App Store](https://apps.apple.com/app/id6826588921) · [Google Play](https://play.google.com/store/apps/details?id=com.reliefflow.app)</sub>
+- **[TheLoop](https://theloopsocial.fun/)**. A private social app for people you already know.  
   <sub>TypeScript, React, Vite, Firebase</sub>
 
 ### Data & analysis
 
-- **[RealInvestorX](https://realinvestorx.beyondvolatility.com/)**. Real-estate deal review with explicit assumptions.  
-  <sub>TypeScript, React, Express, Turborepo, Supabase · [Google Play](https://play.google.com/store/apps/details?id=com.realinvestorx.app)</sub>
-- **[Bid Spotter](https://bidspotter.beyondvolatility.com)**. Government work you can answer, ranked daily.  
+- **[RealInvestorX](https://realinvestorx.com/)**. Real-estate deal review with explicit assumptions.  
+  <sub>TypeScript, React, Supabase · [Google Play](https://play.google.com/store/apps/details?id=com.realinvestorx.app)</sub>
+- **[Bid Spotter](https://bidspotter.beyondvolatility.com)**. Government bids for energy and engineering firms, updated daily.  
   <sub>TypeScript, React, Vite, Firebase</sub>
-- **[Apex](https://apex.beyondvolatility.com/)**. Personal finance and retirement planning with Monte Carlo runs.  
+- **[Apex](https://apex.beyondvolatility.com/)**. Personal finance and retirement planning that runs on numbers you enter or import.  
   <sub>TypeScript, React, Vite, Supabase · [App Store](https://apps.apple.com/app/id6837826100) · [Google Play](https://play.google.com/store/apps/details?id=com.beyondvolatility.apex)</sub>
 
 ### Platform

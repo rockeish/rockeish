@@ -255,7 +255,16 @@ test('the map draws every product once and only the channels it really has', () 
   const topo = topology(d);
   assert.deepEqual(topo.backends.map((b) => [b.name, b.list.map((p) => p.name)]), [['One', ['Alpha', 'Charlie']], ['Two', ['Bravo']]]);
   assert.deepEqual(topo.channels.map((c) => [c.name, c.list.map((p) => p.name)]), [['Web', ['Alpha', 'Bravo']], ['Google Play', ['Charlie']], ['App Store', ['Alpha']]], 'a store needs a listing, not just a platform');
-  assert.deepEqual(new Set(topology(projects).order.map((p) => p.name)), new Set(projects.projects.filter((p) => p.repo).map((p) => p.name)), 'every product with a repository names its back end');
+  const { order, channels } = topology(projects);
+  assert.deepEqual(new Set(order.map((p) => p.name)), new Set(projects.projects.filter((p) => p.repo).map((p) => p.name)), 'every product with a repository names its back end');
+  assert.equal(new Set(order.map((p) => p.wire)).size, order.length, 'every product has a wire color of its own');
+  for (const [name, t] of Object.entries(THEMES)) {
+    for (const p of order) assert.ok(t.wires[p.wire], `${p.name}: "${p.wire}" is a wire color in the ${name} theme`);
+    for (const l of layouts(renderAll().map[name])) {
+      const blocks = (p) => l.inner.split(`rx="2.5" fill="${t.wires[p.wire]}"`).length - 1;
+      for (const p of order) assert.equal(blocks(p), 1 + channels.filter((c) => c.list.includes(p)).length, `${p.name} has a block in its back end and in each place it reaches`);
+    }
+  }
 });
 
 test('published weeks add up to the published 90-day counts', () => {
@@ -323,7 +332,8 @@ test('text and current meet WCAG contrast on the card in both themes', () => {
   for (const [name, t] of Object.entries(THEMES)) {
     for (const ink of ['text', 'muted', 'hot']) for (const under of ['bg', 'panel']) assert.ok(ratio(t[ink], t[under]) >= 4.5, `${name} ${ink} on ${under}`);
     assert.ok(ratio(t.ink, t.hot) >= 4.5, `${name} check mark on a gate`);
-    assert.ok(ratio(t.cool, t.bg) >= 3 && ratio(t.scene.beacon, t.bg) >= 3, `${name} second back end and failed gate`);
+    assert.ok(ratio(t.scene.beacon, t.bg) >= 3, `${name} failed gate`);
+    for (const [wire, c] of Object.entries(t.wires)) for (const under of ['bg', 'panel']) assert.ok(ratio(c, t[under]) >= 3, `${name} ${wire} wire on ${under}`);
     // Hero text sits on the sky (name, role) and on the ground (numbers, caption).
     for (const c of t.scene.sky.slice(0, 2)) assert.ok(ratio(t.text, c) >= 7, `${name} name on ${c}`);
     for (const c of t.scene.sky.slice(2)) assert.ok(ratio(t.scene.caption, c) >= 4.5, `${name} caption on ${c}`);

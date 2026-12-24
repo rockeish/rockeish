@@ -99,7 +99,7 @@
   "featured": [
     {
       "label": "Grid Lab in 3D",
-      "url": "https://gridlab.beyondvolatility.com/grid-lab/"
+      "url": "https://kvsim.com/"
     },
     {
       "label": "Move a power triangle",
@@ -107,7 +107,7 @@
     },
     {
       "label": "Take a desk break",
-      "url": "https://reliefflow.beyondvolatility.com/stretches/desk"
+      "url": "https://reliefflowapp.com/stretches/desk"
     },
     {
       "label": "Watch JaLingo",
@@ -266,7 +266,7 @@
       "platforms": [
         "Web"
       ],
-      "url": "https://gridlab.beyondvolatility.com/grid-lab/",
+      "url": "https://kvsim.com/",
       "repo": "grid-lab",
       "highlights": [
         "Solves power flow, faults and dynamics in the browser on the 9-, 39- and 118-bus public test cases"
@@ -276,14 +276,15 @@
         "Standards": "Teaching models cover NERC PRC-029-2 ride-through, PRC-019-2 coordination and BAL-003-2 frequency response.",
         "Evidence": "Results are checked against independent references: pandapower for power flow, SciPy for dynamics and a phase-domain fault solve. Values are labeled calculated, sourced or authored. It is for learning, not for operating a real system."
       },
-      "backend": "Firebase"
+      "backend": "Firebase",
+      "wire": "rose"
     },
     {
       "name": "EngiByte",
       "category": "Energy & engineering",
       "status": "Live",
-      "tagline": "Short engineering lessons with practice questions and worked answers.",
-      "blurb": "Short STEM and engineering lessons with practice questions, worked answers and review sessions.",
+      "tagline": "A daily engineering quiz with short crash courses.",
+      "blurb": "A daily engineering quiz with short crash courses, plus paid practice for the PE Electrical Power exam.",
       "stack": [
         "TypeScript",
         "React Native",
@@ -295,17 +296,18 @@
         "iOS",
         "Android"
       ],
-      "url": "https://engibyte.beyondvolatility.com",
+      "url": "https://engibyte.com/",
       "repo": "engibyte",
       "packagePath": "mobile/package.json",
       "highlights": [
-        "Electrician practice uses original worked examples with answers you can reveal one at a time",
-        "One Expo/React Native codebase → iOS, Android, and an installable PWA; onboarding-derived public handles keep private identity off leaderboards"
+        "Missed questions come back at growing intervals, and the questions and courses work offline",
+        "One Expo and React Native codebase ships to iOS, Android and the web"
       ],
       "links": {
+        "appStore": "https://apps.apple.com/us/app/engibyte/id6826589179",
         "googlePlay": "https://play.google.com/store/apps/details?id=com.engibyte.app"
       },
-      "note": "AI-checked practice, pending licensed professional review.",
+      "note": "A licensed engineer reviewed the Power PE question bank and worked problems. The mock exams and electrician questions were not part of that review.",
       "more": [
         {
           "label": "Power triangle",
@@ -316,7 +318,8 @@
           "url": "https://engibyte-power-triangle.rockeish.chatgpt.site/EngiByte-worksheet.pdf"
         }
       ],
-      "backend": "Firebase"
+      "backend": "Firebase",
+      "wire": "orange"
     },
     {
       "name": "Compliance OS",
@@ -335,16 +338,17 @@
       "url": "https://compliance.beyondvolatility.com/",
       "repo": "compliance",
       "highlights": [
-        "Governed NERC library with 117 standards and 789 requirements; evidence management and role-based review workflows"
+        "A NERC standards library built from NERC's own published workbooks, with evidence records and role-based review steps"
       ],
-      "backend": "Firebase"
+      "backend": "Firebase",
+      "wire": "amber"
     },
     {
       "name": "ParentPod",
       "category": "Consumer",
       "status": "Live",
       "tagline": "A shared baby tracker for the whole care team.",
-      "blurb": "Co-parents, grandparents, and caregivers share one timeline for feeds, sleep, diapers, medicine, growth, and handoffs.",
+      "blurb": "Co-parents, grandparents and sitters share one timeline for feeds, sleep, diapers, growth and handoffs.",
       "stack": [
         "TypeScript",
         "React",
@@ -373,14 +377,15 @@
         "Access": "Firestore rules enforce per-child access on the server and deny by default.",
         "Release": "Stripe on the web and RevenueCat in the app stores resolve to one entitlement. A version gate blocks outdated apps."
       },
-      "backend": "Firebase"
+      "backend": "Firebase",
+      "wire": "lime"
     },
     {
       "name": "Longevity",
       "category": "Consumer",
       "status": "Live",
       "tagline": "See what your days are doing to your energy.",
-      "blurb": "One short daily log — sleep, movement, drinks, water, mood — turns into a plain read on today, the comparisons your own history supports, and the long view. Alcohol is one input among several, not the subject.",
+      "blurb": "One short daily check-in for sleep, movement, water and mood shows which habits come before your better mornings. Alcohol tracking is optional.",
       "stack": [
         "TypeScript",
         "Next.js",
@@ -396,20 +401,22 @@
       "url": "https://longevity.beyondvolatility.com/",
       "repo": "longevity",
       "highlights": [
-        "Four-route spine: today's read and check-in, your own comparisons, the long view, and the facts the model consumes",
-        "Next.js + Capacitor, fully usable signed out and encrypted on device; signing in adds per-user cloud sync"
+        "Findings come from your own days, show how many mornings they rest on, and never claim one thing caused another",
+        "Next.js and Capacitor; entries are encrypted on the device, and a free account syncs them"
       ],
       "links": {
+        "appStore": "https://apps.apple.com/us/app/longevity-vitality-compass/id6826589586",
         "googlePlay": "https://play.google.com/store/apps/details?id=com.longevity.health"
       },
-      "backend": "Firebase"
+      "backend": "Firebase",
+      "wire": "green"
     },
     {
       "name": "JaLingo",
       "category": "Consumer",
       "status": "Live",
       "tagline": "A story game set in Jamaica. Choose a reply in Patwa, then reveal the English meaning.",
-      "blurb": "A story game set in Jamaica. Choose a reply in Patwa, then reveal the English meaning. The Patwa is a draft awaiting review by Jamaican speakers. Some dialogue uses synthetic voices.",
+      "blurb": "A story game set in Jamaica. Choose a reply in Patwa, then reveal the English meaning. The Patwa is a draft awaiting review by Jamaican speakers. The story voices are synthetic.",
       "stack": [
         "Godot",
         "C#",
@@ -417,14 +424,15 @@
         "Firebase"
       ],
       "platforms": [
-        "iPhone",
+        "iOS",
+        "Android",
         "Web"
       ],
       "url": "https://jalingo.beyondvolatility.com",
       "repo": "JaLingo",
       "highlights": [
         "Walk through Kingston and choose how to answer the people you meet",
-        "The island map covers all 14 parishes. Android testing is underway"
+        "The island map covers all 14 parishes, on iPhone and Android"
       ],
       "links": {
         "appStore": "https://apps.apple.com/us/app/jalingo/id6809227114",
@@ -436,42 +444,46 @@
         "Architecture": "A Godot game in C#. Story and learning rules live in a C# library that runs and tests without the game engine.",
         "Delivery": "Kingston is walkable and the island map covers all 14 parishes. Parish packs download separately and must pass a signature check before they load."
       },
-      "backend": "Firebase"
+      "backend": "Firebase",
+      "wire": "teal"
     },
     {
       "name": "ReliefFlow",
       "category": "Consumer",
       "status": "Live",
       "tagline": "Guided stretching that fits the minutes you have.",
-      "blurb": "Pick how long you have, from 5 to 60 minutes, and follow a guided timer through a full-body stretching session built around the areas you chose — hips, shoulders, or lower back.",
+      "blurb": "Say how long you have, from a two-minute desk break to an hour on the mat, and follow a guided session built around the areas that feel tight.",
       "stack": [
         "TypeScript",
         "Next.js",
         "React",
+        "Capacitor",
         "Firebase"
       ],
       "platforms": [
         "Web",
-        "PWA"
+        "iOS",
+        "Android"
       ],
-      "url": "https://reliefflow.beyondvolatility.com",
+      "url": "https://reliefflowapp.com/",
       "repo": "reliefflow",
       "highlights": [
-        "Sessions are assembled to the minutes you actually have rather than fixed to one routine length",
-        "Streaks and a private journal keep the habit visible; installable PWA on Next.js with Firebase Auth and Firestore"
+        "Sessions are built around your areas, your time and how the last one felt",
+        "A streak that allows rest days and a private journal keep the habit visible; a TV can show the session with the phone as remote"
       ],
       "links": {
         "appStore": "https://apps.apple.com/app/id6826588921",
         "googlePlay": "https://play.google.com/store/apps/details?id=com.reliefflow.app"
       },
-      "backend": "Firebase"
+      "backend": "Firebase",
+      "wire": "sky"
     },
     {
       "name": "TheLoop",
       "category": "Consumer",
-      "status": "Live · maintained",
-      "tagline": "A private chronological feed for people you know.",
-      "blurb": "Create a circle, share text updates in order, and message people directly without a recommendation feed.",
+      "status": "Live · beta",
+      "tagline": "A private social app for people you already know.",
+      "blurb": "Sort people into circles. Every post goes only to the circle you pick, and nothing is posted publicly.",
       "stack": [
         "TypeScript",
         "React",
@@ -482,48 +494,49 @@
         "Web",
         "PWA"
       ],
-      "url": "https://theloop.beyondvolatility.com/",
+      "url": "https://theloopsocial.fun/",
       "repo": "TheLoop",
       "localRepo": "theloop",
       "highlights": [
-        "Circle-based access, chronological text posts, direct messaging, and explicit analytics consent",
-        "Text posts and direct messages are live; media uploads and paid memberships remain disabled pending their backend services"
+        "Text, photo and video posts, direct messages and a daily intention, with circle access enforced by database rules",
+        "Text posts and messages written offline send when the connection returns"
       ],
-      "backend": "Firebase"
+      "backend": "Firebase",
+      "wire": "blue"
     },
     {
       "name": "RealInvestorX",
       "category": "Data & analysis",
       "status": "Live",
       "tagline": "Real-estate deal review with explicit assumptions.",
-      "blurb": "Import, review, and compare property cash flow and return assumptions, backed by Postgres and pgvector.",
+      "blurb": "Enter a rental property, see cash flow and returns under your own assumptions, and keep the numbers behind each decision.",
       "stack": [
         "TypeScript",
         "React",
-        "Express",
-        "Turborepo",
         "Supabase"
       ],
       "platforms": [
-        "Web"
+        "Web",
+        "Android"
       ],
-      "url": "https://realinvestorx.beyondvolatility.com/",
+      "url": "https://realinvestorx.com/",
       "repo": "realinvestorx",
       "highlights": [
-        "Turborepo monorepo; Supabase Postgres + pgvector for semantic deal search",
-        "Server-mirrored HttpOnly session cookies replace client-side token storage"
+        "Estimated inputs stay marked as assumptions until you replace them, and imported values show the text they came from",
+        "The signed-in session lives in HttpOnly cookies, not in browser storage"
       ],
       "links": {
         "googlePlay": "https://play.google.com/store/apps/details?id=com.realinvestorx.app"
       },
-      "backend": "Supabase"
+      "backend": "Supabase",
+      "wire": "violet"
     },
     {
       "name": "Bid Spotter",
       "category": "Data & analysis",
       "status": "Live",
-      "tagline": "Government work you can answer, ranked daily.",
-      "blurb": "A mobile-first shortlist of federal, grant, state and local opportunities, with deadline clarity and set-aside truth on every card.",
+      "tagline": "Government bids for energy and engineering firms, updated daily.",
+      "blurb": "A daily list of open US government bids and grants for energy and engineering work, with the deadline and who may bid on every card.",
       "stack": [
         "TypeScript",
         "React",
@@ -537,17 +550,18 @@
       "url": "https://bidspotter.beyondvolatility.com",
       "repo": "bid-spotlight-pro",
       "highlights": [
-        "Thirteen governed source connectors with nine live-verified and unverified providers truthfully disabled",
-        "Technically ready for a bounded pilot; product-specific demand remains unvalidated until the documented five-operator test passes"
+        "Anyone can search the public board; a free account ranks notices against the work you do",
+        "Every source shows when it was last read, and an amended federal bid stays one entry with its newest deadline"
       ],
-      "backend": "Firebase"
+      "backend": "Firebase",
+      "wire": "indigo"
     },
     {
       "name": "Apex",
       "category": "Data & analysis",
-      "status": "Live · personal tool",
-      "tagline": "Personal finance and retirement planning with Monte Carlo runs.",
-      "blurb": "Import, categorize, and chart cash flow and net worth — with Monte Carlo retirement simulations.",
+      "status": "Live",
+      "tagline": "Personal finance and retirement planning that runs on numbers you enter or import.",
+      "blurb": "See what you own and owe, plan ahead, and test a money decision before making it. It does not connect to your bank.",
       "stack": [
         "TypeScript",
         "React",
@@ -555,18 +569,22 @@
         "Supabase"
       ],
       "platforms": [
-        "Web"
+        "Web",
+        "iOS",
+        "Android"
       ],
       "url": "https://apex.beyondvolatility.com/",
       "repo": "apex",
       "highlights": [
-        "React + Vite on Supabase (Postgres + row-level security); spreadsheet-style importer + Monte Carlo engine"
+        "Files are read on the device and nothing is saved until you approve a preview",
+        "Retirement plans run through many random market outcomes to show how often they hold"
       ],
       "links": {
         "appStore": "https://apps.apple.com/app/id6837826100",
         "googlePlay": "https://play.google.com/store/apps/details?id=com.beyondvolatility.apex"
       },
-      "backend": "Supabase"
+      "backend": "Supabase",
+      "wire": "pink"
     },
     {
       "name": "Beyond Volatility",
