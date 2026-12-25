@@ -4,7 +4,7 @@ By day, I lead reliability-compliance work in the energy sector. On my own, I bu
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero.dark.svg">
-  <img src="assets/hero.light.svg" alt="Rock, P.E. Energy reliability and compliance lead. Full-stack builder, web to mobile. 10 live products, 5,397 commits in 90 days, 17,970 commits all time, 2.5M source lines, 24 repositories, 1 engineer. As of 2026-12-24. Drawn as a transmission line feeding a city of 11 streets, one per product, with a tower for each week that had commits." width="100%" height="652">
+  <img src="assets/hero.light.svg" alt="Rock, P.E. Energy reliability and compliance lead. Full-stack builder, web to mobile. 10 live products, 5,525 commits in 90 days, 18,165 commits all time, 2.5M source lines, 24 repositories, 1 engineer. As of 2026-12-25. Drawn as a transmission line feeding a city of 11 streets, one per product, with a tower for each week that had commits." width="100%" height="652">
 </picture>
 
 <p align="center">
@@ -23,7 +23,7 @@ All 11 products shipped in the last 14 days.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/board.dark.svg">
-  <img src="assets/board.light.svg" alt="Single-line diagram of the portfolio, with a curve of commits per week for each product over the 90 days to 2026-12-24. 5,397 commits across 11 products. The latest week was the busiest, with 1,238. Energy &amp; engineering: Grid Lab 1,109, EngiByte 670, Compliance OS 217. Consumer: ReliefFlow 744, JaLingo 618, Longevity 467, ParentPod 338, TheLoop 176. Data &amp; analysis: RealInvestorX 560, Apex 313, Bid Spotter 185. 11 of 11 shipped in the last 14 days." width="100%" height="836">
+  <img src="assets/board.light.svg" alt="Single-line diagram of the portfolio, with a curve of commits per week for each product over the 90 days to 2026-12-25. 5,525 commits across 11 products. The latest week was the busiest, with 1,293. Energy &amp; engineering: Grid Lab 1,176, EngiByte 676, Compliance OS 223. Consumer: ReliefFlow 750, JaLingo 626, Longevity 477, ParentPod 343, TheLoop 181. Data &amp; analysis: RealInvestorX 566, Apex 317, Bid Spotter 190. 11 of 11 shipped in the last 14 days." width="100%" height="836">
 </picture>
 
 <details>
@@ -31,19 +31,19 @@ All 11 products shipped in the last 14 days.
 
 | Product | Version | Shipped | 90 days | All time |
 |---|---|---|--:|--:|
-| **Grid Lab** | `v2.0.0` | Dec 23 | 1,109 | 1,109 |
-| **EngiByte** | `v1.3.9` | Dec 23 | 670 | 840 |
-| **Compliance OS** | `v3.43.13` | Dec 20 | 217 | – |
-| **ReliefFlow** | `v2.1.1` | Dec 23 | 744 | 760 |
-| **JaLingo** | `v1.1.0` | Dec 24 | 618 | 781 |
-| **Longevity** | `v2.0.307` | Dec 23 | 467 | 1,624 |
-| **ParentPod** | `v2.62.521` | Dec 23 | 338 | 3,006 |
-| **TheLoop** | `v1.2.3` | Dec 19 | 176 | 834 |
-| **RealInvestorX** | `v5.54.59` | Dec 23 | 560 | 1,764 |
-| **Apex** | `v1.0.3` | Dec 23 | 313 | 1,260 |
-| **Bid Spotter** | `v2.1.0` | Dec 23 | 185 | 272 |
+| **Grid Lab** | `v2.0.0` | Dec 24 | 1,176 | 1,176 |
+| **EngiByte** | `v1.3.9` | Dec 25 | 676 | 847 |
+| **Compliance OS** | `v3.43.15` | Dec 25 | 223 | – |
+| **ReliefFlow** | `v2.1.1` | Dec 25 | 750 | 766 |
+| **JaLingo** | `v1.1.2` | Dec 25 | 626 | 791 |
+| **Longevity** | `v2.0.312` | Dec 25 | 477 | 1,634 |
+| **ParentPod** | `v2.62.521` | Dec 25 | 343 | 3,011 |
+| **TheLoop** | `v1.2.3` | Dec 25 | 181 | 839 |
+| **RealInvestorX** | `v5.54.64` | Dec 25 | 566 | 1,774 |
+| **Apex** | `v1.0.3` | Dec 24 | 317 | 1,264 |
+| **Bid Spotter** | `v2.1.0` | Dec 24 | 190 | 277 |
 
-<sub>All time: 17,970 commits and 2.5M source lines. Commits cover 23 of 24 repositories; source lines cover 23 of 24. A dash means no separate total. Nothing is estimated.</sub>
+<sub>All time: 18,165 commits and 2.5M source lines. Commits cover 23 of 24 repositories; source lines cover 23 of 24. A dash means no separate total. Nothing is estimated.</sub>
 
 </details>
 
@@ -192,4 +192,4 @@ Every repository starts from the same written standards: `architecture`, `coding
 
 ---
 
-<sub>Data as of Dec 24, 2026. App repositories are private. Every word, number and figure here is generated from <a href="data/projects.json">projects.json</a> and <a href="data/activity.json">activity.json</a> by <a href="scripts/generate-showcase.mjs">generate-showcase.mjs</a>, refreshed by a stamp-guarded local schedule.</sub>
+<sub>Data as of Dec 25, 2026. App repositories are private. Every word, number and figure here is generated from <a href="data/projects.json">projects.json</a> and <a href="data/activity.json">activity.json</a> by <a href="scripts/generate-showcase.mjs">generate-showcase.mjs</a>, refreshed by a stamp-guarded local schedule.</sub>
