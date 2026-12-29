@@ -4,7 +4,7 @@ By day, I lead reliability-compliance work in the energy sector. On my own, I bu
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero.dark.svg">
-  <img src="assets/hero.light.svg" alt="Rock, P.E. Energy reliability and compliance lead. Full-stack builder, web to mobile. 10 live products, 5,484 commits in 90 days, 18,317 commits all time, 2.5M source lines, 24 repositories, 1 engineer. As of 2026-12-27. Drawn as a transmission line feeding a city of 11 streets, one per product, with a tower for each week that had commits." width="100%" height="652">
+  <img src="assets/hero.light.svg" alt="Rock, P.E. Energy reliability and compliance lead. Full-stack builder, web to mobile. 10 live products, 5,652 commits in 90 days, 18,585 commits all time, 2.6M source lines, 24 repositories, 1 engineer. As of 2026-12-29. Drawn as a transmission line feeding a city of 11 streets, one per product, with a tower for each week that had commits." width="100%" height="652">
 </picture>
 
 <p align="center">
@@ -23,7 +23,7 @@ All 11 products shipped in the last 14 days.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/board.dark.svg">
-  <img src="assets/board.light.svg" alt="Single-line diagram of the portfolio, with a curve of commits per week for each product over the 90 days to 2026-12-27. 5,484 commits across 11 products. The latest week was the busiest, with 1,179. Energy &amp; engineering: Grid Lab 1,177, EngiByte 688, Compliance OS 193. Consumer: ReliefFlow 747, JaLingo 604, Longevity 488, ParentPod 346, TheLoop 182. Data &amp; analysis: RealInvestorX 544, Apex 321, Bid Spotter 194. 11 of 11 shipped in the last 14 days." width="100%" height="836">
+  <img src="assets/board.light.svg" alt="Single-line diagram of the portfolio, with a curve of commits per week for each product over the 90 days to 2026-12-29. 5,652 commits across 11 products. The latest week was the busiest, with 1,373. Energy &amp; engineering: Grid Lab 1,399, EngiByte 686, Compliance OS 186. Consumer: ReliefFlow 741, JaLingo 606, Longevity 500, ParentPod 305, TheLoop 182. Data &amp; analysis: RealInvestorX 534, Apex 321, Bid Spotter 192. 11 of 11 shipped in the last 14 days." width="100%" height="836">
 </picture>
 
 <details>
@@ -31,19 +31,19 @@ All 11 products shipped in the last 14 days.
 
 | Product | Version | Shipped | 90 days | All time |
 |---|---|---|--:|--:|
-| **Grid Lab** | `v2.0.0` | Dec 25 | 1,177 | 1,177 |
-| **EngiByte** | `v1.3.11` | Dec 27 | 688 | 861 |
-| **Compliance OS** | `v3.43.15` | Dec 25 | 193 | – |
-| **ReliefFlow** | `v2.1.1` | Dec 26 | 747 | 770 |
-| **JaLingo** | `v1.1.2` | Dec 26 | 604 | 795 |
-| **Longevity** | `v2.0.321` | Dec 27 | 488 | 1,653 |
-| **ParentPod** | `v2.62.525` | Dec 26 | 346 | 3,023 |
+| **Grid Lab** | `v2.0.0` | Dec 28 | 1,399 | 1,399 |
+| **EngiByte** | `v1.3.11` | Dec 27 | 686 | 861 |
+| **Compliance OS** | `v3.43.15` | Dec 25 | 186 | – |
+| **ReliefFlow** | `v2.1.1` | Dec 28 | 741 | 777 |
+| **JaLingo** | `v1.2.0` | Dec 29 | 606 | 807 |
+| **Longevity** | `v2.0.328` | Dec 28 | 500 | 1,667 |
+| **ParentPod** | `v2.62.525` | Dec 26 | 305 | 3,023 |
 | **TheLoop** | `v1.2.3` | Dec 25 | 182 | 840 |
-| **RealInvestorX** | `v5.54.75` | Dec 26 | 544 | 1,797 |
-| **Apex** | `v1.0.3` | Dec 26 | 321 | 1,275 |
-| **Bid Spotter** | `v2.1.0` | Dec 26 | 194 | 283 |
+| **RealInvestorX** | `v5.54.76` | Dec 28 | 534 | 1,799 |
+| **Apex** | `v1.0.4` | Dec 28 | 321 | 1,276 |
+| **Bid Spotter** | `v2.1.0` | Dec 26 | 192 | 283 |
 
-<sub>All time: 18,317 commits and 2.5M source lines. Commits cover 23 of 24 repositories; source lines cover 23 of 24. A dash means no separate total. Nothing is estimated.</sub>
+<sub>All time: 18,585 commits and 2.6M source lines. Commits cover 23 of 24 repositories; source lines cover 23 of 24. A dash means no separate total. Nothing is estimated.</sub>
 
 </details>
 
@@ -169,7 +169,7 @@ Every repository starts from the same written standards: `architecture`, `coding
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/languages.dark.svg">
-  <img src="assets/languages.light.svg" alt="Languages by share of 2.5M lines of source: TypeScript 50%, JavaScript 28%, Python 15%, CSS 4.2%, PHP 1.1%, Other 1.6%." width="100%" height="212">
+  <img src="assets/languages.light.svg" alt="Languages by share of 2.6M lines of source: TypeScript 49%, JavaScript 30%, Python 14%, CSS 4.2%, PHP 1.1%, Other 1.5%." width="100%" height="212">
 </picture>
 
 **Languages:** TypeScript, JavaScript, Python, PHP, C#, SQL, Bash  
@@ -192,4 +192,4 @@ Every repository starts from the same written standards: `architecture`, `coding
 
 ---
 
-<sub>Data as of Dec 27, 2026. App repositories are private. Every word, number and figure here is generated from <a href="data/projects.json">projects.json</a> and <a href="data/activity.json">activity.json</a> by <a href="scripts/generate-showcase.mjs">generate-showcase.mjs</a>, refreshed by a stamp-guarded local schedule.</sub>
+<sub>Data as of Dec 29, 2026. App repositories are private. Every word, number and figure here is generated from <a href="data/projects.json">projects.json</a> and <a href="data/activity.json">activity.json</a> by <a href="scripts/generate-showcase.mjs">generate-showcase.mjs</a>, refreshed by a stamp-guarded local schedule.</sub>
