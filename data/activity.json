@@ -1,10 +1,10 @@
 {
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-29",
   "window": "90d",
   "repoCount": {
     "source": "github",
     "method": "gh-repo-list",
-    "asOf": "2026-12-28T00:41:03.229Z",
+    "asOf": "2026-12-29T06:41:02.908Z",
     "count": 24,
     "complete": true,
     "enumerationLimit": 1000,
@@ -19,62 +19,62 @@
   "repos": [
     {
       "name": "Grid Lab",
-      "lastShipped": "2026-12-25",
-      "recent": 1177,
+      "lastShipped": "2026-12-28",
+      "recent": 1399,
       "version": "v2.0.0"
     },
     {
       "name": "ReliefFlow",
-      "lastShipped": "2026-12-26",
-      "recent": 747,
+      "lastShipped": "2026-12-28",
+      "recent": 741,
       "version": "v2.1.1"
     },
     {
       "name": "EngiByte",
       "lastShipped": "2026-12-27",
-      "recent": 688,
+      "recent": 686,
       "version": "v1.3.11"
     },
     {
       "name": "JaLingo",
-      "lastShipped": "2026-12-26",
-      "recent": 604,
-      "version": "v1.1.2"
+      "lastShipped": "2026-12-29",
+      "recent": 606,
+      "version": "v1.2.0"
     },
     {
       "name": "RealInvestorX",
-      "lastShipped": "2026-12-26",
-      "recent": 544,
-      "version": "v5.54.75"
+      "lastShipped": "2026-12-28",
+      "recent": 534,
+      "version": "v5.54.76"
     },
     {
       "name": "Longevity",
-      "lastShipped": "2026-12-27",
-      "recent": 488,
-      "version": "v2.0.321"
+      "lastShipped": "2026-12-28",
+      "recent": 500,
+      "version": "v2.0.328"
+    },
+    {
+      "name": "Apex",
+      "lastShipped": "2026-12-28",
+      "recent": 321,
+      "version": "v1.0.4"
     },
     {
       "name": "ParentPod",
       "lastShipped": "2026-12-26",
-      "recent": 346,
+      "recent": 305,
       "version": "v2.62.525"
-    },
-    {
-      "name": "Apex",
-      "lastShipped": "2026-12-26",
-      "recent": 321,
-      "version": "v1.0.3"
     },
     {
       "name": "Bid Spotter",
       "lastShipped": "2026-12-26",
-      "recent": 194,
+      "recent": 192,
       "version": "v2.1.0"
     },
     {
       "name": "Compliance OS",
       "lastShipped": "2026-12-25",
-      "recent": 193,
+      "recent": 186,
       "version": "v3.43.15"
     },
     {
@@ -85,18 +85,18 @@
     },
     {
       "name": "this profile",
-      "lastShipped": "2026-12-26",
-      "recent": 101,
+      "lastShipped": "2026-12-27",
+      "recent": 100,
       "version": null
     }
   ],
   "metrics": {
-    "asOf": "2026-12-27",
-    "commits": 18317,
+    "asOf": "2026-12-29",
+    "commits": 18585,
     "commitsByRepo": [
       {
         "label": "Other repositories",
-        "commits": 5843
+        "commits": 5853
       },
       {
         "label": "ParentPod",
@@ -104,19 +104,19 @@
       },
       {
         "label": "RealInvestorX",
-        "commits": 1797
+        "commits": 1799
       },
       {
         "label": "Longevity",
-        "commits": 1653
-      },
-      {
-        "label": "Apex",
-        "commits": 1275
+        "commits": 1667
       },
       {
         "label": "Grid Lab",
-        "commits": 1177
+        "commits": 1399
+      },
+      {
+        "label": "Apex",
+        "commits": 1276
       },
       {
         "label": "EngiByte",
@@ -128,11 +128,11 @@
       },
       {
         "label": "JaLingo",
-        "commits": 795
+        "commits": 807
       },
       {
         "label": "ReliefFlow",
-        "commits": 770
+        "commits": 777
       },
       {
         "label": "Bid Spotter",
@@ -145,36 +145,36 @@
       "scope": "owned non-archived repositories",
       "expected": 24,
       "inventoryDigest": "4c71689b15e4df38d38ffc11fb898d494030c67b2c0ae9f5683559af962db0ee",
-      "revisionDigest": "0d39037dd436be05ed3f7fb7b5bddc2101051e42ebecf15eb47db3dd2835b85a",
+      "revisionDigest": "a57c481e7b5be30cadc592519dad6052f917597b615a501c409413ec8529ea74",
       "commitsMeasured": 23,
       "sourceMeasured": 23
     },
-    "trackedFiles": 71029,
-    "linesOfSource": 2505191,
+    "trackedFiles": 71984,
+    "linesOfSource": 2574364,
     "languages": [
       {
         "name": "TypeScript",
-        "lines": 1259210
+        "lines": 1267752
       },
       {
         "name": "JavaScript",
-        "lines": 702713
+        "lines": 759490
       },
       {
         "name": "Python",
-        "lines": 371073
+        "lines": 372289
       },
       {
         "name": "CSS",
-        "lines": 105720
+        "lines": 108103
       },
       {
         "name": "PHP",
-        "lines": 27323
+        "lines": 27575
       },
       {
         "name": "Other",
-        "lines": 39152
+        "lines": 39155
       }
     ],
     "weekly": {
@@ -183,179 +183,179 @@
         0,
         0,
         0,
-        52,
-        37,
-        29,
-        17,
+        53,
+        38,
+        27,
+        27,
         20,
-        124,
-        39,
-        111,
-        748
+        127,
+        50,
+        137,
+        920
       ],
       "EngiByte": [
-        11,
-        24,
-        17,
-        15,
-        148,
+        9,
+        31,
+        14,
+        19,
+        140,
         43,
-        10,
-        16,
-        60,
-        181,
-        52,
-        65,
-        46
+        11,
+        25,
+        109,
+        129,
+        67,
+        44,
+        45
       ],
       "Compliance OS": [
-        33,
-        24,
-        9,
+        26,
+        28,
+        5,
         34,
         16,
-        7,
-        7,
+        8,
+        6,
         1,
         6,
-        21,
-        9,
-        20,
+        23,
+        12,
+        15,
         6
       ],
       "ParentPod": [
-        74,
-        19,
-        25,
+        33,
+        28,
+        16,
         12,
         12,
-        9,
-        24,
         11,
-        28,
-        27,
-        18,
-        28,
+        22,
+        15,
+        24,
+        30,
+        20,
+        23,
         59
       ],
       "Longevity": [
-        27,
         25,
-        13,
-        27,
-        38,
-        29,
+        25,
+        18,
         22,
-        20,
-        68,
-        35,
-        43,
-        47,
-        94
+        39,
+        32,
+        18,
+        31,
+        57,
+        42,
+        45,
+        40,
+        106
       ],
       "JaLingo": [
-        41,
-        22,
-        30,
-        94,
-        44,
-        36,
-        17,
-        4,
-        81,
-        80,
-        49,
-        80,
-        26
+        31,
+        27,
+        37,
+        83,
+        50,
+        34,
+        12,
+        32,
+        88,
+        52,
+        77,
+        45,
+        38
       ],
       "ReliefFlow": [
-        25,
-        19,
-        27,
-        32,
-        27,
+        12,
+        26,
+        34,
         18,
-        54,
+        27,
+        33,
+        49,
         152,
-        45,
-        125,
-        105,
-        74,
-        44
+        36,
+        133,
+        115,
+        65,
+        41
       ],
       "TheLoop": [
         15,
-        21,
-        19,
+        29,
+        12,
         10,
-        17,
+        16,
         11,
         4,
-        2,
-        17,
-        35,
-        9,
-        16,
+        7,
+        12,
+        37,
+        12,
+        11,
         6
       ],
       "RealInvestorX": [
-        39,
-        29,
-        44,
+        27,
+        40,
+        33,
         29,
         28,
         15,
         20,
-        35,
-        50,
-        75,
-        55,
-        51,
-        74
+        46,
+        39,
+        85,
+        65,
+        31,
+        76
       ],
       "Bid Spotter": [
-        12,
-        12,
-        7,
+        10,
+        16,
+        3,
         7,
         14,
         10,
         4,
-        5,
-        19,
-        30,
-        10,
-        34,
+        7,
+        17,
+        33,
+        20,
+        21,
         30
       ],
       "Apex": [
-        19,
-        26,
-        10,
-        8,
-        15,
-        12,
-        13,
-        16,
-        42,
-        44,
-        25,
-        45,
+        18,
+        33,
+        3,
+        9,
+        14,
+        14,
+        11,
+        24,
+        35,
+        46,
+        35,
+        33,
         46
       ],
       "this profile": [
-        7,
-        11,
-        9,
         6,
+        13,
         7,
         6,
+        6,
+        7,
         8,
         5,
         7,
         8,
-        10,
-        9,
+        12,
+        7,
         8
       ]
     }
