@@ -580,6 +580,30 @@
       "wire": "indigo"
     },
     {
+      "name": "JobPulse",
+      "category": "Data & analysis",
+      "status": "Live",
+      "tagline": "Scheduling, estimates and invoices for small home-service crews.",
+      "blurb": "Requests, estimates, scheduling, crew progress updates and invoices for cleaning, landscaping and handyman businesses, in one web app.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Vite",
+        "Firebase"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "url": "https://jobpulse.beyondvolatility.com/",
+      "repo": "krystal",
+      "highlights": [
+        "One place for the request, the estimate, the job and the invoice",
+        "Crew progress updates show on the job"
+      ],
+      "backend": "Firebase",
+      "wire": "coral"
+    },
+    {
       "name": "Apex",
       "category": "Data & analysis",
       "status": "Live",

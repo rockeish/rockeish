@@ -1,10 +1,10 @@
-By day, I lead reliability-compliance work in the energy sector. On my own, I build and run 10 live products with AI agents that work behind review and test gates.
+By day, I lead reliability-compliance work in the energy sector. On my own, I build and run 11 live products with AI agents that work behind review and test gates.
 
 **Try one:** <a href="https://kvsim.com/">Grid Lab in 3D</a> · <a href="https://engibyte-power-triangle.rockeish.chatgpt.site/">Move a power triangle</a> · <a href="https://reliefflowapp.com/stretches/desk">Take a desk break</a> · <a href="https://jalingo.beyondvolatility.com/press">Watch JaLingo</a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero.dark.svg">
-  <img src="assets/hero.light.svg" alt="Rock, P.E. Energy reliability and compliance lead. Full-stack builder, web to mobile. 10 live products, 5,837 commits in 90 days, 18,986 commits all time, 2.6M source lines, 25 repositories, 1 engineer. As of 2026-12-31. Drawn as a transmission line feeding a city of 11 streets, one per product, with a tower for each week that had commits." width="100%" height="652">
+  <img src="assets/hero.light.svg" alt="Rock, P.E. Energy reliability and compliance lead. Full-stack builder, web to mobile. 11 live products, 5,984 commits in 90 days, 18,986 commits all time, 2.6M source lines, 25 repositories, 1 engineer. As of 2026-12-31. Drawn as a transmission line feeding a city of 12 streets, one per product, with a tower for each week that had commits." width="100%" height="652">
 </picture>
 
 <p align="center">
@@ -19,11 +19,11 @@ By day, I lead reliability-compliance work in the energy sector. On my own, I bu
 
 ## Portfolio
 
-11 of 12 products shipped in the last 14 days.
+12 of 13 products shipped in the last 14 days.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/board.dark.svg">
-  <img src="assets/board.light.svg" alt="Single-line diagram of the portfolio, with a curve of commits per week for each product over the 90 days to 2026-12-31. 5,837 commits across 11 products. The busiest week had 1,270; the latest had 685. Energy &amp; engineering: Grid Lab 1,554, EngiByte 697, Compliance OS 175. Consumer: ReliefFlow 743, JaLingo 597, Longevity 527, ParentPod 294, TheLoop 177, Brainloot not measured. Data &amp; analysis: RealInvestorX 549, Apex 326, Bid Spotter 198. 11 of 12 shipped in the last 14 days; quiet: Brainloot." width="100%" height="874">
+  <img src="assets/board.light.svg" alt="Single-line diagram of the portfolio, with a curve of commits per week for each product over the 90 days to 2026-12-31. 5,984 commits across 12 products. The busiest week had 1,282; the latest had 699. Energy &amp; engineering: Grid Lab 1,554, EngiByte 697, Compliance OS 175. Consumer: ReliefFlow 743, JaLingo 597, Longevity 527, ParentPod 294, TheLoop 177, Brainloot not measured. Data &amp; analysis: RealInvestorX 549, Apex 326, Bid Spotter 198, JobPulse 147. 12 of 13 shipped in the last 14 days; quiet: Brainloot." width="100%" height="912">
 </picture>
 
 <details>
@@ -43,6 +43,7 @@ By day, I lead reliability-compliance work in the energy sector. On my own, I bu
 | **RealInvestorX** | `v5.54.92` | Dec 31 | 549 | 1,836 |
 | **Apex** | `v1.0.13` | Dec 31 | 326 | 1,289 |
 | **Bid Spotter** | `v2.2.6` | Dec 31 | 198 | 295 |
+| **JobPulse** | `v1.0.13` | Dec 31 | 147 | 174 |
 
 <sub>All time: 18,986 commits and 2.6M source lines. Commits cover 24 of 25 repositories; source lines cover 24 of 25. A dash means no separate total. Nothing is estimated.</sub>
 
@@ -50,11 +51,11 @@ By day, I lead reliability-compliance work in the energy sector. On my own, I bu
 
 ## Architecture
 
-12 products on 2 back ends (Firebase and Supabase), 6 on the App Store and 7 on Google Play. They share one set of release controls. Follow a color from a back end, through its product, to the places people can open it.
+13 products on 2 back ends (Firebase and Supabase), 6 on the App Store and 7 on Google Play. They share one set of release controls. Follow a color from a back end, through its product, to the places people can open it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/map.dark.svg">
-  <img src="assets/map.light.svg" alt="Map of 12 products from back end to audience. Each product has its own color, and each bar shows the mix of products behind it. Firebase runs Grid Lab, EngiByte, Compliance OS, ParentPod, Longevity, JaLingo, ReliefFlow, Brainloot, TheLoop, Bid Spotter. Supabase runs RealInvestorX, Apex. Web: all 12. Google Play: EngiByte, ParentPod, Longevity, JaLingo, ReliefFlow, RealInvestorX, Apex. App Store: EngiByte, ParentPod, Longevity, JaLingo, ReliefFlow, Apex." width="100%" height="508">
+  <img src="assets/map.light.svg" alt="Map of 13 products from back end to audience. Each product has its own color, and each bar shows the mix of products behind it. Firebase runs Grid Lab, EngiByte, Compliance OS, ParentPod, Longevity, JaLingo, ReliefFlow, Brainloot, TheLoop, Bid Spotter, JobPulse. Supabase runs RealInvestorX, Apex. Web: all 13. Google Play: EngiByte, ParentPod, Longevity, JaLingo, ReliefFlow, RealInvestorX, Apex. App Store: EngiByte, ParentPod, Longevity, JaLingo, ReliefFlow, Apex." width="100%" height="544">
 </picture>
 
 ## How I ship with AI
@@ -159,6 +160,8 @@ Every repository starts from the same written standards: `architecture`, `coding
 - **[RealInvestorX](https://realinvestorx.com/)**. Real-estate deal review with explicit assumptions.  
   <sub>TypeScript, React, Supabase · [Google Play](https://play.google.com/store/apps/details?id=com.realinvestorx.app)</sub>
 - **[Bid Spotter](https://bidspotter.beyondvolatility.com)**. Government bids for energy and engineering firms, updated daily.  
+  <sub>TypeScript, React, Vite, Firebase</sub>
+- **[JobPulse](https://jobpulse.beyondvolatility.com/)**. Scheduling, estimates and invoices for small home-service crews.  
   <sub>TypeScript, React, Vite, Firebase</sub>
 - **[Apex](https://apex.beyondvolatility.com/)**. Personal finance and retirement planning that runs on numbers you enter or import.  
   <sub>TypeScript, React, Vite, Supabase · [App Store](https://apps.apple.com/app/id6837826100) · [Google Play](https://play.google.com/store/apps/details?id=com.beyondvolatility.apex)</sub>
