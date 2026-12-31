@@ -29,7 +29,7 @@ import { esc, fmtBig, fmtDate, fmtShort, num } from './showcase-format.mjs';
 export const THEMES = {
   dark: {
     bg: '#0d1117', panel: '#13203a', line: '#30363d', text: '#f0f6fc', muted: '#9198a1', hot: '#e8975c', spark: '#ffd2a6', ink: '#0d1117', track: '#1b2028',
-    wires: { rose: '#fd617f', orange: '#c97405', amber: '#fed413', lime: '#9ec20d', green: '#60fa97', teal: '#1ca477', sky: '#12c2f9', blue: '#badcfd', indigo: '#6180fe', violet: '#c25ccc', pink: '#fda7c1' },
+    wires: { rose: '#fd617f', orange: '#c97405', amber: '#fed413', lime: '#9ec20d', green: '#60fa97', teal: '#1ca477', sky: '#12c2f9', blue: '#badcfd', indigo: '#6180fe', violet: '#c25ccc', pink: '#fda7c1', cyan: '#5eead4', coral: '#ff9b7a' },
     scene: {
       sky: ['#050a16', '#0b1730', '#1d2747', '#0d1117'], left: '#0a1226', right: '#1b2d52', roof: '#2b4270', pane: ['#ffa85e', '#ffd9ae'],
       plate: ['#0b1322', '#101a2e'], edge: ['#0a1222', '#101c33'], road: '#7d4a2c', car: ['#fff3dc', '#ff8a5c'], steel: '#8fa6c4', wire: '#7489a8',
@@ -38,7 +38,7 @@ export const THEMES = {
   },
   light: {
     bg: '#ffffff', panel: '#eaf2fa', line: '#d1d9e0', text: '#1f2328', muted: '#59636e', hot: '#a84f16', spark: '#e0691a', ink: '#ffffff', track: '#eff2f5',
-    wires: { rose: '#e0497c', orange: '#831c02', amber: '#805c03', lime: '#948d01', green: '#018455', teal: '#02544c', sky: '#0596c3', blue: '#115bcd', indigo: '#8b6ef2', violet: '#551d9f', pink: '#8f427f' },
+    wires: { rose: '#e0497c', orange: '#831c02', amber: '#805c03', lime: '#948d01', green: '#018455', teal: '#02544c', sky: '#0596c3', blue: '#115bcd', indigo: '#8b6ef2', violet: '#551d9f', pink: '#8f427f', cyan: '#0f766e', coral: '#b5482a' },
     scene: {
       sky: ['#cfe3f6', '#e3eef9', '#fdeedd', '#ffffff'], left: '#a9bed4', right: '#dbe6f1', roof: '#f8fbfe', pane: ['#5d7c9d', '#7f9cba'],
       plate: ['#c9d8e6', '#d9e5f0'], edge: ['#8ea6bf', '#a9bed3'], road: '#ffffff', car: ['#a84f16', '#2f6fae'], steel: '#4a6480', wire: '#6d86a0',

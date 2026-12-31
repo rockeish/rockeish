@@ -479,10 +479,33 @@
       "wire": "sky"
     },
     {
+      "name": "Brainloot",
+      "category": "Consumer",
+      "status": "Live",
+      "tagline": "A free quick quiz. The reason comes after every answer, and you can duel a friend by link.",
+      "blurb": "Pick your topics and keep going: a short question, then why the answer is right. Play the Daily 5 or send a friend a five-question duel. Free, no account.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Firebase"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "url": "https://brainloot.beyondvolatility.com/",
+      "repo": "brainloot",
+      "highlights": [
+        "No account needed to play",
+        "Duels run on a link, with no sign-up for the friend"
+      ],
+      "backend": "Firebase",
+      "wire": "cyan"
+    },
+    {
       "name": "TheLoop",
       "category": "Consumer",
-      "status": "Live · beta",
-      "tagline": "A private social app for people you already know.",
+      "status": "Parked",
+      "tagline": "A private social app for people you already know. Not accepting new users.",
       "blurb": "Sort people into circles. Every post goes only to the circle you pick, and nothing is posted publicly.",
       "stack": [
         "TypeScript",
@@ -555,6 +578,30 @@
       ],
       "backend": "Firebase",
       "wire": "indigo"
+    },
+    {
+      "name": "JobPulse",
+      "category": "Data & analysis",
+      "status": "Live",
+      "tagline": "Scheduling, estimates and invoices for small home-service crews.",
+      "blurb": "Requests, estimates, scheduling, crew progress updates and invoices for cleaning, landscaping and handyman businesses, in one web app.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Vite",
+        "Firebase"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "url": "https://jobpulse.beyondvolatility.com/",
+      "repo": "krystal",
+      "highlights": [
+        "One place for the request, the estimate, the job and the invoice",
+        "Crew progress updates show on the job"
+      ],
+      "backend": "Firebase",
+      "wire": "coral"
     },
     {
       "name": "Apex",
