@@ -4,7 +4,7 @@ By day, I lead reliability-compliance work in the energy sector. On my own, I bu
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero.dark.svg">
-  <img src="assets/hero.light.svg" alt="Rock, P.E. Energy reliability and compliance lead. Full-stack builder, web to mobile. 10 live products, 5,819 commits in 90 days, 18,934 commits all time, 2.6M source lines, 25 repositories, 1 engineer. As of 2026-12-31. Drawn as a transmission line feeding a city of 11 streets, one per product, with a tower for each week that had commits." width="100%" height="652">
+  <img src="assets/hero.light.svg" alt="Rock, P.E. Energy reliability and compliance lead. Full-stack builder, web to mobile. 10 live products, 5,837 commits in 90 days, 18,986 commits all time, 2.6M source lines, 25 repositories, 1 engineer. As of 2026-12-31. Drawn as a transmission line feeding a city of 11 streets, one per product, with a tower for each week that had commits." width="100%" height="652">
 </picture>
 
 <p align="center">
@@ -19,11 +19,11 @@ By day, I lead reliability-compliance work in the energy sector. On my own, I bu
 
 ## Portfolio
 
-All 11 products shipped in the last 14 days.
+11 of 12 products shipped in the last 14 days.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/board.dark.svg">
-  <img src="assets/board.light.svg" alt="Single-line diagram of the portfolio, with a curve of commits per week for each product over the 90 days to 2026-12-31. 5,819 commits across 11 products. The busiest week had 1,246; the latest had 699. Energy &amp; engineering: Grid Lab 1,553, EngiByte 695, Compliance OS 177. Consumer: ReliefFlow 742, JaLingo 598, Longevity 522, ParentPod 291, TheLoop 177. Data &amp; analysis: RealInvestorX 543, Apex 325, Bid Spotter 196. 11 of 11 shipped in the last 14 days." width="100%" height="836">
+  <img src="assets/board.light.svg" alt="Single-line diagram of the portfolio, with a curve of commits per week for each product over the 90 days to 2026-12-31. 5,837 commits across 11 products. The busiest week had 1,270; the latest had 685. Energy &amp; engineering: Grid Lab 1,554, EngiByte 697, Compliance OS 175. Consumer: ReliefFlow 743, JaLingo 597, Longevity 527, ParentPod 294, TheLoop 177, Brainloot not measured. Data &amp; analysis: RealInvestorX 549, Apex 326, Bid Spotter 198. 11 of 12 shipped in the last 14 days; quiet: Brainloot." width="100%" height="874">
 </picture>
 
 <details>
@@ -31,29 +31,30 @@ All 11 products shipped in the last 14 days.
 
 | Product | Version | Shipped | 90 days | All time |
 |---|---|---|--:|--:|
-| **Grid Lab** | `v2.0.0` | Dec 30 | 1,553 | 1,553 |
-| **EngiByte** | `v1.3.18` | Dec 31 | 695 | 874 |
-| **Compliance OS** | `v3.43.15` | Dec 25 | 177 | – |
-| **ReliefFlow** | `v2.4.2` | Dec 31 | 742 | 786 |
-| **JaLingo** | `v1.2.4` | Dec 31 | 598 | 817 |
-| **Longevity** | `v2.0.341` | Dec 31 | 522 | 1,695 |
-| **ParentPod** | `v2.62.536` | Dec 31 | 291 | 3,037 |
+| **Grid Lab** | `v2.0.0` | Dec 31 | 1,554 | 1,554 |
+| **EngiByte** | `v1.3.18` | Dec 31 | 697 | 876 |
+| **Compliance OS** | `v3.43.15` | Dec 25 | 175 | – |
+| **ReliefFlow** | `v2.4.2` | Dec 31 | 743 | 787 |
+| **JaLingo** | `v1.2.4` | Dec 31 | 597 | 817 |
+| **Longevity** | `v2.0.344` | Dec 31 | 527 | 1,700 |
+| **ParentPod** | `v2.62.540` | Dec 31 | 294 | 3,041 |
 | **TheLoop** | `v1.2.3` | Dec 31 | 177 | 841 |
-| **RealInvestorX** | `v5.54.89` | Dec 31 | 543 | 1,830 |
-| **Apex** | `v1.0.12` | Dec 30 | 325 | 1,288 |
-| **Bid Spotter** | `v2.2.4` | Dec 31 | 196 | 293 |
+| **Brainloot** | – | – | – | 5 |
+| **RealInvestorX** | `v5.54.92` | Dec 31 | 549 | 1,836 |
+| **Apex** | `v1.0.13` | Dec 31 | 326 | 1,289 |
+| **Bid Spotter** | `v2.2.6` | Dec 31 | 198 | 295 |
 
-<sub>All time: 18,934 commits and 2.6M source lines. Commits cover 23 of 25 repositories; source lines cover 23 of 25. A dash means no separate total. Nothing is estimated.</sub>
+<sub>All time: 18,986 commits and 2.6M source lines. Commits cover 24 of 25 repositories; source lines cover 24 of 25. A dash means no separate total. Nothing is estimated.</sub>
 
 </details>
 
 ## Architecture
 
-11 products on 2 back ends (Firebase and Supabase), 6 on the App Store and 7 on Google Play. They share one set of release controls. Follow a color from a back end, through its product, to the places people can open it.
+12 products on 2 back ends (Firebase and Supabase), 6 on the App Store and 7 on Google Play. They share one set of release controls. Follow a color from a back end, through its product, to the places people can open it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/map.dark.svg">
-  <img src="assets/map.light.svg" alt="Map of 11 products from back end to audience. Each product has its own color, and each bar shows the mix of products behind it. Firebase runs Grid Lab, EngiByte, Compliance OS, ParentPod, Longevity, JaLingo, ReliefFlow, TheLoop, Bid Spotter. Supabase runs RealInvestorX, Apex. Web: all 11. Google Play: EngiByte, ParentPod, Longevity, JaLingo, ReliefFlow, RealInvestorX, Apex. App Store: EngiByte, ParentPod, Longevity, JaLingo, ReliefFlow, Apex." width="100%" height="472">
+  <img src="assets/map.light.svg" alt="Map of 12 products from back end to audience. Each product has its own color, and each bar shows the mix of products behind it. Firebase runs Grid Lab, EngiByte, Compliance OS, ParentPod, Longevity, JaLingo, ReliefFlow, Brainloot, TheLoop, Bid Spotter. Supabase runs RealInvestorX, Apex. Web: all 12. Google Play: EngiByte, ParentPod, Longevity, JaLingo, ReliefFlow, RealInvestorX, Apex. App Store: EngiByte, ParentPod, Longevity, JaLingo, ReliefFlow, Apex." width="100%" height="508">
 </picture>
 
 ## How I ship with AI
@@ -148,7 +149,9 @@ Every repository starts from the same written standards: `architecture`, `coding
   <sub>TypeScript, Next.js, React, Capacitor, Firebase · [App Store](https://apps.apple.com/us/app/longevity-vitality-compass/id6826589586) · [Google Play](https://play.google.com/store/apps/details?id=com.longevity.health)</sub>
 - **[ReliefFlow](https://reliefflowapp.com/)**. Guided stretching that fits the minutes you have.  
   <sub>TypeScript, Next.js, React, Capacitor, Firebase · [App Store](https://apps.apple.com/app/id6826588921) · [Google Play](https://play.google.com/store/apps/details?id=com.reliefflow.app)</sub>
-- **[TheLoop](https://theloopsocial.fun/)**. A private social app for people you already know.  
+- **[Brainloot](https://brainloot.beyondvolatility.com/)**. A free quick quiz. The reason comes after every answer, and you can duel a friend by link.  
+  <sub>TypeScript, React, Firebase</sub>
+- **[TheLoop](https://theloopsocial.fun/)** (parked). A private social app for people you already know. Not accepting new users.  
   <sub>TypeScript, React, Vite, Firebase</sub>
 
 ### Data & analysis

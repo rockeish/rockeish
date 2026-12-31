@@ -479,10 +479,33 @@
       "wire": "sky"
     },
     {
+      "name": "Brainloot",
+      "category": "Consumer",
+      "status": "Live",
+      "tagline": "A free quick quiz. The reason comes after every answer, and you can duel a friend by link.",
+      "blurb": "Pick your topics and keep going: a short question, then why the answer is right. Play the Daily 5 or send a friend a five-question duel. Free, no account.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Firebase"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "url": "https://brainloot.beyondvolatility.com/",
+      "repo": "brainloot",
+      "highlights": [
+        "No account needed to play",
+        "Duels run on a link, with no sign-up for the friend"
+      ],
+      "backend": "Firebase",
+      "wire": "cyan"
+    },
+    {
       "name": "TheLoop",
       "category": "Consumer",
-      "status": "Live · beta",
-      "tagline": "A private social app for people you already know.",
+      "status": "Parked",
+      "tagline": "A private social app for people you already know. Not accepting new users.",
       "blurb": "Sort people into circles. Every post goes only to the circle you pick, and nothing is posted publicly.",
       "stack": [
         "TypeScript",
